@@ -11,7 +11,7 @@ no pull requests.
 3. Read `_log/PROMPTS.md` (the owner's exact words, newest at the bottom).
 
 
-## EPISODE 4 (reverse-lie-1), STEP 2 DONE (28 Nov, newest): script locked (149.0 s), voices generated (never regenerate), sets/props/size keys/SFX built, preflight PASS, 540p preview requested (render-request.json); waiting for the owner to upload the preview (never poll). Then corrections (known soft spots: desk macro framing, Dex towering read in the hook), final 1080p render, dual export (scripts/dual-export.mjs), QA, PUBLISHING.md (not written), cover.
+## EPISODE 4 (reverse-lie-1), PREVIEW 2 REQUESTED (28 Nov, newest): the owner's 7 preview-1 fixes are in; waiting for the owner to upload preview 2 (never poll). Then final 1080p render, dual export (scripts/dual-export.mjs), QA, PUBLISHING.md (not written), cover. Voices locked (never regenerate).
 ## EPISODE 3 IS FINISHED (owner, 28 Nov): do not go back to it. NEW PERMANENT RULES in CLAUDE.md (Storytelling gate): the Hook & Retention Gate (OPENING QUESTION / PAYOFF in script.md, a blur-in plus SFX, one of four hook types) and the strict 1-to-1 literal action rule ([PROP] and [POSE/ACTION] per beat in shot-list.md, flag missing props in Step 1). Read both before writing any new script.
 
 ## EPISODE 3 FINAL 1080p RENDER REQUESTED (28 Nov, newest): the owner approved the preview; the 0:30 camera fix is in; PUBLISHING.md is written. Next: when the owner says the render finished and uploads the MP4, run `node scripts/dual-export.mjs <mp4> solo-leveling-1` (scored + no-music), then the QA (qa-request.json), then the cover. Release target 10:00 AM AEDT. Never poll.

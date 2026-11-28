@@ -79,11 +79,13 @@ const puffTex = (dir: string) => mkTex("puff" + dir, 512, 512, (g) => {
 export const popPuffRig = (a: At, variant?: string): PropRig => {
   const dir = variant === "up" ? "up" : "down";
   const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
-  const mat = new THREE.MeshBasicMaterial({ map: puffTex(dir), transparent: true, depthWrite: false, toneMapped: false });
+  const mat = new THREE.MeshBasicMaterial({ map: puffTex(dir), transparent: true, depthWrite: false, depthTest: false, toneMapped: false });
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0), mat); plane.renderOrder = 9; pivot.add(plane);
   return { root, update: (st) => {
     const s = Math.max(0, Math.min(1, st.step ?? 0)); root.visible = s > 0 && s < 1;
     if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? -0.5), st.target[2]);
+    // pulled toward the camera and drawn over the card, so the cloud never slices through the character (Episode 4 preview-1 fix)
+    { const dx = st.camPos.x - root.position.x, dz = st.camPos.z - root.position.z, dl = Math.hypot(dx, dz) || 1, off = Math.min(0.6, 0.12 + 0.18 * (a.s ?? 1)); root.position.x += (dx / dl) * off; root.position.z += (dz / dl) * off; }
     faceCam(root, st.camPos);
     const e = easeOutBack(Math.min(1, s / 0.55), 2.2); pivot.scale.setScalar(Math.max(0.001, 0.25 + 0.95 * e)); pivot.rotation.z = (dir === "up" ? -0.18 : 0.18) * (1 - s);
     mat.opacity = s < 0.55 ? 1 : 1 - (s - 0.55) / 0.45;

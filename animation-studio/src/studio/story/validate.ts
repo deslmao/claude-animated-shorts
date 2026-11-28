@@ -121,6 +121,7 @@ export const validate = (sb0: Storyboard, narr?: Narration): Report => {
       if (typeof q.at === "string" && !LAYOUTS[s.set].spots[q.at]) continue; // reported with the marks
       const w = whereOf(s.set, q.at), x = w[0] + (q.offset?.[0] ?? 0), z = w[2] + (q.offset?.[1] ?? 0), r = e.radius * (q.scale ?? 1);
       for (const a of s.actors) for (const p of [a.at, ...(a.walk ? [a.walk.to] : [])]) {
+        if (a.size?.length && (a.size[a.size.length - 1].to ?? 1) < 0.2) continue;   // a six-inch actor stands beside a real-size prop on purpose (Episode 4)
         if (typeof p === "string" && !LAYOUTS[s.set].spots[p]) continue;
         const m = whereOf(s.set, p);
         // a prop standing on another (a parchment or loot on a table: its `at` 0.3 m+ above the actor's floor) has no

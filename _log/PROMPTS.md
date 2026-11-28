@@ -16928,3 +16928,17 @@ Make these 5 quick tweaks before locking audio and starting Step 2:
 All other choices (Principal Hale on Adam preset, 6 rooms, 4 glitch pivots, Hale lifting 2'0" Dex onto the desk, and all flagged Step 2 props/poses/SFX) are approved. Follow every Engine 4 standard (Morning Mood baseline at -14 LUFS dual export, eased keyframe motion, crisp 2D canvas `heightBadge` UI clear of faces and ~72% captions, zero character/camera clipping).
 
 Proceed to Step 2: lock the script and audio masters (trim filler if it runs over 2:30), build the new assets/sets/poses, run preflight, commit, trigger the 540p GitHub Actions preview render, give me the run URL, and stop (do NOT poll GitHub Actions).
+
+## 28 Nov 2026 — Episode 4 preview-1 fixes (verbatim)
+The first 540p preview for productions/reverse-lie-1/ looks awesome—the set pacing, height badges, Reverse Charm glow, flipping arrows, and tiny Dex ending are a huge upgrade. Do NOT touch the locked audio masters.
+
+Fix these 7 visual/blocking bugs before we go to 1080p:
+1. 0:10 & 0:54 (`POP!` comic cloud): Offset the `popPuff` Z-depth slightly so it no longer slices vertically through the middle of the character card.
+2. 0:28 (Mia's height badge): Fix the math from `3'3"` to `3'11"` (`4'11"` minus 1 foot = `3'11"`).
+3. 0:36–0:40 ("Dex lies all" / "his locker"): Put Dex in the shot pointing/accusing Leo beside the broken locker (currently Dex is missing).
+4. 1:54 ("Fine!"): Change Dex's expression from a happy smile to an angry/furious face as he yells his confession and slams the trophy.
+5. 1:56 & 2:00 (Camera framing): Fix 1:56 so Dex's head/shoulder doesn't block the left 60% of the frame, and reframe 2:00 ("Reverse Charm") so the glowing Reverse Charm dropping from his pocket is clearly visible (currently zoomed into his teal shirt).
+6. 2:12 ("Six inches"): Raise tiny Dex's Y-position so he stands cleanly ON TOP of the green desk blotter instead of clipping halfway inside it.
+7. 2:14–2:20 ("pencil taller" / "mug"): Move the giant pencil right next to tiny `0'6"` Dex so the height comparison is obvious in one frame, and show Principal Hale's coffee mug on the desk / in hand at 2:20.
+
+Verify these 7 fixes in preflight stills, commit everything, trigger one more 540p GitHub Actions preview render (not 1080p yet), give me the run URL, and stop (do NOT poll GitHub Actions).

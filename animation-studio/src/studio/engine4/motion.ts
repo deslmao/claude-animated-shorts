@@ -25,8 +25,9 @@ export type SizeKey = When2 & { to: number; dur?: number };
 export const sizeAt = (keys: SizeKey[] | undefined, tt: number): number => {
   if (!keys?.length) return 1;
   let cur = 1;
-  for (const k of [...keys].sort((a, b) => (a.t ?? 0) - (b.t ?? 0))) {
-    const t0 = k.t ?? 0, d = k.dur ?? 0.35;
+  // a key just before the shot start (a word at 0 s with a lead) starts at 0 and stays after the instant keys listed before it (stable sort)
+  for (const k of [...keys].sort((a, b) => Math.max(0, a.t ?? 0) - Math.max(0, b.t ?? 0))) {
+    const t0 = Math.max(0, k.t ?? 0), d = k.dur ?? 0.35;
     if (tt < t0) break;
     if (d <= 0.02) { cur = k.to; continue; }
     const u = c01((tt - t0) / d);
