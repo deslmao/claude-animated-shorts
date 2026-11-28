@@ -106,3 +106,10 @@ Every beat lists `[PROP]` and `[POSE/ACTION]` (Strict 1-to-1 Literal Action Rule
 - **Poses:** pointing accusation, hand over mouth, head bump, hanging by collar, tiny flail, hiding notebook behind back, fingers crossed behind back.
 - **SFX:** shrink pop, grow pop, charm chime/hum, crack, shatter + bass drop, pencil creak, lamp creak, steam hiss, squeak.
 - **Voices:** Leo/narrator, Dex (VALF `e4Rival`), Principal Hale on existing Adam preset (`kdCoach`); kid quotes read by the Leo voice.
+
+## Step 2 build notes (28 Nov)
+- Built: `engine4/school2.ts` (e4Cafe, e4Classroom, e4Principal), `engine4/props4.ts` (heightBadge, popPuff, ceilingLamp, reverseCharm, arrowGlyph, brokenLocker, schoolTrophy, giantPencil, coffeeMug, detentionSlip, pizzaTray), actor `size` keys (grow / shrink, eased with overshoot; opt-in), items (notebook, mathTest, trophy, coffeeMugHeld, pizzaSlice), looks (dexJ, hale, mrsLee), 16 new SFX + 2 beds.
+- The final 'bird's-eye macro' is a high oblique macro (about 25 degrees): a 2D card seen from straight above flattens (CLAUDE.md known behaviour).
+- Dusk behind the gym reuses the e4Court night set (wet dusk, rain).
+- Sam's 'notebook behind his back' cannot show a hidden hand; the notebook is held in front, then the insert shows it blank.
+- Pacing: 55 shots, 88 visual changes, 1.67 s average (target 1.5-2.0).

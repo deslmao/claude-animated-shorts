@@ -1,8 +1,8 @@
 {
-  "composition": "Short-solo-leveling-1",
+  "composition": "Short-reverse-lie-1",
   "chunks": 20,
-  "preview": false,
+  "preview": true,
   "audio": "",
   "publish": false,
-  "note": "Episode 3 (The Solo Leveling World): FINAL 1080p render (the owner approved the preview). Narration locked. Dual export (scored + no-music) after the render with scripts/dual-export.mjs. No GitHub Release."
+  "note": "Episode 4 (The Reverse-Lie World): 540p preview. Narration locked (149.0 s). Dual export after the final render."
 }

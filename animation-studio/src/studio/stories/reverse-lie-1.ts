@@ -54,7 +54,7 @@ const POS: Record<string, Record<string, V>> = {
   dusk: { leo: [-3.5, 0, -5.5], dex: [-1.6, 0, -2.6] },
   office: { hale: [0, 0.5, -2.15], dex: [0.45, 0, -0.1], leo: [-0.9, 0, 0.9], dexT: [0.0, 0.78, -1.2] },
 };
-const CROWN: Record<string, number> = { leo: 1.31, dex: 1.28, sam: 1.3, tia: 1.3, mia: 1.3, kidA: 1.3, kidB: 1.3, kidC: 1.3, kidD: 1.3, kidE: 1.3, kidF: 1.3, park: 1.6, lee: 1.35, hale: 1.7, dexT: 1.28 };
+const CROWN: Record<string, number> = { leo: 1.31, dex: 1.28, sam: 1.3, tia: 1.3, mia: 1.3, kidA: 1.3, kidB: 1.3, kidC: 1.3, kidD: 1.3, kidE: 1.3, kidF: 1.3, park: 1.6, lee: 1.35, hale: 0.85, dexT: 1.28 };
 type C = Storyboard["shots"][number]["camera"];
 type K = NonNullable<Storyboard["shots"][number]["actors"][number]["keys"]>;
 const rad = Math.PI / 180;
@@ -65,7 +65,7 @@ const view = (sc: string, who: string, deg: number, d: number, mm: number, y: nu
   const p = o.at ?? POS[sc][who], sz = o.sz ?? 1, H = (d * 24) / mm, centre = p[1] + CROWN[who] * sz - (0.12 + 0.1 * H) * sz;
   return A([p[0] + Math.sin(deg * rad) * d, y ?? centre, p[2] + Math.cos(deg * rad) * d], [p[0], centre, p[2]], mm, o);
 };
-const cu = (sc: string, who: string, deg = 0, d = 3.0, mm = 50, o: Opt = {}) => view(sc, who, deg, d, mm, undefined, o);
+const cu = (sc: string, who: string, deg = 0, d = 3.0, mm = 50, o: Opt = {}) => view(sc, who, deg, d, Math.round(mm * 0.8), undefined, o);   // a face close-up (the lens is a notch wider so the badge and the shoulders stay in)
 const lo = (sc: string, who: string, deg = 0, d = 2.6, mm = 35, o: Opt = {}) => view(sc, who, deg, d, mm, (o.at?.[1] ?? POS[sc][who]?.[1] ?? 0) + 0.3, o);   // a low-angle hero shot, looking UP
 const hi = (sc: string, who: string, deg = 0, d = 2.8, mm = 35, o: Opt = {}) => view(sc, who, deg, d, mm, (o.at?.[1] ?? POS[sc][who]?.[1] ?? 0) + CROWN[who] * (o.sz ?? 1) + 0.8, o);   // a high-angle shot, looking DOWN
 type Cut = [string | null, C, boolean?, number?];   // [the word it lands on ("Level#2" = the second), the camera, a snap-zoom swoop?]
@@ -88,42 +88,42 @@ const sk = (word: string, to: number, o: { n?: number; dt?: number; dur?: number
 const s0 = (to: number): SizeKey[] => [{ t: 0, to, dur: 0 }];
 const SHOW = [{ t: -1 }];
 /** a height badge over an actor's head: variant "5'6\">4'6\"" (steps = when each value appears) */
-const ht = (who: string, variant: string, steps: ({ t: number } | { word: string; n?: number })[], lift = 0.32) => ({ id: "heightBadge", variant, at: [0, 0, 0] as V, scale: 1, hover: { who, side: 1 as const, lift }, steps }) as PropS;
+const ht = (who: string, variant: string, steps: ({ t: number } | { word: string; n?: number })[], lift = 0.2, scale = 1) => ({ id: "heightBadge", variant, at: [0, 0, 0] as V, scale, hover: { who, side: 1 as const, lift }, steps }) as PropS;
 /** the comic POP cloud over a body on a word */
 const puff = (who: string, dir: "up" | "down", word: string, o: { n?: number; lift?: number; scale?: number; dt?: number } = {}) => ({ id: "popPuff", variant: dir, at: [0, 0, 0] as V, scale: o.scale ?? 1.3, hover: { who, side: 1 as const, lift: o.lift ?? -0.55 }, steps: [{ word, n: o.n ?? 1, ...(o.dt ? { dt: o.dt } : {}) }] }) as PropS;
 
 // ================================ the shot list: one entry per spoken line; a line that changes place is split on a word ================================
 const SEGS: Seg[][] = [
   /* 1 THE HOOK (blur-in + pop): Dex is seven feet tall among tiny kids; the contradiction in the first two seconds */ [{ sc: "hall", amb: "elb_school_hall", light: "interior",
-    cuts: [[null, A([0.3, 0.5, 3.3], [-0.4, 2.3, -1.7], 24, { creep: 0.1 })], ["shrinks", cu("hall", "leo", 8, 3.2, 50, { creep: 0.1 })], ["how", A([0.2, 4.2, 4.2], [0.0, 0.3, -2.4], 22, { creep: 0.08 })], ["seven", A([-0.6, 1.9, 1.6], [-0.45, 2.55, -1.3], 70, { creep: 0.1 })]],
-    actors: [ac("hall", "dex", ["grin"], { gesture: "crossArms", size: s0(ft(7)) }), ac("hall", "leo", ["shock"], { size: s0(ft(5, 4)), at: [0.5, 0, 0.3] }), ac("hall", "kidE", ["scared"], { at: [1.0, 0, -0.5], size: s0(ft(4, 2)) }), ac("hall", "kidF", ["scared"], { at: [-1.1, 0, -0.6], size: s0(ft(4, 8)) }), ac("hall", "sam", ["scared"], { at: [-0.4, 0, 0.6], size: s0(ft(4, 6)) }), ac("hall", "tia", ["scared"], { at: [1.5, 0, -3.0], size: s0(ft(4, 10)) })],
-    props: [ht("dex", "7'0\"", [{ t: 0.2 }]), ht("leo", "5'4\"", [{ t: 0.35 }]), ht("kidE", "4'2\"", [{ t: 0.45 }]), ht("kidF", "4'8\"", [{ t: 0.55 }]), ht("sam", "4'6\"", [{ t: 0.65 }])] }],
+    cuts: [[null, A([0.1, 0.4, 3.4], [-0.4, 1.7, -0.5], 22, { creep: 0.1 })], ["shrinks", cu("hall", "leo", 8, 3.8, 40, { creep: 0.1, at: [0.6, 0, 0.3], sz: ft(5, 4) })], ["how", A([0.2, 2.6, 4.0], [0.0, 0.3, -2.0], 24, { creep: 0.08 })], ["seven", A([-0.4, 1.3, 2.4], [-0.45, 1.9, -0.5], 50, { creep: 0.1 })]],
+    actors: [ac("hall", "dex", ["grin"], { at: [-0.45, 0, -0.5], gesture: "crossArms", size: s0(ft(7)) }), ac("hall", "leo", ["shock"], { size: s0(ft(5, 4)), at: [0.6, 0, 0.3] }), ac("hall", "kidE", ["scared"], { at: [1.4, 0, 0.7], size: s0(ft(4, 2)) }), ac("hall", "kidF", ["scared"], { at: [-1.5, 0, 0.9], size: s0(ft(4, 8)) }), ac("hall", "sam", ["scared"], { at: [0.9, 0, 1.7], size: s0(ft(4, 6)) }), ac("hall", "tia", ["scared"], { at: [1.5, 0, -2.0], size: s0(ft(4, 10)) })],
+    props: [ht("dex", "7'0\"", [{ t: 0.2 }], 0.25), ht("leo", "5'4\"", [{ t: 0.35 }]), ht("kidE", "4'2\"", [{ t: 0.45 }]), ht("kidF", "4'8\"", [{ t: 0.55 }]), ht("sam", "4'6\"", [{ t: 0.65 }])] }],
   /* 2 the rule demonstrated on a random student (Tia 5'2" -> 4'2"): pop, you lose a foot */ [{ sc: "hall", amb: "elb_school_hall", light: "interior",
-    cuts: [[null, A([0.9, 1.4, 3.6], [0.4, 1.2, -1.6], 30, { creep: 0.1 })], ["lie,", cu("hall", "tia", 6, 3.0, 50, { creep: 0.1, at: [0.4, 0, -1.6], sz: ft(5, 2) })], ["pop.", A([0.4, 0.4, 2.8], [0.4, 1.0, -1.6], 26, { creep: 0.06 }), true], ["foot.", A([1.0, 1.15, 1.7], [0.4, 1.9, -1.6], 55, { creep: 0.08 })]],
+    cuts: [[null, A([0.9, 1.4, 3.6], [0.4, 1.2, -1.6], 30, { creep: 0.1 })], ["lie,", cu("hall", "tia", 6, 3.0, 50, { creep: 0.1, at: [0.4, 0, -1.6], sz: ft(5, 2) })], ["pop.", A([0.4, 0.4, 2.8], [0.4, 1.0, -1.6], 26, { creep: 0.06 }), true], ["foot.", A([1.0, 1.0, 1.7], [0.4, 1.25, -1.6], 45, { creep: 0.08 })]],
     actors: [ac("hall", "tia", ["nervous", "shock", 1.5], { at: [0.4, 0, -1.6], gesture: "hang", size: [...s0(ft(5, 2)), sk("pop.", ft(4, 2), { dt: -0.05 })] }), ac("hall", "kidB", ["neutral"], { at: [-1.2, 0, -3.0] })],
     props: [ht("tia", "5'2\">4'2\"", [{ t: 0.1 }, { word: "pop." }]), puff("tia", "down", "pop.")] }],
   /* 3 Sam's homework lie in the CLASSROOM (Mr. Park holds out a palm, Sam hides a blank notebook behind his back) */ [
     { sc: "class", amb: "elb_classroom", light: "interior", until: { word: "I" }, cuts: [[null, A([1.8, 1.4, 1.2], [-0.4, 1.2, -2.2], 28, { creep: 0.1 })], ["Park", A([-0.2, 1.3, 0.8], [-0.4, 1.35, -2.0], 38, { creep: 0.1 })]],
-      actors: [ac("class", "park", ["stern"], { gesture: "offer", hold: "clipboard", at: [-1.0, 0, -2.4] }), ac("class", "sam", ["nervous"], { at: [0.0, 0, -1.55], size: s0(ft(5, 6)), gesture: "hold", hold: "notebook" })], props: [ht("sam", "5'6\"", SHOW)] },
-    { sc: "class", amb: "elb_classroom", light: "interior", until: { word: "Pop." }, cuts: [[null, cu("class", "sam", -10, 2.8, 50, { creep: 0.15, at: [0.0, 0, -1.55], sz: ft(5, 6) })], ["homework.”", A([0.2, 1.1, 0.3], [0.1, 1.15, -1.6], 60, { creep: 0.08 })]],
+      actors: [ac("class", "park", ["stern"], { gesture: "offer", hold: "clipboard", at: [-1.0, 0, -2.4] }), ac("class", "sam", ["nervous"], { at: [0.0, 0, -1.55], size: s0(ft(5, 6)) })], props: [ht("sam", "5'6\"", SHOW)] },
+    { sc: "class", amb: "elb_classroom", light: "interior", until: { word: "Pop." }, cuts: [[null, cu("class", "sam", -10, 2.8, 50, { creep: 0.15, at: [0.0, 0, -1.55], sz: ft(5, 6) })], ["homework.”", A([0.3, 1.3, 1.0], [0.1, 1.2, -1.6], 45, { creep: 0.08 })]],
       actors: [ac("class", "sam", ["nervous", "scared", 1.0], { at: [0.0, 0, -1.55], size: s0(ft(5, 6)), gesture: "hold", hold: "notebook" }), ac("class", "park", ["stern"], { gesture: "offer", at: [-1.0, 0, -2.4] })], props: [ht("sam", "5'6\"", SHOW)] },
-    { sc: "class", amb: "elb_classroom", light: "interior", until: { word: "Five" }, cuts: [[null, lo("class", "sam", 0, 2.4, 28, { creep: 0.1, at: [0.0, 0, -1.55], sz: ft(5, 6) })]],
+    { sc: "class", amb: "elb_classroom", light: "interior", until: { word: "Five" }, cuts: [[null, A([0.7, 1.0, 0.9], [0.0, 1.1, -1.55], 30, { creep: 0.1 })]],
       actors: [ac("class", "sam", ["shock"], { at: [0.0, 0, -1.55], gesture: "coverMouth", size: [...s0(ft(5, 6)), sk("Pop.", ft(4, 6))] }), ac("class", "park", ["stern"], { at: [-1.0, 0, -2.4], gesture: "hips" })], props: [ht("sam", "5'6\">4'6\"", [{ t: 0.1 }, { word: "Pop." }]), puff("sam", "down", "Pop.")] },
     { sc: "class", amb: "elb_classroom", light: "interior", cuts: [[null, hi("class", "park", 20, 2.4, 35, { creep: 0.1, at: [-1.0, 0, -2.4] })], ["four", A([0.3, 1.0, 0.9], [0.0, 1.1, -1.6], 40, { creep: 0.08 })]],
       actors: [ac("class", "park", ["stern"], { at: [-1.0, 0, -2.4], gesture: "write", hold: "clipboard" }), ac("class", "sam", ["sad"], { at: [0.0, 0, -1.55], size: s0(ft(4, 6)), slump: 0.5 })], props: [ht("sam", "4'6\"", SHOW)] }],
   /* 4 Mia swears she never touched the pizza (cafeteria): pop, she slides under the table */ [
-    { sc: "cafe", amb: "elb_cafe", light: "interior", until: { word: "Pop." }, cuts: [[null, A([2.2, 1.5, 1.6], [0.3, 0.9, -2.1], 30, { creep: 0.1 })], ["Mia", cu("cafe", "mia", 6, 2.8, 50, { creep: 0.12, sz: ft(4, 11) })], ["never", A([0.5, 1.2, -1.0], [0.5, 1.0, -2.1], 55, { creep: 0.06 })]],
+    { sc: "cafe", amb: "elb_cafe", light: "interior", until: { word: "Pop." }, cuts: [[null, A([2.2, 1.5, 1.6], [0.3, 0.9, -2.1], 30, { creep: 0.1 })], ["Mia", cu("cafe", "mia", 6, 2.8, 50, { creep: 0.12, sz: ft(4, 11) })], ["never", A([0.9, 1.3, 0.6], [0.5, 1.0, -2.1], 45, { creep: 0.06 })]],
       actors: [ac("cafe", "mia", ["nervous"], { mode: "sit", size: s0(ft(4, 11)), gesture: "hold", hold: "pizzaSlice" }), ac("cafe", "kidA", ["neutral"], { mode: "sit" })], props: [ht("mia", "4'11\"", SHOW, 0.3), { id: "pizzaTray", at: [0.5, 0.78, -1.3], scale: 1.1, steps: SHOW } as PropS] },
     { sc: "cafe", amb: "elb_cafe", light: "interior", cuts: [[null, lo("cafe", "mia", 0, 2.6, 28, { creep: 0.1, sz: ft(4, 11) }), true], ["slid", A([0.5, 0.78, 0.2], [0.5, 0.95, -2.1], 35, { creep: 0.06 })]],
       actors: [ac("cafe", "mia", ["shock"], { mode: "sit", size: [...s0(ft(4, 11)), sk("Pop.", ft(3, 3), { dur: 0.45 })], gesture: "coverMouth" }), ac("cafe", "kidA", ["shock"], { mode: "sit" })], props: [ht("mia", "4'11\">3'3\"", [{ t: 0.1 }, { word: "Pop." }], 0.3), puff("mia", "down", "Pop.", { lift: -0.4 }), { id: "pizzaTray", at: [0.5, 0.78, -1.3], scale: 1.1, steps: SHOW } as PropS] }],
   /* 5 everybody tells the truth... except Dex (glitch cut #1 on "Dex.") */ [
-    { sc: "cafe", amb: "elb_cafe", light: "interior", until: { word: "Everybody" }, cuts: [[null, A([0.8, 4.4, 3.2], [0.0, 0.3, -2.4], 22, { creep: 0.08 })], ["Lie,", cu("cafe", "leo", 6, 2.8, 50, { creep: 0.12, at: [-1.0, 0, -0.1], sz: ft(5, 4) })]],
-      actors: [ac("cafe", "leo", ["thinking"], { size: s0(ft(5, 4)), gesture: "pointUp" }), ac("cafe", "kidA", ["neutral"], { mode: "sit" }), ac("cafe", "kidB", ["neutral"], { mode: "sit" }), ac("cafe", "kidC", ["neutral"], { mode: "sit" }), ac("cafe", "kidD", ["neutral"], { mode: "sit" })], props: [ht("leo", "5'4\"", SHOW), ht("kidA", "4'9\"", SHOW, 0.3), ht("kidB", "5'0\"", SHOW, 0.3), ht("kidC", "4'7\"", SHOW, 0.3), ht("kidD", "5'1\"", SHOW, 0.3)] },
-    { sc: "cafe", amb: "elb_cafe", light: "interior", cuts: [[null, cu("cafe", "leo", 8, 2.8, 50, { creep: 0.12, at: [-1.0, 0, -0.1], sz: ft(5, 4) })], ["Dex.", A([0.5, 0.3, 2.6], [0.6, 1.4, 0.6], 24, { creep: 0.2 }), true]],
+    { sc: "cafe", amb: "elb_cafe", light: "interior", until: { word: "Everybody" }, cuts: [[null, A([0.8, 2.7, 3.2], [0.0, 0.3, -2.4], 22, { creep: 0.08 })], ["Lie,", cu("cafe", "leo", 6, 3.4, 35, { creep: 0.12, at: [-1.0, 0, -0.1], sz: ft(5, 4) })]],
+      actors: [ac("cafe", "leo", ["thinking"], { size: s0(ft(5, 4)) }), ac("cafe", "kidA", ["neutral"], { mode: "sit" }), ac("cafe", "kidB", ["neutral"], { mode: "sit" }), ac("cafe", "kidC", ["neutral"], { mode: "sit" }), ac("cafe", "kidD", ["neutral"], { mode: "sit" })], props: [ht("leo", "5'4\"", SHOW), ht("kidA", "4'9\"", SHOW, 0.3), ht("kidB", "5'0\"", SHOW, 0.3), ht("kidC", "4'7\"", SHOW, 0.3), ht("kidD", "5'1\"", SHOW, 0.3)] },
+    { sc: "cafe", amb: "elb_cafe", light: "interior", cuts: [[null, cu("cafe", "leo", 8, 2.8, 50, { creep: 0.12, at: [-1.0, 0, -0.1], sz: ft(5, 4) })], ["Dex.", A([2.0, 0.8, 2.8], [1.0, 1.5, 0.2], 24, { creep: 0.2 }), true]],
       actors: [ac("cafe", "leo", ["suspicious"], { size: s0(ft(5, 4)) }), ac("cafe", "dex", ["grin"], { at: [1.2, 0, 0.1], size: s0(ft(7)) })], props: [ht("leo", "5'4\"", SHOW)] }],
   /* 6 the broken locker: Dex points, Leo pleads, the ring of kids */ [{ sc: "hall", amb: "elb_school_hall", light: "interior",
-    cuts: [[null, lo("hall", "dex", 10, 3.0, 35, { creep: 0.12, at: [-0.5, 0, -0.9], sz: ft(5) })], ["Yesterday,", cu("hall", "leo", -8, 3.0, 50, { creep: 0.1, at: [0.7, 0, 0.8], sz: ft(5, 4) })], ["broke", A([2.0, 1.5, 3.4], [0.0, 1.1, -1.4], 24, { creep: 0.1 })]],
-    actors: [ac("hall", "dex", ["angry"], { at: [-0.5, 0, -0.9], gesture: "point" }), ac("hall", "leo", ["scared"], { at: [0.7, 0, 0.8], size: s0(ft(5, 4)), gesture: "hang" }), ac("hall", "kidE", ["shock"], { at: [1.6, 0, -1.3] }), ac("hall", "kidF", ["shock"], { at: [-1.6, 0, -2.0] }), ac("hall", "sam", ["scared"], { at: [1.2, 0, -3.0], size: s0(ft(4, 6)) })],
+    cuts: [[null, A([1.9, 1.2, 3.0], [-0.7, 1.3, -0.9], 26, { creep: 0.12 })], ["Yesterday,", A([1.9, 1.4, 2.9], [0.1, 1.3, 0.0], 32, { creep: 0.1 })], ["broke", A([2.0, 1.5, 3.4], [0.0, 1.1, -1.4], 24, { creep: 0.1 })]],
+    actors: [ac("hall", "dex", ["angry"], { at: [-0.5, 0, -0.9] }), ac("hall", "leo", ["scared"], { at: [0.7, 0, 0.8], size: s0(ft(5, 4)) }), ac("hall", "kidE", ["shock"], { at: [1.6, 0, -1.3] }), ac("hall", "kidF", ["shock"], { at: [-1.6, 0, -2.0] }), ac("hall", "sam", ["scared"], { at: [1.2, 0, -3.0], size: s0(ft(4, 6)) })],
     props: [{ id: "brokenLocker", at: [-2.15, 0, -0.9], yaw: 90, steps: SHOW } as PropS, ht("dex", "5'0\"", SHOW), ht("leo", "5'4\"", SHOW)] }],
   /* 7 Dex: Leo did it (a finger jabbed down at Leo) */ [{ sc: "hall", amb: "elb_school_hall", light: "interior",
     cuts: [[null, lo("hall", "dex", 12, 2.6, 28, { creep: 0.1, at: [-0.5, 0, -0.9], sz: ft(5) })]],
@@ -136,9 +136,9 @@ const SEGS: Seg[][] = [
     { sc: "hall", amb: "elb_school_hall", light: "interior", cuts: [[null, lo("hall", "dex", 6, 3.2, 28, { creep: 0.12, at: [-0.5, 0, -0.9], sz: ft(6) })], ["Taller", A([2.0, 1.2, 4.0], [0.0, 1.4, -2.0], 22, { creep: 0.1 })]],
       actors: [ac("hall", "dex", ["grin"], { at: [-0.5, 0, -0.9], size: s0(ft(6)), gesture: "spread" }), ac("hall", "leo", ["shock"], { at: [0.7, 0, 0.8], size: s0(ft(5, 4)) }), ac("hall", "kidE", ["scared"], { at: [1.5, 0, -2.0] }), ac("hall", "kidF", ["scared"], { at: [-1.6, 0, -2.4] })], props: [ht("dex", "6'0\"", SHOW)] }],
   /* 9 the math test lie in the classroom (thumb over the red F), then the hallway: taller than the lockers */ [
-    { sc: "class", amb: "elb_classroom", light: "interior", until: { word: "Another" }, cuts: [[null, A([0.2, 1.4, 1.2], [-0.4, 1.4, -2.2], 32, { creep: 0.1 })], ["Lee", cu("class", "lee", -10, 2.8, 50, { creep: 0.12, at: [-1.0, 0, -2.5] })], ["aced", A([0.3, 1.6, -0.3], [0.1, 1.5, -1.75], 85, { creep: 0.06 })]],
+    { sc: "class", amb: "elb_classroom", light: "interior", until: { word: "Another" }, cuts: [[null, A([1.6, 1.5, 2.4], [-0.1, 1.3, -2.0], 28, { creep: 0.1 })], ["Lee", cu("class", "lee", -10, 2.8, 50, { creep: 0.12, at: [-1.0, 0, -2.5] })], ["aced", A([0.3, 1.6, -0.3], [0.1, 1.5, -1.75], 85, { creep: 0.06 })]],
       actors: [ac("class", "dex", ["grin"], { at: [0.3, 0, -1.75], size: s0(ft(6)), gesture: "hold", hold: "mathTest" }), ac("class", "lee", ["suspicious"], { at: [-1.0, 0, -2.5], gesture: "hips" })], props: [ht("dex", "6'0\"", SHOW)] },
-    { sc: "class", amb: "elb_classroom", light: "interior", until: { word: "Seven" }, cuts: [[null, lo("class", "dex", 0, 2.6, 28, { creep: 0.1, at: [0.3, 0, -1.75], sz: ft(6) }), true], ["foot.", A([0.8, 1.7, -0.4], [0.3, 2.0, -1.75], 85, { creep: 0.06 })]],
+    { sc: "class", amb: "elb_classroom", light: "interior", until: { word: "Seven" }, cuts: [[null, A([1.0, 1.0, 0.8], [0.3, 1.5, -1.75], 26, { creep: 0.1 }), true], ["foot.", A([0.8, 1.7, -0.4], [0.3, 2.0, -1.75], 85, { creep: 0.06 })]],
       actors: [ac("class", "dex", ["grin"], { at: [0.3, 0, -1.75], size: [...s0(ft(6)), sk("Another", ft(7), { dt: 0.05 })], gesture: "hold", hold: "mathTest" }), ac("class", "lee", ["shock"], { at: [-1.0, 0, -2.5] })], props: [ht("dex", "6'0\">7'0\"", [{ t: 0.1 }, { word: "Another" }]), puff("dex", "up", "Another", { dt: 0.05, lift: -0.6 })] },
     { sc: "hall", amb: "elb_school_hall", light: "interior", cuts: [[null, lo("hall", "dex", 0, 3.4, 24, { creep: 0.1, at: [-0.5, 0, -1.6], sz: ft(7) })], ["lockers.", A([1.5, 0.6, 3.0], [-0.5, 2.0, -1.6], 24, { creep: 0.1 })]],
       actors: [ac("hall", "dex", ["grin"], { at: [-0.5, 0, -1.6], size: s0(ft(7)), gesture: "hips" }), ac("hall", "kidE", ["shock"], { at: [1.2, 0, -0.6] }), ac("hall", "kidF", ["shock"], { at: [-1.5, 0, -0.3] })], props: [ht("dex", "7'0\"", SHOW)] }],
@@ -152,28 +152,28 @@ const SEGS: Seg[][] = [
   /* 12 behind the gym at dusk: the charm glows (glitch cut #2 on "Behind") */ [
     { sc: "dusk", amb: "elb_court_rain", light: "night", until: { word: "Dex" }, cuts: [[null, A([-1.2, 1.0, -1.0], [-3.5, 0.8, -5.5], 28, { creep: 0.1 })], ["dusk,", cu("dusk", "leo", 12, 2.6, 50, { creep: 0.1, at: [-3.5, 0, -5.5], sz: ft(5, 4) })]],
       actors: [ac("dusk", "leo", ["nervous"], { at: [-3.5, 0, -5.5], size: s0(ft(5, 4)), slump: 0.7 }), ac("dusk", "dex", ["smile"], { at: [-1.6, 0, -2.6], size: s0(ft(7)) })], props: [] },
-    { sc: "dusk", amb: "elb_court_rain", light: "night", until: { word: "A" }, cuts: [[null, A([-3.0, 1.4, -0.6], [-1.6, 1.4, -2.6], 40, { creep: 0.08 })], ["glowing", A([-1.0, 1.5, -1.4], [-1.6, 1.3, -2.6], 85, { creep: 0.06 })]],
-      actors: [ac("dusk", "dex", ["grin"], { at: [-1.6, 0, -2.6], size: s0(ft(7)), gesture: "hold" })],
-      props: [{ id: "reverseCharm", at: [-1.5, 1.3, -2.4], scale: 1.0, steps: [{ word: "glowing" }], ball: [{ kind: "hold", t: 0, who: "dex", which: "hi" }] } as unknown as PropS] },
-    { sc: "dusk", amb: "elb_court_rain", light: "night", cuts: [[null, cu("dusk", "dex", 10, 2.6, 70, { creep: 0.14, at: [-1.6, 0, -2.6], sz: ft(7) })], ["whispered", A([-1.0, 1.9, -1.0], [-1.6, 1.75, -2.6], 85, { creep: 0.05 })]],
-      actors: [ac("dusk", "dex", ["smile", "grin", 1.5], { at: [-1.6, 0, -2.6], size: s0(ft(7)), gesture: "hold" })],
-      props: [{ id: "reverseCharm", at: [-1.5, 1.7, -2.4], scale: 1.0, steps: [{ t: -1 }], ball: [{ kind: "hold", t: 0, who: "dex", which: "hi" }] } as unknown as PropS] }],
+    { sc: "dusk", amb: "elb_court_rain", light: "night", until: { word: "A" }, cuts: [[null, A([-3.0, 1.4, -0.6], [-1.6, 1.4, -2.6], 40, { creep: 0.08 })], ["glowing", A([-1.1, 1.35, -0.5], [-1.35, 1.25, -2.2], 70, { creep: 0.05 })]],
+      actors: [ac("dusk", "dex", ["grin"], { at: [-1.6, 0, -2.6], size: s0(ft(7)) })],
+      props: [{ id: "reverseCharm", at: [-1.35, 1.25, -2.2], scale: 1.0, steps: [{ word: "glowing" }], ball: [{ kind: "rest", t: 0, at: [-1.35, 1.25, -2.2] } as BallSeg] } as unknown as PropS] },
+    { sc: "dusk", amb: "elb_court_rain", light: "night", cuts: [[null, A([-0.2, 1.9, 0.6], [-1.6, 1.7, -2.6], 40, { creep: 0.14 })], ["whispered", A([-1.1, 1.35, -0.5], [-1.35, 1.25, -2.2], 70, { creep: 0.05 })]],
+      actors: [ac("dusk", "dex", ["smile", "grin", 1.5], { at: [-1.6, 0, -2.6], size: s0(ft(7)) })],
+      props: [{ id: "reverseCharm", at: [-1.35, 1.25, -2.2], scale: 1.0, steps: [{ t: -1 }], ball: [{ kind: "rest", t: 0, at: [-1.35, 1.25, -2.2] } as BallSeg] } as unknown as PropS] }],
   /* 13 Dex: Reverse Charm. Mine, mine, mine. */ [{ sc: "dusk", amb: "elb_court_rain", light: "night",
-    cuts: [[null, cu("dusk", "dex", 8, 2.6, 70, { creep: 0.14, at: [-1.6, 0, -2.6], sz: ft(7) })]],
-    actors: [ac("dusk", "dex", ["grin", "smile", 1.4], { at: [-1.6, 0, -2.6], size: s0(ft(7)), gesture: "hold" })],
-    props: [{ id: "reverseCharm", at: [-1.5, 1.7, -2.4], scale: 1.0, steps: [{ t: -1 }], ball: [{ kind: "hold", t: 0, who: "dex", which: "hi" }] } as unknown as PropS] }],
+    cuts: [[null, A([-0.2, 1.9, 0.6], [-1.6, 1.7, -2.6], 40, { creep: 0.14 })]],
+    actors: [ac("dusk", "dex", ["grin", "smile", 1.4], { at: [-1.6, 0, -2.6], size: s0(ft(7)) })],
+    props: [{ id: "reverseCharm", at: [-1.35, 1.25, -2.2], scale: 1.0, steps: [{ t: -1 }], ball: [{ kind: "rest", t: 0, at: [-1.35, 1.25, -2.2] } as BallSeg] } as unknown as PropS] }],
   /* 14 a stolen Reverse Charm flips the rule: the arrow flips; Dex tall against the dusk */ [
-    { sc: "dusk", amb: "elb_court_rain", light: "night", until: { word: "It" }, cuts: [[null, A([-1.0, 1.9, -1.0], [-1.6, 1.75, -2.6], 85, { creep: 0.05 })]],
-      actors: [ac("dusk", "dex", ["grin"], { at: [-1.6, 0, -2.6], size: s0(ft(7)), gesture: "hold" })],
-      props: [{ id: "reverseCharm", at: [-1.5, 1.7, -2.4], scale: 1.0, steps: [{ t: -1 }], ball: [{ kind: "hold", t: 0, who: "dex", which: "hi" }] } as unknown as PropS] },
-    { sc: "dusk", amb: "elb_court_rain", light: "night", cuts: [[null, A([-0.4, 2.0, -0.6], [-1.6, 2.5, -2.6], 55, { creep: 0.06 })], ["bigger", lo("dusk", "dex", 10, 3.4, 24, { creep: 0.1, at: [-1.6, 0, -2.6], sz: ft(7) })]],
+    { sc: "dusk", amb: "elb_court_rain", light: "night", until: { word: "It" }, cuts: [[null, A([-1.1, 1.35, -0.5], [-1.35, 1.25, -2.2], 70, { creep: 0.05 })]],
+      actors: [ac("dusk", "dex", ["grin"], { at: [-1.6, 0, -2.6], size: s0(ft(7)) })],
+      props: [{ id: "reverseCharm", at: [-1.35, 1.25, -2.2], scale: 1.0, steps: [{ t: -1 }], ball: [{ kind: "rest", t: 0, at: [-1.35, 1.25, -2.2] } as BallSeg] } as unknown as PropS] },
+    { sc: "dusk", amb: "elb_court_rain", light: "night", cuts: [[null, A([-0.6, 2.4, -0.2], [-1.5, 2.7, -2.4], 50, { creep: 0.06 })], ["bigger", lo("dusk", "dex", 10, 3.4, 24, { creep: 0.1, at: [-1.6, 0, -2.6], sz: ft(7) })]],
       actors: [ac("dusk", "dex", ["grin"], { at: [-1.6, 0, -2.6], size: s0(ft(7)), gesture: "hips" })],
       props: [{ id: "arrowGlyph", variant: "down>up", at: [-1.5, 2.7, -2.4], scale: 1.4, steps: [{ word: "flips" }] } as PropS] }],
   /* 15 the plan: one true word breaks it (a clear glowing crack, the ghost badge rolling back down, the charm sparking) */ [
-    { sc: "dusk", amb: "elb_court_rain", light: "night", until: { word: "Every" }, cuts: [[null, A([-3.0, 1.15, -4.2], [-3.5, 1.0, -5.5], 35, { creep: 0.1 })], ["lies", A([-0.9, 1.9, -1.3], [-1.6, 1.75, -2.6], 85, { creep: 0.05 })], ["break", A([-1.2, 1.8, -1.0], [-1.55, 1.7, -2.4], 120, { creep: 0.04 })]],
-      actors: [ac("dusk", "leo", ["excited"], { at: [-3.5, 0, -5.5], size: s0(ft(5, 4)), gesture: "pointUp" }), ac("dusk", "dex", ["grin"], { at: [-1.6, 0, -2.6], size: s0(ft(7)), gesture: "hold" })],
-      props: [{ id: "reverseCharm", at: [-1.5, 1.7, -2.4], scale: 1.0, steps: [{ t: -1 }, { word: "break" }], ball: [{ kind: "hold", t: 0, who: "dex", which: "hi" }] } as unknown as PropS] },
-    { sc: "dusk", amb: "elb_court_rain", light: "night", cuts: [[null, A([-3.6, 1.7, -1.0], [-3.4, 2.5, -4.0], 35, { creep: 0.1 })], ["reverse", cu("dusk", "leo", 12, 2.8, 50, { creep: 0.12, at: [-3.5, 0, -5.5], sz: ft(5, 4) })]],
+    { sc: "dusk", amb: "elb_court_rain", light: "night", until: { word: "Every" }, cuts: [[null, A([-3.0, 1.15, -4.2], [-3.5, 1.0, -5.5], 35, { creep: 0.1 })], ["lies", A([-1.2, 1.35, -0.4], [-1.35, 1.25, -2.2], 70, { creep: 0.05 })], ["break", A([-1.2, 1.3, -0.7], [-1.35, 1.25, -2.2], 85, { creep: 0.04 })]],
+      actors: [ac("dusk", "leo", ["excited"], { at: [-3.5, 0, -5.5], size: s0(ft(5, 4)) }), ac("dusk", "dex", ["grin"], { at: [-1.6, 0, -2.6], size: s0(ft(7)) })],
+      props: [{ id: "reverseCharm", at: [-1.35, 1.25, -2.2], scale: 1.0, steps: [{ t: -1 }, { word: "break" }], ball: [{ kind: "rest", t: 0, at: [-1.35, 1.25, -2.2] } as BallSeg] } as unknown as PropS] },
+    { sc: "dusk", amb: "elb_court_rain", light: "night", cuts: [[null, A([-3.0, 1.2, -2.6], [-3.5, 1.1, -5.5], 35, { creep: 0.1 })], ["reverse", cu("dusk", "leo", 12, 2.8, 50, { creep: 0.12, at: [-3.5, 0, -5.5], sz: ft(5, 4) })]],
       actors: [ac("dusk", "leo", ["determined"], { at: [-3.5, 0, -5.5], size: s0(ft(5, 4)), gesture: "fists" }), ac("dusk", "dex", ["grin"], { at: [-1.6, 0, -2.6], size: s0(ft(7)) })],
       props: [ht("dex", "7'0\">5'0\"", [{ t: 0.05 }, { word: "reverse" }]), puff("dex", "down", "reverse", { lift: -0.7 })] }],
   /* 16 I needed Dex to tell the truth: his towering shadow strides past the school, Leo's fist */ [
@@ -182,7 +182,7 @@ const SEGS: Seg[][] = [
     { sc: "dusk", amb: "elb_court_rain", light: "night", cuts: [[null, cu("dusk", "leo", 10, 2.6, 50, { creep: 0.12, at: [-3.5, 0, -5.5], sz: ft(5, 4) })], ["never", A([-3.4, 1.3, -4.0], [-3.5, 1.2, -5.5], 70, { creep: 0.06 })]],
       actors: [ac("dusk", "leo", ["determined"], { at: [-3.5, 0, -5.5], size: s0(ft(5, 4)), gesture: "fists" })], props: [ht("leo", "5'4\"", SHOW)] }],
   /* 17 the next morning: the bare trophy shelf, Dex marches, bursts through the office door (glitch cut #3 on "marched") */ [
-    { sc: "office", amb: "elb_principal", light: "interior", until: { word: "Dex" }, cuts: [[null, A([0.15, 2.1, 0.2], [0.15, 2.05, -2.6], 55, { creep: 0.08 })], ["vanished.", A([0.15, 2.0, -0.6], [0.15, 2.1, -2.7], 100, { creep: 0.04 })]],
+    { sc: "office", amb: "elb_principal", light: "interior", until: { word: "Dex" }, cuts: [[null, A([0.15, 1.9, 0.9], [0.15, 2.0, -2.6], 24, { creep: 0.08 })], ["vanished.", A([0.15, 2.0, -0.6], [0.15, 2.1, -2.7], 100, { creep: 0.04 })]],
       actors: [], props: [] },
     { sc: "hall", amb: "elb_school_hall", light: "interior", until: { word: "straight" }, cuts: [[null, A([0.0, 1.3, 3.2], [0.0, 1.4, -3.0], 30, { creep: 0.1 })]],
       actors: [ac("hall", "dex", ["angry"], { at: [0.0, 0, -6.5], size: s0(ft(7)), walk: { to: [0.0, 0, 0.8], t0: 0.0, t1: 2.4, view: "front" } }), ac("hall", "kidE", ["scared"], { at: [1.4, 0, -3.5], play: [{ ...w("marched", 0.6), kind: "step", dir: 1, go: [0.7, 0] }] }), ac("hall", "kidF", ["scared"], { at: [-1.4, 0, -4.2], play: [{ ...w("marched", 0.6), kind: "step", dir: -1, go: [-0.7, 0] }] })], props: [ht("dex", "7'0\"", SHOW)] },
@@ -190,33 +190,33 @@ const SEGS: Seg[][] = [
       actors: [ac("office", "dex", ["angry"], { at: [-1.7, 0, 1.4], size: s0(ft(7)), walk: { to: [0.0, 0, 0.2], t0: 0.3, t1: 1.3, view: "front" } }), ac("office", "hale", ["stern"], { mode: "sit" })], props: [ht("dex", "7'0\"", SHOW)], shake: [{ word: "principal's" }] as never }],
   /* 18 Dex slams the desk and points at Leo */ [
     { sc: "office", amb: "elb_principal", light: "interior", until: { word: "it" }, cuts: [[null, lo("office", "dex", 14, 2.6, 28, { creep: 0.1, at: [0.0, 0, 0.2], sz: ft(7) })]],
-      actors: [ac("office", "dex", ["angry"], { at: [0.0, 0, 0.2], size: s0(ft(7)), gesture: "point" }), ac("office", "hale", ["stern"], { mode: "sit" }), ac("office", "leo", ["nervous"], { size: s0(ft(5, 4)) })], props: [ht("dex", "7'0\"", SHOW)] },
+      actors: [ac("office", "dex", ["angry"], { at: [0.0, 0, 0.2], size: s0(ft(7)) }), ac("office", "hale", ["stern"], { mode: "sit" }), ac("office", "leo", ["nervous"], { size: s0(ft(5, 4)) })], props: [ht("dex", "7'0\"", SHOW)] },
     { sc: "office", amb: "elb_principal", light: "interior", cuts: [[null, cu("office", "hale", -12, 2.6, 50, { creep: 0.12, sz: 1 })], ["saw", A([1.0, 1.6, 1.8], [0.0, 1.3, -1.0], 40, { creep: 0.1 })]],
       actors: [ac("office", "hale", ["stern", "suspicious", 1.6], { mode: "sit" }), ac("office", "dex", ["angry"], { at: [0.0, 0, 0.2], size: s0(ft(7)) }), ac("office", "leo", ["nervous"], { size: s0(ft(5, 4)) })], props: [] }],
   /* 19 eight feet; head hits the ceiling lamp */ [{ sc: "office", amb: "elb_principal", light: "interior",
-    cuts: [[null, lo("office", "dex", 8, 3.2, 24, { creep: 0.12, at: [0.35, 0, 0.0], sz: ft(7) }), true], ["head", A([0.9, 1.7, 1.6], [0.35, 2.15, -0.2], 85, { creep: 0.05 })]],
+    cuts: [[null, lo("office", "dex", 8, 3.2, 24, { creep: 0.12, at: [0.35, 0, 0.0], sz: ft(7) }), true], ["head", A([1.3, 1.8, 1.8], [0.35, 2.1, -0.4], 50, { creep: 0.05 })]],
     actors: [ac("office", "dex", ["grin", "pained", 2.0], { at: [0.35, 0, 0.0], size: [...s0(ft(7)), sk("Eight", ft(8), { dt: -0.05 })], gesture: "hips" }), ac("office", "hale", ["stern"], { mode: "sit" })],
     props: [ht("dex", "7'0\">8'0\"", [{ t: 0.1 }, { word: "Eight" }]), puff("dex", "up", "Eight", { lift: -0.8 }), { id: "ceilingLamp", variant: "1.4", at: [0.35, 0.4, -0.5], steps: SHOW } as PropS], shake: [{ word: "lamp." }] as never }],
   /* 20 Hale: Leo, is this true? */ [{ sc: "office", amb: "elb_principal", light: "interior",
     cuts: [[null, cu("office", "hale", -8, 2.6, 50, { creep: 0.12 })]],
     actors: [ac("office", "hale", ["stern", "suspicious", 1.0], { mode: "sit", gesture: "hold" }), ac("office", "dex", ["pained"], { at: [0.35, 0, 0.0], size: s0(ft(8)) }), ac("office", "leo", ["nervous"], { size: s0(ft(5, 4)) })],
-    props: [{ id: "ceilingLamp", variant: "0", at: [0.35, 0.4, -0.5], steps: SHOW } as PropS] }],
+    props: [] }],
   /* 21 I stayed calm, looked up, way up, and smiled */ [{ sc: "office", amb: "elb_principal", light: "interior",
-    cuts: [[null, hi("office", "leo", 10, 2.8, 35, { creep: 0.1, sz: ft(5, 4) })], ["up,", A([-0.9, 0.5, 1.6], [0.35, 2.0, 0.0], 24, { creep: 0.1 })]],
+    cuts: [[null, hi("office", "leo", 10, 2.2, 28, { creep: 0.1, sz: ft(5, 4) })], ["up,", A([-0.9, 0.5, 1.6], [0.35, 2.0, 0.0], 24, { creep: 0.1 })]],
     actors: [ac("office", "leo", ["smile"], { size: s0(ft(5, 4)), gesture: "hang" }), ac("office", "dex", ["grin"], { at: [0.35, 0, 0.0], size: s0(ft(8)) }), ac("office", "hale", ["stern"], { mode: "sit" })], props: [] }],
   /* 22 Leo: the bait */ [{ sc: "office", amb: "elb_principal", light: "interior",
     cuts: [[null, cu("office", "leo", -8, 2.4, 50, { creep: 0.12, sz: ft(5, 4) })], ["even", cu("office", "dex", 0, 3.4, 85, { creep: 0.1, at: [0.35, 0, 0.0], sz: ft(8) })], ["pull", A([1.2, 1.3, 2.2], [-0.3, 1.2, -0.4], 34, { creep: 0.08 })]],
     actors: [ac("office", "leo", ["smile", "grin", 1.8], { size: s0(ft(5, 4)), gesture: "shrug" }), ac("office", "dex", ["grin", "angry", 2.4], { at: [0.35, 0, 0.0], size: s0(ft(8)) }), ac("office", "hale", ["suspicious"], { mode: "sit" })], props: [] }],
   /* 23 Dex's face goes red, steam, fists */ [{ sc: "office", amb: "elb_principal", light: "interior",
-    cuts: [[null, cu("office", "dex", 0, 3.6, 85, { creep: 0.12, at: [0.35, 0, 0.0], sz: ft(8) })], ["clenched", A([0.5, 1.2, 1.2], [0.5, 1.2, -0.1], 70, { creep: 0.06 })]],
+    cuts: [[null, cu("office", "dex", 0, 3.2, 70, { creep: 0.12, at: [0.35, 0, 0.0], sz: ft(8) })], ["clenched", A([1.0, 1.3, 1.7], [0.35, 1.3, 0.0], 40, { creep: 0.06 })]],
     actors: [ac("office", "dex", ["angry"], { at: [0.35, 0, 0.0], size: s0(ft(8)), gesture: "fists", keys: [{ t: 0, expr: "grin" }, { t: 0.9, d: 0.3, expr: "angry", gesture: "fists", tilt: -4 }] }), ac("office", "leo", ["smile"], { size: s0(ft(5, 4)) })], props: [] }],
   /* 24 Dex blurts the truth: slams the trophy from his backpack onto the desk */ [
     { sc: "office", amb: "elb_principal", light: "interior", until: { word: "What" }, cuts: [[null, lo("office", "dex", 12, 2.8, 24, { creep: 0.12, at: [0.35, 0, 0.0], sz: ft(8) }), true], ["stole", A([0.8, 1.45, 0.6], [0.0, 1.0, -1.25], 50, { creep: 0.08 })]],
       actors: [ac("office", "dex", ["angry", "angry", 1.0], { at: [0.35, 0, 0.0], size: s0(ft(8)), gesture: "hold", hold: "trophy" }), ac("office", "hale", ["shock"], { mode: "sit" })], props: [ht("dex", "8'0\"", [{ t: 0.1 }]), { id: "schoolTrophy", at: [0.0, 0.82, -1.3], scale: 1.0, steps: [{ word: "stole" }] } as PropS], shake: [{ word: "Fine!" }, { word: "stole" }] as never },
-    { sc: "office", amb: "elb_principal", light: "interior", cuts: [[null, cu("office", "hale", -6, 2.4, 50, { creep: 0.12 })], ["about", cu("office", "dex", 0, 3.4, 70, { creep: 0.12, at: [0.35, 0, 0.0], sz: ft(8) })]],
+    { sc: "office", amb: "elb_principal", light: "interior", cuts: [[null, A([0.9, 1.4, 0.9], [0.0, 0.95, -1.6], 34, { creep: 0.1 })], ["about", cu("office", "dex", 0, 3.4, 70, { creep: 0.12, at: [0.35, 0, 0.0], sz: ft(8) })]],
       actors: [ac("office", "hale", ["shock", "stern", 1.0], { mode: "sit" }), ac("office", "dex", ["scared"], { at: [0.35, 0, 0.0], size: s0(ft(8)), gesture: "coverMouth" })], props: [ht("dex", "8'0\"", SHOW), { id: "schoolTrophy", at: [0.0, 0.82, -1.3], scale: 1.0, steps: SHOW } as PropS] }],
   /* 25 the charm falls from his pocket, hits the carpet and cracks */ [{ sc: "office", amb: "elb_principal", light: "interior",
-    cuts: [[null, cu("office", "dex", 0, 3.2, 50, { creep: 0.1, at: [0.35, 0, 0.0], sz: ft(8) })], ["Reverse", A([0.7, 1.0, 1.4], [0.45, 1.25, 0.1], 85, { creep: 0.05 })], ["dropped", A([0.9, 0.5, 1.9], [0.55, 0.9, 0.3], 40, { creep: 0.06 })], ["cracked.", A([0.6, 0.35, 1.2], [0.6, 0.07, 0.5], 85, { creep: 0.04 })]],
+    cuts: [[null, cu("office", "dex", 0, 3.2, 50, { creep: 0.1, at: [0.35, 0, 0.0], sz: ft(8) })], ["Reverse", A([0.7, 1.0, 1.4], [0.45, 1.25, 0.1], 85, { creep: 0.05 })], ["dropped", A([0.9, 0.5, 1.9], [0.55, 0.9, 0.3], 40, { creep: 0.06 })], ["cracked.", A([0.9, 0.55, 2.0], [0.6, 0.12, 0.5], 55, { creep: 0.04 })]],
     actors: [ac("office", "dex", ["scared"], { at: [0.35, 0, 0.0], size: s0(ft(8)) }), ac("office", "hale", ["shock"], { mode: "sit" }), ac("office", "leo", ["shock"], { size: s0(ft(5, 4)) })],
     props: [{ id: "reverseCharm", at: [0.5, 1.2, 0.1], scale: 1.3, steps: [{ t: -1 }, { word: "cracked." }], ball: [{ kind: "hold", t: 0, who: "dex", which: "lo" } as BallSeg, { ...w("dropped", 0.1), kind: "flight", from: { who: "dex", up: 0.7 }, to: [0.6, 0.07, 0.5], dur: 0.8, apex: 0.15 } as BallSeg, { ...w("dropped", 0.9), kind: "rest", at: [0.6, 0.07, 0.5] } as BallSeg] } as unknown as PropS, ht("dex", "8'0\"", SHOW)] }],
   /* 26 it shatters (glitch cut #4 on "shattered", bass drop, purple ring) */ [{ sc: "office", amb: "elb_principal", light: "interior",
@@ -230,25 +230,25 @@ const SEGS: Seg[][] = [
     { sc: "office", amb: "elb_principal", light: "interior", until: { word: "Six" }, cuts: [[null, cu("office", "dex", 0, 2.2, 50, { creep: 0.1, at: [0.35, 0, 0.0], sz: ft(2) })]],
       actors: [ac("office", "dex", ["scared"], { at: [0.35, 0, 0.0], size: [...s0(ft(5)), sk("Two", ft(2), { dt: -0.05, dur: 0.5 })], gesture: "spread" }), ac("office", "hale", ["shock"], { mode: "sit" })],
       props: [ht("dex", "5'0\">2'0\"", [{ t: 0.1 }, { word: "Two" }]), puff("dex", "down", "Two", { lift: -0.3, scale: 0.8 })] },
-    { sc: "office", amb: "elb_principal", light: "interior", cuts: [[null, A([0.9, 1.9, 1.0], [0.1, 0.8, -1.2], 45, { creep: 0.08 })], ["inches.", A([0.5, 1.35, -0.2], [0.1, 0.85, -1.2], 75, { creep: 0.05 }), true]],
+    { sc: "office", amb: "elb_principal", light: "interior", cuts: [[null, A([0.9, 1.6, 0.6], [0.1, 1.0, -1.2], 40, { creep: 0.08 })], ["inches.", A([0.1, 1.1, -0.6], [0.0, 0.92, -1.2], 60, { creep: 0.05 }), true]],
       actors: [ac("office", "dexT", ["scared"], { at: [0.0, 0.78, -1.2], size: [...s0(ft(2)), sk("Six", ft(0, 6), { dt: -0.05, dur: 0.4 })], gesture: "spread" }), ac("office", "hale", ["shock"], { mode: "sit", gesture: "hold" })],
-      props: [ht("dexT", "2'0\">0'6\"", [{ t: 0.1 }, { word: "Six" }], 0.1), puff("dexT", "down", "Six", { lift: -0.05, scale: 0.35 })] }],
+      props: [ht("dexT", "2'0\">0'6\"", [{ t: 0.1 }, { word: "Six" }], 0.03, 0.18), puff("dexT", "down", "Six", { lift: -0.05, scale: 0.35 })] }],
   /* 28 six-inch Dex stands on the desk beside a pencil taller than he is (extreme macro bird's-eye) */ [
-    { sc: "office", amb: "elb_principal", light: "interior", until: { word: "next" }, cuts: [[null, A([0.2, 1.9, -1.15], [0.2, 0.78, -1.25], 38, { creep: 0.04 })], ["desk,", A([0.7, 0.95, -0.75], [0.2, 0.86, -1.25], 85, { creep: 0.04 })]],
+    { sc: "office", amb: "elb_principal", light: "interior", until: { word: "next" }, cuts: [[null, A([0.45, 1.15, -0.4], [0.18, 0.92, -1.2], 30, { creep: 0.04 })], ["desk,", A([0.8, 1.0, -0.7], [0.15, 0.9, -1.2], 50, { creep: 0.04 })]],
       actors: [ac("office", "dexT", ["scared"], { at: [0.0, 0.78, -1.2], size: s0(ft(0, 6)), gesture: "hang" })],
-      props: [{ id: "giantPencil", at: [0.34, 0.82, -1.25], steps: SHOW } as PropS, { id: "coffeeMug", at: [0.52, 0.82, -1.28], scale: 1.5, steps: SHOW } as PropS, ht("dexT", "0'6\"", SHOW, 0.1)] },
-    { sc: "office", amb: "elb_principal", light: "interior", cuts: [[null, A([-0.1, 0.92, -0.72], [0.2, 0.9, -1.25], 70, { creep: 0.04 })], ["taller", A([0.3, 0.84, -0.7], [0.34, 1.0, -1.25], 85, { creep: 0.04 })]],
+      props: [{ id: "giantPencil", at: [0.34, 0.82, -1.25], steps: SHOW } as PropS, ht("dexT", "0'6\"", SHOW, 0.03, 0.18)] },
+    { sc: "office", amb: "elb_principal", light: "interior", cuts: [[null, A([0.45, 1.0, -0.4], [0.15, 0.92, -1.2], 28, { creep: 0.04 })], ["taller", A([0.7, 0.9, -0.5], [0.3, 1.0, -1.25], 55, { creep: 0.04 })]],
       actors: [ac("office", "dexT", ["nervous"], { at: [0.0, 0.78, -1.2], size: s0(ft(0, 6)), gesture: "hang", slump: 0.4 })],
-      props: [{ id: "giantPencil", at: [0.34, 0.82, -1.25], steps: SHOW } as PropS, { id: "coffeeMug", at: [0.52, 0.82, -1.28], scale: 1.5, steps: SHOW } as PropS] }],
+      props: [{ id: "giantPencil", at: [0.34, 0.82, -1.25], steps: SHOW } as PropS] }],
   /* 29 Dex: Uh. Guys? (a tiny wave) */ [{ sc: "office", amb: "elb_principal", light: "interior",
-    cuts: [[null, A([0.0, 0.96, -0.66], [0.0, 0.9, -1.2], 85, { creep: 0.05 })]],
-    actors: [ac("office", "dexT", ["scared", "nervous", 0.8], { at: [0.0, 0.78, -1.2], size: s0(ft(0, 6)), gesture: "wave" })], props: [{ id: "coffeeMug", at: [0.52, 0.82, -1.28], scale: 1.5, steps: SHOW } as PropS, ht("dexT", "0'6\"", SHOW, 0.1)] }],
+    cuts: [[null, A([0.0, 1.0, -0.7], [0.0, 0.88, -1.2], 65, { creep: 0.05 })]],
+    actors: [ac("office", "dexT", ["scared", "nervous", 0.8], { at: [0.0, 0.78, -1.2], size: s0(ft(0, 6)), gesture: "wave" })], props: [ht("dexT", "0'6\"", SHOW, 0.03, 0.18)] }],
   /* 30 Hale lifts his coffee mug and looks down over his glasses */ [{ sc: "office", amb: "elb_principal", light: "interior",
     cuts: [[null, cu("office", "hale", -10, 2.4, 50, { creep: 0.1 })], ["looked", A([0.5, 1.15, -0.4], [0.0, 0.85, -1.2], 60, { creep: 0.06 })]],
-    actors: [ac("office", "hale", ["stern", "suspicious", 1.8], { mode: "sit", gesture: "hold", hold: "coffeeMugHeld" }), ac("office", "dexT", ["scared"], { at: [0.0, 0.78, -1.2], size: s0(ft(0, 6)) })], props: [{ id: "detentionSlip", at: [0.45, 0.83, -1.0], steps: [{ t: -1 }] } as PropS] }],
+    actors: [ac("office", "hale", ["stern", "suspicious", 1.8], { mode: "sit", gesture: "hold", hold: "coffeeMugHeld" }), ac("office", "dexT", ["scared"], { at: [0.0, 0.78, -1.2], size: s0(ft(0, 6)) })], props: [] }],
   /* 31 Hale: Detention, Dex. (the slip, the pen scratch) */ [{ sc: "office", amb: "elb_principal", light: "interior",
-    cuts: [[null, A([0.2, 1.8, -0.5], [0.2, 0.82, -1.2], 45, { creep: 0.06 })], ["Detention,", cu("office", "hale", 6, 2.4, 50, { creep: 0.1 })]],
-    actors: [ac("office", "hale", ["stern"], { mode: "sit", gesture: "write" }), ac("office", "dexT", ["sad"], { at: [0.0, 0.78, -1.2], size: s0(ft(0, 6)), slump: 0.5 })], props: [{ id: "detentionSlip", at: [0.45, 0.83, -1.0], steps: SHOW } as PropS] }],
+    cuts: [[null, A([0.7, 1.4, 0.5], [0.1, 0.95, -1.6], 34, { creep: 0.06 })], ["month.", A([0.3, 1.1, -0.45], [0.3, 0.83, -0.95], 70, { creep: 0.06 })]],
+    actors: [ac("office", "hale", ["stern"], { mode: "sit", gesture: "write" }), ac("office", "dexT", ["sad"], { at: [0.0, 0.78, -1.2], size: s0(ft(0, 6)), slump: 0.5 })], props: [{ id: "detentionSlip", at: [0.3, 0.83, -0.95], steps: SHOW } as PropS] }],
   /* 32 the callback: Leo lies, crossed fingers, pop, 5'4" -> 4'4" */ [
     { sc: "hall", amb: "elb_school_hall", light: "interior", until: { word: "Not" }, cuts: [[null, A([0.9, 1.35, 3.0], [-0.1, 1.2, -0.4], 30, { creep: 0.1 })], ["proud.", cu("hall", "leo", -8, 2.8, 50, { creep: 0.12, at: [0.2, 0, 0.0], sz: ft(5, 4) })]],
       actors: [ac("hall", "leo", ["smile"], { at: [0.2, 0, 0.0], size: s0(ft(5, 4)), gesture: "crossArms" }), ac("hall", "sam", ["smile"], { at: [-1.1, 0, -0.6], size: s0(ft(4, 6)) })], props: [ht("leo", "5'4\"", SHOW), ht("sam", "4'6\"", SHOW)] },
@@ -263,8 +263,10 @@ const beatsOf = (cuts: Cut[]) => cuts.length < 2 ? {} : { cams: cuts.map(([wd, c
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9'—-]/g, "");
 /** the token index of the n-th word in a line (exact match first, then a prefix) */
 const tokIdx = (text: string, word: string, n = 1) => { const toks = text.split(/\s+/).map(norm), key = norm(word); const ex = toks.map((t, i) => (t === key ? i : -1)).filter((i) => i >= 0); const pre = toks.map((t, i) => (t.startsWith(key) ? i : -1)).filter((i) => i >= 0); return (ex.length >= n ? ex : pre)[n - 1] ?? 0; };
+/** camera beats dropped to hold the 1.5-2 s pacing target: "line:word" (pacing pass, 28 Nov) */
+const DROP = new Set(["four", "Mia", "slid", "broke", "Taller", "aced", "lies", "reverse", "vanished.", "saw", "up,", "pull", "about", "looked", "month.", "taller", "Park", "dusk,", "whispered", "proud.", "foot."]);
 const shotsOf = () => S.flatMap(([w0, text, snd], i) => {
-  const segs = SEGS[i], toks = text.split(/\s+/).filter(Boolean), starts = segs.map((_, j) => (j === 0 ? 0 : tokIdx(text, segs[j - 1].until!.word, segs[j - 1].until!.n ?? 1)));
+  const segs = SEGS[i].map((g) => ({ ...g, cuts: g.cuts.filter((c, j) => j === 0 || !DROP.has(String(c[0]))) })), toks = text.split(/\s+/).filter(Boolean), starts = segs.map((_, j) => (j === 0 ? 0 : tokIdx(text, segs[j - 1].until!.word, segs[j - 1].until!.n ?? 1)));
   return segs.map((sg, j) => {
     const from = starts[j], to = j + 1 < segs.length ? starts[j + 1] : toks.length, slice = toks.slice(from, to).join(" ");
     const mine = (snd ?? []).flatMap(([word, n, name, gain, delay]) => {
@@ -286,7 +288,7 @@ export const REVERSE_LIE_1: Storyboard = {
   // Morning Mood, the channel's signature score (assets/music/morning-mood.mp3, public domain), straight through; it ducks 8 dB under every shrink / grow pop, the charm hits and the shatter
   music: { file: "morning-mood", gain: 0 },
   crowdSfx: true,
-  wordSfxMap: {},
+  wordSfxMap: { lie: null, six: null, seven: null, broke: null, pizza: null, mug: null, dropped: null },
   engine: 4, motionBlur: true, controlledBlur: true,
   blurIn: { dur: 0.45, px: 14 },
   glitch: [{ word: "Dex", n: 1 }, { word: "Behind", n: 1 }, { word: "marched", n: 1 }, { word: "shattered", n: 1 }],

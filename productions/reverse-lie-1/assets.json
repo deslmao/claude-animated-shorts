@@ -1,0 +1,90 @@
+{
+ "reused": 61,
+ "missing": [
+  "sfx viral_dun_dun_dun",
+  "sfx viral_ding"
+ ],
+ "byKind": {
+  "character": [
+   "leoHoodie",
+   "dexJ",
+   "kidA",
+   "kidC",
+   "kidE",
+   "kidB",
+   "kidD",
+   "kidF",
+   "coach",
+   "mrsLee",
+   "hale"
+  ],
+  "set": [
+   "e4Hallway",
+   "e4Classroom",
+   "e4Cafe",
+   "e4Court",
+   "e4Principal"
+  ],
+  "camera": [
+   "at"
+  ],
+  "light": [
+   "interior",
+   "night"
+  ],
+  "ambience": [
+   "elb_school_hall",
+   "elb_classroom",
+   "elb_cafe",
+   "elb_court_rain",
+   "elb_principal"
+  ],
+  "prop": [
+   "heightBadge",
+   "popPuff",
+   "pizzaTray",
+   "brokenLocker",
+   "reverseCharm",
+   "arrowGlyph",
+   "ceilingLamp",
+   "schoolTrophy",
+   "giantPencil",
+   "detentionSlip"
+  ],
+  "sfx": [
+   "el_ui_pop",
+   "whoosh_short",
+   "el_shrink_pop",
+   "el_pen_scratch",
+   "el_locker_slam",
+   "el_glitch_cut",
+   "el_grow_pop",
+   "viral_dun_dun_dun",
+   "el_charm_hum",
+   "el_glyph_flip",
+   "el_charm_crack",
+   "viral_ding",
+   "el_door_bang",
+   "el_desk_slam",
+   "el_lamp_bump",
+   "el_steam_hiss",
+   "el_knuckle_crack",
+   "el_charm_shatter",
+   "el_bass_drop",
+   "el_tiny_squeak",
+   "el_pencil_creak",
+   "el_coffee_sip"
+  ],
+  "act": [
+   "neutral"
+  ],
+  "item": [
+   "clipboard",
+   "notebook",
+   "pizzaSlice",
+   "mathTest",
+   "trophy",
+   "coffeeMugHeld"
+  ]
+ }
+}

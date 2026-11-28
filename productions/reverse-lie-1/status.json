@@ -3,10 +3,106 @@
  "composition": "Short-reverse-lie-1",
  "stages": {
   "validate": {
+   "state": "done",
+   "at": "2026-11-28T13:29:11.635Z",
+   "inputs": "09fdd6e6395269n",
+   "detail": "valid; 70 warning(s):\n  pacing: a visual change every 1.35 s on average is faster than the 1.5-2 s target\n  total length 149.0 s (Shorts target 55-65 s)\n  shot 11 (e4Hallway): prop \"brokenLocker\" overlaps something already in the set at [-2.1, -0.9]\n  shot 20 (e4Hallway): dex: walk 0-2.2 s outside the shot\n  shot 20 (e4Hallway): leo: walk 0.2-2.2 s outside the shot\n  shot 29 (e4Court): dex: walk 0-3.6 s outside the shot\n  shot 32 (e4Hallway): dex: walk 0-2.4 s outside the shot\n  shot 1 (e4Hallway): sam fills 30 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 1 (e4Hallway): leo fills 29 % of the frame in the foreground @2.4s (is it hiding the action?)\n  shot 1 (e4Hallway): dex fills 34 % of the frame in the foreground @6.6s (is it hiding the action?)\n  shot 2 (e4Hallway): tia fills 49 % of the frame in the foreground @2.0s (is it hiding the action?)\n  shot 4 (e4Classroom): sam fills 59 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 5 (e4Classroom): sam fills 31 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 6 (e4Classroom): park fills 40 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 6 (e4Classroom): sam fills 41 % of the frame in the foreground @1.6s (is it hiding the action?)\n  shot 7 (e4Cafe): mia fills 33 % of the frame in the foreground @0.8s (is it hiding the action?)\n  shot 8 (e4Cafe): mia fills 25 % of the frame in the foreground @0.6s (is it hiding the action?)\n  shot 9 (e4Cafe): leo fills 27 % of the frame in the foreground @1.4s (is it hiding the action?)\n  shot 10 (e4Cafe): leo fills 56 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 11 (e4Hallway): dex fills 32 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 11 (e4Hallway): leo fills 29 % of the frame in the foreground @1.8s (is it hiding the action?)\n  shot 12 (e4Hallway): dex fills 27 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 13 (e4Hallway): dex fills 78 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 14 (e4Hallway): dex fills 37 % of the frame in the foreground @2.0s (is it hiding the action?)\n  shot 15 (e4Hallway): dex fills 26 % of the frame in the foreground @1.0s (is it hiding the action?)\n  shot 16 (e4Classroom): lee fills 59 % of the frame in the foreground @1.2s (is it hiding the action?)\n  shot 16 (e4Classroom): dex fills 53 % of the frame in the foreground @1.8s (is it hiding the action?)\n  shot 17 (e4Classroom): dex fills 32 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 19 (e4Hallway): leo fills 51 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 21 (e4Court): dex fills 41 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 21 (e4Court): leo fills 61 % of the frame in the foreground @1.2s (is it hiding the action?)\n  shot 22 (e4Court): dex fills 56 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 23 (e4Court): dex fills 27 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 24 (e4Court): dex fills 27 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 25 (e4Court): dex fills 97 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 27 (e4Court): leo fills 92 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 27 (e4Court): dex fills 97 % of the frame in the foreground @0.4s (is it hiding the action?)\n  shot 28 (e4Court): leo fills 56 % of the frame in the foreground @1.8s (is it hiding the action?)\n  shot 30 (e4Court): leo fills 60 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 30 (e4Court): leo's hand (fists) is out of frame @1.2s (side): widen the shot or change the gesture\n  shot 33 (e4Principal): dex fills 70 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 34 (e4Principal): dex fills 32 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 35 (e4Principal): dex fills 28 % of the frame in the foreground @1.2s (is it hiding the action?)\n  shot 38 (e4Principal): leo fills 29 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 38 (e4Principal): dex fills 31 % of the frame in the foreground @1.4s (is it hiding the action?)\n  shot 39 (e4Principal): leo's hand (shrug) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 39 (e4Principal): leo fills 66 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 39 (e4Principal): dex fills 86 % of the frame in the foreground @1.4s (is it hiding the action?)\n  shot 40 (e4Principal): dex fills 85 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 40 (e4Principal): dex's hand (fists) is out of frame @1.4s (side): widen the shot or change the gesture\n  shot 41 (e4Principal): dex fills 26 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 41 (e4Principal): hale fills 31 % of the frame in the foreground @1.6s (is it hiding the action?)\n  shot 42 (e4Principal): dex fills 76 % of the frame in the foreground @1.2s (is it hiding the action?)\n  shot 43 (e4Principal): dex fills 55 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 43 (e4Principal): hale fills 42 % of the frame in the foreground @2.6s (is it hiding the action?)\n  shot 44 (e4Principal): dex fills 31 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 45 (e4Principal): dex fills 25 % of the frame in the foreground @3.2s (is it hiding the action?)\n  shot 45 (e4Principal): dex's raised hand (spread) is out of frame @4.6s (side): widen the shot or change the gesture\n  shot 46 (e4Principal): dex's raised hand (spread) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 46 (e4Principal): dex fills 90 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 47 (e4Principal): dexT fills 40 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 47 (e4Principal): dexT's raised hand (spread) is out of frame @0.4s (side): widen the shot or change the gesture\n  shot 48 (e4Principal): dexT fills 55 % of the frame in the foreground @1.6s (is it hiding the action?)\n  shot 49 (e4Principal): dexT fills 52 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 50 (e4Principal): dexT fills 55 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 51 (e4Principal): dexT fills 31 % of the frame in the foreground @2.2s (is it hiding the action?)\n  shot 52 (e4Principal): hale fills 31 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 53 (e4Hallway): leo fills 25 % of the frame in the foreground @0.6s (is it hiding the action?)\n  shot 54 (e4Hallway): leo fills 76 % of the frame in the foreground @0.0s (is it hiding the action?)\n  shot 55 (e4Hallway): leo fills 42 % of the frame in the foreground @0.0s (is it hiding the action?)"
+  },
+  "assets": {
    "state": "failed",
-   "at": "2026-11-28T13:20:01.169Z",
-   "inputs": "06eca84e4e5ff6",
-   "detail": "17 storyboard error(s):\n  shot 3 (e4Classroom): sam's hand (hold) is out of frame @2.0s (side): widen the shot or change the gesture\n  shot 9 (e4Cafe): leo's raised hand (pointUp) is out of frame @1.6s (side): widen the shot or change the gesture\n  shot 11 (e4Hallway): dex's hand (point) is out of frame @1.0s (side): widen the shot or change the gesture\n  shot 16 (e4Classroom): dex's hand (hold) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 22 (e4Court): dex's hand (hold) is out of frame @1.2s (side): widen the shot or change the gesture\n  shot 23 (e4Court): dex's hand (hold) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 24 (e4Court): dex's hand (hold) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 25 (e4Court): prop \"reverseCharm\" is never in frame (move it into the shot or drop it)\n  shot 27 (e4Court): leo's raised hand (pointUp) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 27 (e4Court): prop \"reverseCharm\" is never in frame (move it into the shot or drop it)\n  shot 34 (e4Principal): dex's hand (point) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 37 (e4Principal): prop \"ceilingLamp\" is never in frame (move it into the shot or drop it)\n  shot 48 (e4Principal): prop \"coffeeMug\" is never in frame (move it into the shot or drop it)\n  shot 49 (e4Principal): prop \"coffeeMug\" is never in frame (move it into the shot or drop it)\n  shot 50 (e4Principal): prop \"coffeeMug\" is never in frame (move it into the shot or drop it)\n  shot 51 (e4Principal): prop \"detentionSlip\" is never in frame (move it into the shot or drop it)\n  shot 52 (e4Principal): prop \"detentionSlip\" is never in frame (move it into the shot or drop it)"
+   "at": "2026-11-28T13:29:20.563Z",
+   "inputs": "09fdd6e6395269",
+   "detail": "2 asset(s) missing from the library: sfx viral_dun_dun_dun, sfx viral_ding (create them: docs/LIBRARY.md \"Adding an asset\")",
+   "data": {
+    "reused": 61,
+    "missing": [
+     "sfx viral_dun_dun_dun",
+     "sfx viral_ding"
+    ],
+    "byKind": {
+     "character": [
+      "leoHoodie",
+      "dexJ",
+      "kidA",
+      "kidC",
+      "kidE",
+      "kidB",
+      "kidD",
+      "kidF",
+      "coach",
+      "mrsLee",
+      "hale"
+     ],
+     "set": [
+      "e4Hallway",
+      "e4Classroom",
+      "e4Cafe",
+      "e4Court",
+      "e4Principal"
+     ],
+     "camera": [
+      "at"
+     ],
+     "light": [
+      "interior",
+      "night"
+     ],
+     "ambience": [
+      "elb_school_hall",
+      "elb_classroom",
+      "elb_cafe",
+      "elb_court_rain",
+      "elb_principal"
+     ],
+     "prop": [
+      "heightBadge",
+      "popPuff",
+      "pizzaTray",
+      "brokenLocker",
+      "reverseCharm",
+      "arrowGlyph",
+      "ceilingLamp",
+      "schoolTrophy",
+      "giantPencil",
+      "detentionSlip"
+     ],
+     "sfx": [
+      "el_ui_pop",
+      "whoosh_short",
+      "el_shrink_pop",
+      "el_pen_scratch",
+      "el_locker_slam",
+      "el_glitch_cut",
+      "el_grow_pop",
+      "viral_dun_dun_dun",
+      "el_charm_hum",
+      "el_glyph_flip",
+      "el_charm_crack",
+      "viral_ding",
+      "el_door_bang",
+      "el_desk_slam",
+      "el_lamp_bump",
+      "el_steam_hiss",
+      "el_knuckle_crack",
+      "el_charm_shatter",
+      "el_bass_drop",
+      "el_tiny_squeak",
+      "el_pencil_creak",
+      "el_coffee_sip"
+     ],
+     "act": [
+      "neutral"
+     ],
+     "item": [
+      "clipboard",
+      "notebook",
+      "pizzaSlice",
+      "mathTest",
+      "trophy",
+      "coffeeMugHeld"
+     ]
+    }
+   }
   }
  }
 }

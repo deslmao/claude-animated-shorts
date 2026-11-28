@@ -10,7 +10,7 @@ import type { BuiltSet } from "../sets/types";
 
 export const CAFE_ROOM = { x0: -3.4, x1: 3.4, z0: -5.8, z1: 3.4, y0: 0.1, y1: 2.9 };
 export const CLASS_ROOM = { x0: -2.8, x1: 2.8, z0: -4.0, z1: 3.2, y0: 0.1, y1: 2.9 };
-export const PRINCIPAL_ROOM = { x0: -2.4, x1: 2.4, z0: -2.6, z1: 2.6, y0: 0.1, y1: 3.0 };
+export const PRINCIPAL_ROOM = { x0: -2.4, x1: 2.4, z0: -2.6, z1: 3.6, y0: 0.1, y1: 3.0 };
 
 const std = (color: string | THREE.Texture, o: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({ ...(typeof color === "string" ? { color } : { map: color }), roughness: 0.85, metalness: 0, ...o });
 const mk = (root: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, o: { cast?: boolean; ry?: number } = {}) => { const mesh = new THREE.Mesh(g, m); mesh.position.set(x, y, z); mesh.rotation.y = o.ry ?? 0; mesh.castShadow = o.cast ?? true; mesh.receiveShadow = true; root.add(mesh); return mesh; };
@@ -120,11 +120,11 @@ const carpetTex = () => { const t = ctex("e4principalcarpet", 256, 256, (g) => {
 const diplomaTex = (name: string) => ctex(name, 128, 96, (g) => { g.fillStyle = "#f4ecd2"; g.fillRect(0, 0, 128, 96); g.strokeStyle = "#8a5a1c"; g.lineWidth = 6; g.strokeRect(4, 4, 120, 88); g.fillStyle = "#3a2a1c"; g.fillRect(24, 28, 80, 5); g.fillRect(34, 44, 60, 4); g.fillRect(34, 56, 60, 4); g.fillStyle = "#c8252d"; g.beginPath(); g.arc(96, 74, 8, 0, 6.3); g.fill(); });
 export const buildE4Principal = (): BuiltSet => {
   const root = new THREE.Group();
-  mk(root, new THREE.PlaneGeometry(5.0, 5.6).rotateX(-Math.PI / 2), std(carpetTex(), { roughness: 0.95 }), 0, 0, 0, { cast: false });
+  mk(root, new THREE.PlaneGeometry(5.0, 7.0).rotateX(-Math.PI / 2), std(carpetTex(), { roughness: 0.95 }), 0, 0, 0.5, { cast: false });
   const wall = std("#d8cdb4", { roughness: 0.9 }), panel = std(woodTex("e4principalpanel", "#6a3e22", 8), { roughness: 0.5 });
-  mk(root, box(5.2, 3.2, 0.2), wall, 0, 1.6, -2.9, { cast: false }); mk(root, box(5.2, 3.2, 0.2), wall, 0, 1.6, 2.9, { cast: false });
-  mk(root, box(0.2, 3.2, 5.8), wall, -2.5, 1.6, 0, { cast: false }); mk(root, box(0.2, 3.2, 5.8), wall, 2.5, 1.6, 0, { cast: false }); mk(root, box(5.2, 0.1, 5.8), std("#ece8de"), 0, 3.15, 0, { cast: false });
-  mk(root, box(5.0, 1.0, 0.06), panel, 0, 0.5, -2.78, { cast: false }); mk(root, box(0.06, 1.0, 5.6), panel, -2.38, 0.5, 0, { cast: false }); mk(root, box(0.06, 1.0, 5.6), panel, 2.38, 0.5, 0, { cast: false });
+  mk(root, box(5.2, 3.2, 0.2), wall, 0, 1.6, -2.9, { cast: false }); mk(root, box(5.2, 3.2, 0.2), wall, 0, 1.6, 4.0, { cast: false });
+  mk(root, box(0.2, 3.2, 7.0), wall, -2.5, 1.6, 0.5, { cast: false }); mk(root, box(0.2, 3.2, 7.0), wall, 2.5, 1.6, 0.5, { cast: false }); mk(root, box(5.2, 0.1, 7.0), std("#ece8de"), 0, 3.15, 0.5, { cast: false });
+  mk(root, box(5.0, 1.0, 0.06), panel, 0, 0.5, -2.78, { cast: false }); mk(root, box(0.06, 1.0, 6.8), panel, -2.38, 0.5, 0.5, { cast: false }); mk(root, box(0.06, 1.0, 6.8), panel, 2.38, 0.5, 0.5, { cast: false });
   // the big desk, a blotter, the chair behind it
   const mah = std("#5a2e1a", { roughness: 0.4, metalness: 0.05 });
   mk(root, box(1.9, 0.07, 0.9), mah, 0, 0.78, -1.3); mk(root, box(1.8, 0.72, 0.8), mah, 0, 0.36, -1.3); mk(root, box(1.0, 0.012, 0.55), std("#1f3a2a", { roughness: 0.8 }), 0, 0.82, -1.25, { cast: false });
