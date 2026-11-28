@@ -1,0 +1,30 @@
+{
+ "hash": "058ec970cd0050",
+ "text": "Uh. Guys?",
+ "voice": "e4Rival",
+ "lead": 0,
+ "end": 0.929,
+ "dur": 0.966531,
+ "words": [
+  {
+   "w": "Uh.",
+   "t0": 0,
+   "t1": 0.244
+  },
+  {
+   "w": "Guys?",
+   "t0": 0.406,
+   "t1": 0.929
+  }
+ ],
+ "voiceId": "loY1uopAz31XyhAEhNSa",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75,
+  "style": 0.35,
+  "use_speaker_boost": true,
+  "speed": 1.04
+ },
+ "created": "2026-11-28T13:20:45.303Z"
+}

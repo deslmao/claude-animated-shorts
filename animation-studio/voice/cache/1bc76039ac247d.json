@@ -1,0 +1,40 @@
+{
+ "hash": "1bc76039ac247d",
+ "text": "Leo, is this true?",
+ "voice": "kdCoach",
+ "lead": 0,
+ "end": 2.276,
+ "dur": 2.324898,
+ "words": [
+  {
+   "w": "Leo,",
+   "t0": 0,
+   "t1": 0.627
+  },
+  {
+   "w": "is",
+   "t0": 1.254,
+   "t1": 1.416
+  },
+  {
+   "w": "this",
+   "t0": 1.486,
+   "t1": 1.649
+  },
+  {
+   "w": "true?",
+   "t0": 1.695,
+   "t1": 2.276
+  }
+ ],
+ "voiceId": "pNInz6obpgDQGcFmaJgB",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.75,
+  "style": 0.55,
+  "use_speaker_boost": true,
+  "speed": 1.12
+ },
+ "created": "2026-11-28T13:20:41.744Z"
+}

@@ -16914,3 +16914,17 @@ We are starting Episode 4 in productions/reverse-lie-1/ (target runtime: ~2:15�
 
 ### Step 1 (Do This Now)
 Write `script.md` (with `OPENING QUESTION:` and `PAYOFF:` at the top, ~2:15–2:30) and the 80–90 beat `shot-list.md` (with `[PROP]` and `[POSE/ACTION]` on every beat) in productions/reverse-lie-1/. Flag any new props, sets, or poses to build in Step 2, then stop and show me the script for a quick thumbs-up before generating audio or previews.
+
+## 28 Nov 2026 — Episode 4 Step 2 go-ahead (verbatim)
+Thumbs up on Step 1—the camera variety, environment pacing, and 1-to-1 prop/action shot list are a huge upgrade.
+
+Make these 5 quick tweaks before locking audio and starting Step 2:
+1. Line 19 & Line 27 (Beats 56, 68, 73): Change "Seven feet six" (`7'6"`) to "Eight feet" (`8'0"`) so Dex's growth stays strictly 1 foot per lie (`5'0"` -> `6'0"` -> `7'0"` -> `8'0"`).
+2. Line 22: Change "Dex couldn't steal that trophy. He's not smart enough to pull it off." to "Please. Dex isn't even smart enough to pull that off." (pure opinion/taunt so Leo doesn't accidentally lie and shrink).
+3. Beats 5–7 (Line 2): Use a different random student (e.g., `5'2"` -> `4'2"`) for the rule demonstration instead of Sam, so Sam shrinking `5'6"` -> `4'6"` on Line 3 isn't repeated back-to-back.
+4. Beats 8–12 (Line 3, Sam's homework lie): Move this scene from `HALL` into `CLASS` (reusing the classroom set you're already building for Line 9) so the first 21 seconds hit 3 distinct environments (`HALL` at 0:00 -> `CLASS` at 0:12 -> `CAFE` at 0:21).
+5. Beats 44–50 (Lines 15–16): Tighten the dusk sequence so it doesn't sag into empty reaction faces—keep visual storytelling active (clear glowing crack on the charm, ghost badge rolling down, and a quick cut showing Dex's towering shadow walking past the school).
+
+All other choices (Principal Hale on Adam preset, 6 rooms, 4 glitch pivots, Hale lifting 2'0" Dex onto the desk, and all flagged Step 2 props/poses/SFX) are approved. Follow every Engine 4 standard (Morning Mood baseline at -14 LUFS dual export, eased keyframe motion, crisp 2D canvas `heightBadge` UI clear of faces and ~72% captions, zero character/camera clipping).
+
+Proceed to Step 2: lock the script and audio masters (trim filler if it runs over 2:30), build the new assets/sets/poses, run preflight, commit, trigger the 540p GitHub Actions preview render, give me the run URL, and stop (do NOT poll GitHub Actions).

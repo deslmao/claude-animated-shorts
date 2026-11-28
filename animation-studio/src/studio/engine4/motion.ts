@@ -20,6 +20,21 @@ export type When2 = { t?: number; word?: string; n?: number; /** seconds added a
 export type PlayKind = "crossover" | "bite" | "pullup" | "brick" | "dunk" | "whip" | "catch" | "shake" | "pushup" | "barpull" | "charge" | "flick" | "slide" | "bow" | "step";
 export type PlayMove = When2 & { kind: PlayKind; /** -1 | 1: which way the fake / the lean goes (screen right = +1) */ dir?: -1 | 1; /** world glide [x, z] metres */ go?: [number, number]; /** jump height m */ rise?: number; /** pushup / barpull: how many reps and seconds per rep */ reps?: number; per?: number; /** pushup: how far (0..1) the arms tire and the body sags near the end */ tire?: number };
 export const PLAY_DUR: Record<PlayKind, number> = { crossover: 0.8, bite: 0.8, pullup: 1.0, brick: 1.0, dunk: 0.9, whip: 0.5, catch: 0.5, shake: 0.6, pushup: 1.0, barpull: 1.0, charge: 1.0, flick: 0.5, slide: 1.4, bow: 2.0, step: 0.7 };
+/** Engine 4 (Episode 4): an actor's body size over a shot. Each key eases the scale from the previous value to `to` over `dur` s with a snappy overshoot; a key before its time leaves the size at 1 */
+export type SizeKey = When2 & { to: number; dur?: number };
+export const sizeAt = (keys: SizeKey[] | undefined, tt: number): number => {
+  if (!keys?.length) return 1;
+  let cur = 1;
+  for (const k of [...keys].sort((a, b) => (a.t ?? 0) - (b.t ?? 0))) {
+    const t0 = k.t ?? 0, d = k.dur ?? 0.35;
+    if (tt < t0) break;
+    if (d <= 0.02) { cur = k.to; continue; }
+    const u = c01((tt - t0) / d);
+    cur = cur + (k.to - cur) * (u >= 1 ? 1 : easeOutBack(u, 1.9));
+    if (u < 1) break;
+  }
+  return Math.max(0.02, cur);
+};
 export type PlayOut = { /** the profile pose's bend (0..1): the push-up's chest height, the pull-up's chin height */ bend?: number; dx: number; dy: number; dz: number; tilt: number; headTilt: number; squash: number; gesture?: Gesture };
 
 /** the body's state at shot time tt from a list of moves: displacement (done moves stay displaced), tilt, squash, the arms */

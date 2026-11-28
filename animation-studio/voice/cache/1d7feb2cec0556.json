@@ -1,0 +1,100 @@
+{
+ "hash": "1d7feb2cec0556",
+ "text": "The next day, someone asked if I was proud. “Not even a little,” I said. Pop.",
+ "voice": "leo",
+ "lead": 0,
+ "end": 5.294,
+ "dur": 5.32898,
+ "words": [
+  {
+   "w": "The",
+   "t0": 0,
+   "t1": 0.151
+  },
+  {
+   "w": "next",
+   "t0": 0.244,
+   "t1": 0.488
+  },
+  {
+   "w": "day,",
+   "t0": 0.557,
+   "t1": 0.882
+  },
+  {
+   "w": "someone",
+   "t0": 0.952,
+   "t1": 1.289
+  },
+  {
+   "w": "asked",
+   "t0": 1.324,
+   "t1": 1.533
+  },
+  {
+   "w": "if",
+   "t0": 1.567,
+   "t1": 1.637
+  },
+  {
+   "w": "I",
+   "t0": 1.695,
+   "t1": 1.718
+  },
+  {
+   "w": "was",
+   "t0": 1.776,
+   "t1": 1.881
+  },
+  {
+   "w": "proud.",
+   "t0": 1.939,
+   "t1": 2.426
+  },
+  {
+   "w": "“Not",
+   "t0": 2.659,
+   "t1": 2.949
+  },
+  {
+   "w": "even",
+   "t0": 2.995,
+   "t1": 3.17
+  },
+  {
+   "w": "a",
+   "t0": 3.216,
+   "t1": 3.239
+  },
+  {
+   "w": "little,”",
+   "t0": 3.286,
+   "t1": 3.68
+  },
+  {
+   "w": "I",
+   "t0": 3.82,
+   "t1": 3.878
+  },
+  {
+   "w": "said.",
+   "t0": 3.982,
+   "t1": 4.389
+  },
+  {
+   "w": "Pop.",
+   "t0": 4.69,
+   "t1": 5.294
+  }
+ ],
+ "voiceId": "7g0kmMsyK30rO4fU1Sli",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.38,
+  "similarity_boost": 0.75,
+  "style": 0.2,
+  "use_speaker_boost": true,
+  "speed": 1.06
+ },
+ "created": "2026-11-28T13:20:47.081Z"
+}

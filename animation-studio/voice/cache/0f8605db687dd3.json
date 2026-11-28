@@ -1,0 +1,70 @@
+{
+ "hash": "0f8605db687dd3",
+ "text": "Principal Hale picked up his coffee mug and looked down.",
+ "voice": "leo",
+ "lead": 0,
+ "end": 2.833,
+ "dur": 2.873469,
+ "words": [
+  {
+   "w": "Principal",
+   "t0": 0,
+   "t1": 0.476
+  },
+  {
+   "w": "Hale",
+   "t0": 0.522,
+   "t1": 0.755
+  },
+  {
+   "w": "picked",
+   "t0": 0.801,
+   "t1": 1.033
+  },
+  {
+   "w": "up",
+   "t0": 1.068,
+   "t1": 1.138
+  },
+  {
+   "w": "his",
+   "t0": 1.184,
+   "t1": 1.277
+  },
+  {
+   "w": "coffee",
+   "t0": 1.335,
+   "t1": 1.649
+  },
+  {
+   "w": "mug",
+   "t0": 1.683,
+   "t1": 1.846
+  },
+  {
+   "w": "and",
+   "t0": 1.892,
+   "t1": 1.974
+  },
+  {
+   "w": "looked",
+   "t0": 2.043,
+   "t1": 2.287
+  },
+  {
+   "w": "down.",
+   "t0": 2.322,
+   "t1": 2.833
+  }
+ ],
+ "voiceId": "7g0kmMsyK30rO4fU1Sli",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.38,
+  "similarity_boost": 0.75,
+  "style": 0.2,
+  "use_speaker_boost": true,
+  "speed": 1.06
+ },
+ "created": "2026-11-28T13:20:45.856Z"
+}

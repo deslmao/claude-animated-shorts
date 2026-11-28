@@ -13,7 +13,7 @@ import type { Timeline } from "../look/StudioFilm";
 import { extra } from "../characters/cast";
 import { ROSTER } from "../characters/roster";
 import { act as actPose, Look, Pose, Expr, anchorsFront, Anchors, Mode } from "../characters/figure";
-import { playAt, ballAt, type BallSeg } from "../engine4/motion";
+import { playAt, ballAt, sizeAt, type BallSeg } from "../engine4/motion";
 import { idle, nod as nodAt, shake as shakeAt, talk as talkAt, speak as speakAt, layer, faceToward, e4Track, easeSnap } from "../characters/acting";
 import { lookCard, contactShadow, lidAt, cardPoint } from "../cards/person";
 import { fxNear, fxHalo, HALO_KINDS } from "../fx/effects";
@@ -487,9 +487,9 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
     },
   };
   // an actor's anchors (head, crown, hands) in the world, from the pose actually drawn this frame
-  const anchorOf = (cam: CamInfo, L: Look, p: V3, an: Anchors, mirror: boolean): ActorAnchor => {
-    const w = (q: [number, number]) => cardPoint(cam.pos, p[0], p[1], p[2], q, 1, mirror);
-    return { head: w(an.head), crown: w(an.crown), headR: [an.headR[0] * SU, an.headR[1] * SU], rot: mirror ? -an.headRot : an.headRot,
+  const anchorOf = (cam: CamInfo, L: Look, p: V3, an: Anchors, mirror: boolean, sz = 1): ActorAnchor => {
+    const w = (q: [number, number]) => cardPoint(cam.pos, p[0], p[1], p[2], q, sz, mirror);
+    return { head: w(an.head), crown: w(an.crown), headR: [an.headR[0] * SU * sz, an.headR[1] * SU * sz], rot: mirror ? -an.headRot : an.headRot,
       hands: an.hands.map((h) => ({ p: w(h.p), raised: h.raised, side: mirror ? -h.side : h.side, kind: h.kind })), chest: w(an.chest), floor: p, mirror, gesture: an.gesture };
   };
   const neutral = new Map<string, Anchors>();
@@ -514,7 +514,7 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
       return [a.who, m];
     }));
     for (const a of s.actors) {
-      const L = lookOf(sb.cast[a.who]), seed = seedOf(a.who), p = posOf.get(a.who)!;
+      const L = lookOf(sb.cast[a.who]), seed = seedOf(a.who), p = posOf.get(a.who)!, sz = sizeAt(a.size, tt);
       // the acting at shot time tq (pure): base act + beats, held item, idle life, talking, nods / shakes, reach, drive,
       // body motion. Used for now and, for gesture easing, for the frames just before
       const actingAt = (tq: number) => {
@@ -564,14 +564,14 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
       if (walking) {
         const p0 = whereOf(s.set, a.at), dist = Math.hypot(p[0] - p0[0], p[2] - p0[2]);
         const dirScreen = walkDir;
-        out.places.push(lookCard(cam, L, p[0], p[1], p[2], { side: { mode: a.walk!.mode === "run" ? "run" : "walk", phase: dist / (a.walk!.mode === "run" ? 2.08 : 1.47), ...(held ? { hold: held } : {}), expr: (talking.expr ?? base.expr ?? "neutral") as Expr, blink: life.blink }, mirror: dirScreen < 0 }));
+        out.places.push(lookCard(cam, L, p[0], p[1], p[2], { side: { mode: a.walk!.mode === "run" ? "run" : "walk", phase: dist / (a.walk!.mode === "run" ? 2.08 : 1.47), ...(held ? { hold: held } : {}), expr: (talking.expr ?? base.expr ?? "neutral") as Expr, blink: life.blink }, mirror: dirScreen < 0 }, sz));
         // profile walk: the front rig in the same stride approximates where the head and hands are
-        out.anchors.set(a.who, { ...anchorOf(cam, L, p, anchorsFront(L, { mode: a.walk!.mode === "run" ? "run" : "walk", phase: dist / 1.47 }), dirScreen < 0), walking: true });
+        out.anchors.set(a.who, { ...anchorOf(cam, L, p, anchorsFront(L, { mode: a.walk!.mode === "run" ? "run" : "walk", phase: dist / 1.47 }), dirScreen < 0, sz), walking: true });
       } else if (a.sideMode) {
         // Engine 4 profile poses (plank, hang, kneel): one side card per frame, the move's bend drives the arms
         const pl = plays.get(a.who), expr = (talking.expr ?? base.expr ?? "neutral") as Expr;
-        out.places.push(lookCard(cam, L, p[0], p[1], p[2], { side: { mode: a.sideMode, bend: pl?.bend ?? (a.sideMode === "kneel" ? 0.6 : 0), expr, blink: life.blink }, mirror: a.facing === -1 }));
-        out.anchors.set(a.who, anchorOf(cam, L, p, anchorsFront(L, { mode: "stand", phase: 0 }), a.facing === -1));
+        out.places.push(lookCard(cam, L, p[0], p[1], p[2], { side: { mode: a.sideMode, bend: pl?.bend ?? (a.sideMode === "kneel" ? 0.6 : 0), expr, blink: life.blink }, mirror: a.facing === -1 }, sz));
+        out.anchors.set(a.who, anchorOf(cam, L, p, anchorsFront(L, { mode: "stand", phase: 0 }), a.facing === -1, sz));
       } else {
         const mo = motion.get(a.who)!, extra: Partial<Pose> = {};
         // a reach: for another actor the hands land on their flank (tickle) or meet theirs half-way (offer, write); for
@@ -612,15 +612,15 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
         const pl = plays.get(a.who);
         const pose1: Pose = mo.tilt || mo.headTilt || mo.shrug ? { ...pose0, tilt: (pose0.tilt ?? 0) + mo.tilt, headTilt: (pose0.headTilt ?? 0) + mo.headTilt, shrug: (pose0.shrug ?? 0) + mo.shrug } : pose0;
         const pose: Pose = pl?.gesture ? { ...pose1, gesture: pl.gesture } : pose1;
-        const card = lookCard(cam, L, p[0], p[1], p[2], { pose });
+        const card = lookCard(cam, L, p[0], p[1], p[2], { pose }, sz);
         let flip = 0;
         if (pose.e4 && a.keys?.length) { const tr4 = e4Track(a.keys, tt); card.squash = tr4.squash; flip = tr4.flip; if (flip) { card.flip = flip; card.flipC = crownOf(L) / 2; } }   // Engine 4 squash and stretch, headstand
         if (pl) card.squash = (card.squash ?? 1) * pl.squash;
         out.places.push(card);
-        const an0 = anchorOf(cam, L, p, anchorsFront(L, pose), false);
+        const an0 = anchorOf(cam, L, p, anchorsFront(L, pose), false, sz);
         out.anchors.set(a.who, flip ? flipAnchor(an0, p, cam.pos, flip, crownOf(L) / 2) : an0);
       }
-      contactShadow(out, cam.sun, shot.light, p[0], p[1] - (plays.get(a.who)?.dy ?? 0), p[2]);   // the shadow stays on the floor while the body jumps
+      contactShadow(out, cam.sun, shot.light, p[0], p[1] - (plays.get(a.who)?.dy ?? 0), p[2], sz);   // the shadow stays on the floor while the body jumps
     }
     // effects sit beside the head on the side facing the frame centre (a character right of centre gets it on the left;
     // a centred one always on the right, so the mark never jumps sides while the camera moves)

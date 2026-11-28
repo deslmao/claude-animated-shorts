@@ -1,0 +1,12 @@
+{
+ "id": "reverse-lie-1",
+ "composition": "Short-reverse-lie-1",
+ "stages": {
+  "validate": {
+   "state": "failed",
+   "at": "2026-11-28T13:20:01.169Z",
+   "inputs": "06eca84e4e5ff6",
+   "detail": "17 storyboard error(s):\n  shot 3 (e4Classroom): sam's hand (hold) is out of frame @2.0s (side): widen the shot or change the gesture\n  shot 9 (e4Cafe): leo's raised hand (pointUp) is out of frame @1.6s (side): widen the shot or change the gesture\n  shot 11 (e4Hallway): dex's hand (point) is out of frame @1.0s (side): widen the shot or change the gesture\n  shot 16 (e4Classroom): dex's hand (hold) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 22 (e4Court): dex's hand (hold) is out of frame @1.2s (side): widen the shot or change the gesture\n  shot 23 (e4Court): dex's hand (hold) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 24 (e4Court): dex's hand (hold) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 25 (e4Court): prop \"reverseCharm\" is never in frame (move it into the shot or drop it)\n  shot 27 (e4Court): leo's raised hand (pointUp) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 27 (e4Court): prop \"reverseCharm\" is never in frame (move it into the shot or drop it)\n  shot 34 (e4Principal): dex's hand (point) is out of frame @0.0s (side): widen the shot or change the gesture\n  shot 37 (e4Principal): prop \"ceilingLamp\" is never in frame (move it into the shot or drop it)\n  shot 48 (e4Principal): prop \"coffeeMug\" is never in frame (move it into the shot or drop it)\n  shot 49 (e4Principal): prop \"coffeeMug\" is never in frame (move it into the shot or drop it)\n  shot 50 (e4Principal): prop \"coffeeMug\" is never in frame (move it into the shot or drop it)\n  shot 51 (e4Principal): prop \"detentionSlip\" is never in frame (move it into the shot or drop it)\n  shot 52 (e4Principal): prop \"detentionSlip\" is never in frame (move it into the shot or drop it)"
+  }
+ }
+}

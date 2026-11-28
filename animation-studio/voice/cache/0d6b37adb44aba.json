@@ -1,0 +1,70 @@
+{
+ "hash": "0d6b37adb44aba",
+ "text": "Principal Hale, it was Leo. I saw him take it.",
+ "voice": "e4Rival",
+ "lead": 0,
+ "end": 3.529,
+ "dur": 3.578776,
+ "words": [
+  {
+   "w": "Principal",
+   "t0": 0,
+   "t1": 0.604
+  },
+  {
+   "w": "Hale,",
+   "t0": 0.685,
+   "t1": 1.173
+  },
+  {
+   "w": "it",
+   "t0": 1.289,
+   "t1": 1.393
+  },
+  {
+   "w": "was",
+   "t0": 1.44,
+   "t1": 1.567
+  },
+  {
+   "w": "Leo.",
+   "t0": 1.66,
+   "t1": 2.171
+  },
+  {
+   "w": "I",
+   "t0": 2.287,
+   "t1": 2.357
+  },
+  {
+   "w": "saw",
+   "t0": 2.45,
+   "t1": 2.612
+  },
+  {
+   "w": "him",
+   "t0": 2.659,
+   "t1": 2.752
+  },
+  {
+   "w": "take",
+   "t0": 2.821,
+   "t1": 3.204
+  },
+  {
+   "w": "it.",
+   "t0": 3.228,
+   "t1": 3.529
+  }
+ ],
+ "voiceId": "loY1uopAz31XyhAEhNSa",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75,
+  "style": 0.35,
+  "use_speaker_boost": true,
+  "speed": 1.04
+ },
+ "created": "2026-11-28T13:20:40.689Z"
+}

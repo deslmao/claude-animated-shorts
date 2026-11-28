@@ -1,0 +1,80 @@
+{
+ "hash": "0d6ea325077082",
+ "text": "Fine! Yeah, I stole it! What are you gonna do about it?!",
+ "voice": "e4Rival",
+ "lead": 0,
+ "end": 4.226,
+ "dur": 4.257959,
+ "words": [
+  {
+   "w": "Fine!",
+   "t0": 0,
+   "t1": 0.65
+  },
+  {
+   "w": "Yeah,",
+   "t0": 0.789,
+   "t1": 1.138
+  },
+  {
+   "w": "I",
+   "t0": 1.3,
+   "t1": 1.37
+  },
+  {
+   "w": "stole",
+   "t0": 1.486,
+   "t1": 1.927
+  },
+  {
+   "w": "it!",
+   "t0": 1.95,
+   "t1": 2.113
+  },
+  {
+   "w": "What",
+   "t0": 2.229,
+   "t1": 2.403
+  },
+  {
+   "w": "are",
+   "t0": 2.438,
+   "t1": 2.508
+  },
+  {
+   "w": "you",
+   "t0": 2.543,
+   "t1": 2.612
+  },
+  {
+   "w": "gonna",
+   "t0": 2.682,
+   "t1": 2.926
+  },
+  {
+   "w": "do",
+   "t0": 3.007,
+   "t1": 3.193
+  },
+  {
+   "w": "about",
+   "t0": 3.286,
+   "t1": 3.669
+  },
+  {
+   "w": "it?!",
+   "t0": 3.762,
+   "t1": 4.226
+  }
+ ],
+ "voiceId": "loY1uopAz31XyhAEhNSa",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75,
+  "style": 0.35,
+  "use_speaker_boost": true,
+  "speed": 1.04
+ },
+ "created": "2026-11-28T13:20:43.403Z"
+}

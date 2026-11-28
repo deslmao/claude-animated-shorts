@@ -99,6 +99,8 @@ export type ActorSpec = {
   keys?: import("../characters/acting").E4Key[];
   /** Engine 4 basketball moves (engine4/motion.ts): a crossover, a pull-up (or an off-balance brick), a dunk, a whip pass, a catch, shaking a hand out. Each drives the torso tilt, the arms, the jump arc and glide, and the squash together on easeOutQuad / easeInOutCubic / easeOutBack curves */
   play?: import("../engine4/motion").PlayMove[];
+  /** Engine 4: the body size over the shot (a grow or shrink pop): [{ word | t, to: 1.4, dur }] eased with overshoot; default 1 */
+  size?: import("../engine4/motion").SizeKey[];
   talk?: [number, number][];  // speaking spans without audio (mouth + talking hands); voiced lines set this themselves
   nod?: (number | WordRef)[];  // nod start times (or words)
   shake?: (number | WordRef)[]; // head-shake start times (or words)

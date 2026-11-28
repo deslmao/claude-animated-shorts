@@ -1,0 +1,60 @@
+{
+ "hash": "15809f3bcde3fb",
+ "text": "Eight feet. His head hit the ceiling lamp.",
+ "voice": "leo",
+ "lead": 0,
+ "end": 2.136,
+ "dur": 2.168163,
+ "words": [
+  {
+   "w": "Eight",
+   "t0": 0,
+   "t1": 0.255
+  },
+  {
+   "w": "feet.",
+   "t0": 0.302,
+   "t1": 0.592
+  },
+  {
+   "w": "His",
+   "t0": 0.627,
+   "t1": 0.778
+  },
+  {
+   "w": "head",
+   "t0": 0.848,
+   "t1": 1.022
+  },
+  {
+   "w": "hit",
+   "t0": 1.08,
+   "t1": 1.219
+  },
+  {
+   "w": "the",
+   "t0": 1.265,
+   "t1": 1.335
+  },
+  {
+   "w": "ceiling",
+   "t0": 1.37,
+   "t1": 1.683
+  },
+  {
+   "w": "lamp.",
+   "t0": 1.73,
+   "t1": 2.136
+  }
+ ],
+ "voiceId": "7g0kmMsyK30rO4fU1Sli",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.38,
+  "similarity_boost": 0.75,
+  "style": 0.2,
+  "use_speaker_boost": true,
+  "speed": 1.06
+ },
+ "created": "2026-11-28T13:20:41.154Z"
+}
