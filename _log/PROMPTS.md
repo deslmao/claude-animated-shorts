@@ -16889,3 +16889,28 @@ from now on, Add two permanent rules to CLAUDE.md under the Engine 4 Storytellin
 - **Examples:** "carried his books" = character physically holding a heavy stack of books; "did his homework until midnight" = seated at a desk writing on paper with a glowing `12:00 AM` clock; "shrank into the walls" = pressed flat against the lockers with hunched shoulders.
 - **Step 1 Check:** In `shot-list.md`, list the exact `[PROP]` and `[POSE/ACTION]` for every beat. If a required prop or pose does not exist yet, flag it in Step 1 so we build it in Step 2 instead of falling back to a generic walk cycle.
 - **Transitions & Camera Variety:** Rotate camera angles (high-angle/bird's-eye, tight prop/action inserts, reaction punch-ins—no static medium-shot streaks) and place 2–3 frame flash/RGB-glitch transitions + SFX at major act pivots.
+
+## 28 Nov 2026 — owner (Episode 4: The Reverse-Lie World, Step 1)
+We are starting Episode 4 in productions/reverse-lie-1/ (target runtime: ~2:15–2:30). Follow every rule in CLAUDE.md, including the new Hook & Retention Gate and Strict 1-to-1 Literal Action Rule.
+
+### Concept: The Reverse-Lie World (Leo vs. Dex)
+- **PenguRuckus-Style Intro (0:00–0:03):** Start with a 0.4–0.5s camera un-blur (blur-in) paired with a sharp Pop/Whoosh SFX as Leo delivers the contradiction hook:
+  "In my world, every lie you tell shrinks you by one foot—so how is the biggest liar in school seven feet tall?"
+- **OPENING QUESTION:** If every lie shrinks you by one foot, how is the biggest liar in school 7 feet tall?
+- **PAYOFF:** Dex stole a forbidden "Reverse Charm" that makes him grow when he lies—so Leo tricks him into blurting out one undeniable truth in front of the principal, snapping the charm and shrinking him to 6 inches tall on the principal's desk.
+
+### Story Arc & Environment Evolution
+1. **World Proof (0:03–0:18):** Show the rule literally—a student lies to a teacher (*"I did my homework"*) and instantly shrinks a foot (`5'6"` -> `4'6"`) with a comical pop; another kid tells a lie at lunch and drops below the cafeteria table.
+2. **The Contradiction (0:18–0:45):** Introduce Dex. He lies constantly—blaming Leo for breaking a locker, claiming he aced a test he failed—yet every time he lies, he *grows* (`6'0"` -> `7'0"`), towering past the top of the lockers (shift to dramatic low-angle cameras looking up at him).
+3. **The Investigation & Discovery (0:45–1:25):** Leo follows Dex after school and catches him hiding a glowing purple **Reverse Charm** inside his jacket/backpack. Leo realizes how it works: lies make Dex grow, which means **one real truth will break the charm and reverse every lie at once**.
+4. **The Trap & Climax (1:25–2:05):** Dex frames Leo for stealing the school trophy in the principal's office, growing even taller (`7'6"`) as he lies. Leo stays calm, pulls out a photo/evidence (or reveals the glowing charm falling from Dex's pocket), and baits Dex's ego until Dex snaps and yells one undeniable truth (*"Fine! Yeah, I stole it—what are you gonna do about it?!"*).
+5. **The Payoff & Ending (2:05–2:25):** The Reverse Charm shatters with a flash/glitch cut + bass drop. Dex rapidly shrinks foot by foot (`7'6"` -> `5'0"` -> `2'0"` -> `0'6"`) until he's six inches tall standing on the principal's desk (extreme bird's-eye macro shot looking down at him next to a giant pencil/coffee mug). Quick punchline/cliffhanger to drive comments.
+
+### Visual & Technical Requirements
+- **2D Canvas UI:** Crisp floating height badges (`5'4"`, `7'0"`, `0'6"`) above characters that tick up/down with eased pop animations on every lie/truth. Never cover faces or collide with ~72% captions.
+- **Strict 1-to-1 Literal Actions:** Every single beat in `shot-list.md` MUST list `[PROP]` and `[POSE/ACTION]`. No generic hallway standing/walking placeholders. Flag any new props/sets needed (e.g., Reverse Charm, principal's office desk, giant pencil/mug macro prop, broken locker, school trophy).
+- **Camera Variety & Flash Cuts:** Rotate low-angle towering shots, eye-level reactions, tight prop inserts (the glowing charm, height badge ticking), and an extreme bird's-eye macro shot at the end. Place 2–3 frame white/RGB-glitch flash transitions + SFX at the 4 major act pivots.
+- **Audio:** Morning Mood baseline (-14 LUFS dual export: scored + no-music), ducking 8 dB under shrink/grow pops, charm shatter, and flash SFX. Keep Leo's narrator voice and Dex's VALF voice.
+
+### Step 1 (Do This Now)
+Write `script.md` (with `OPENING QUESTION:` and `PAYOFF:` at the top, ~2:15–2:30) and the 80–90 beat `shot-list.md` (with `[PROP]` and `[POSE/ACTION]` on every beat) in productions/reverse-lie-1/. Flag any new props, sets, or poses to build in Step 2, then stop and show me the script for a quick thumbs-up before generating audio or previews.
