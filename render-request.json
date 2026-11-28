@@ -1,8 +1,8 @@
 {
   "composition": "Short-reverse-lie-1",
   "chunks": 20,
-  "preview": true,
+  "preview": false,
   "audio": "",
   "publish": false,
-  "note": "Episode 4 (The Reverse-Lie World): 540p preview 2 (7 preview-1 fixes). Narration locked (149.0 s), 0 new voice lines."
+  "note": "Episode 4 (The Reverse-Lie World): FINAL 1080p render (the owner approved preview 2). Narration locked, 0 new voice lines. Dual export (scored + no-music) after the render with scripts/dual-export.mjs. No GitHub Release."
 }

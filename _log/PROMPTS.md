@@ -16942,3 +16942,8 @@ Fix these 7 visual/blocking bugs before we go to 1080p:
 7. 2:14–2:20 ("pencil taller" / "mug"): Move the giant pencil right next to tiny `0'6"` Dex so the height comparison is obvious in one frame, and show Principal Hale's coffee mug on the desk / in hand at 2:20.
 
 Verify these 7 fixes in preflight stills, commit everything, trigger one more 540p GitHub Actions preview render (not 1080p yet), give me the run URL, and stop (do NOT poll GitHub Actions).
+
+## 28 Nov 2026 — Episode 4 final render go-ahead (verbatim)
+The 2nd 540p preview for productions/reverse-lie-1/ is 100% approved—all 7 visual fixes landed cleanly. Do NOT touch the locked audio masters.
+
+Trigger the final 1080p GitHub Actions render (scored + no-music dual export at -14 LUFS) and generate `PUBLISHING.md` (title, description, tags, pinned comment). Commit any final files, give me the run URL, and stop (do NOT poll GitHub Actions).
