@@ -1,0 +1,70 @@
+{
+ "hash": "11f34c7ee1a9e1",
+ "text": "Nobody touch him. Nobody photograph him. Okay... maybe one photo.",
+ "voice": "animPrincipal",
+ "lead": 0,
+ "end": 3.715,
+ "dur": 3.761633,
+ "words": [
+  {
+   "w": "Nobody",
+   "t0": 0,
+   "t1": 0.337
+  },
+  {
+   "w": "touch",
+   "t0": 0.383,
+   "t1": 0.592
+  },
+  {
+   "w": "him.",
+   "t0": 0.639,
+   "t1": 0.801
+  },
+  {
+   "w": "Nobody",
+   "t0": 0.882,
+   "t1": 1.184
+  },
+  {
+   "w": "photograph",
+   "t0": 1.242,
+   "t1": 1.765
+  },
+  {
+   "w": "him.",
+   "t0": 1.788,
+   "t1": 1.962
+  },
+  {
+   "w": "Okay...",
+   "t0": 2.009,
+   "t1": 2.543
+  },
+  {
+   "w": "maybe",
+   "t0": 2.601,
+   "t1": 2.868
+  },
+  {
+   "w": "one",
+   "t0": 2.949,
+   "t1": 3.158
+  },
+  {
+   "w": "photo.",
+   "t0": 3.193,
+   "t1": 3.715
+  }
+ ],
+ "voiceId": "0h2lIAQiO5iLRy1telB4",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.3,
+  "use_speaker_boost": true,
+  "speed": 1
+ },
+ "created": "2026-11-29T06:23:18.111Z"
+}

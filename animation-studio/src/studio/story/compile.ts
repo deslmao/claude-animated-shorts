@@ -386,7 +386,7 @@ export const flipAnchor = (an: ActorAnchor, p: V3, camPos: { x: number; z: numbe
   const map = (q: V3): V3 => { const vx = (q[0] - p[0]) * X[0] + (q[2] - p[2]) * X[2], vy = q[1] - p[1], a = vx * co - vy * s, b = vx * s + vy * co; return [base[0] + a * X[0], base[1] + b, base[2] + a * X[2]]; };
   return { ...an, head: map(an.head), crown: map(an.crown), chest: map(an.chest), hands: an.hands.map((h) => ({ ...h, p: map(h.p), raised: false })), rot: an.rot + th };
 };
-export type PropAnim = (tt: number, anchors: Map<string, ActorAnchor>) => { target?: V3; up?: V3; hover?: { lift: number; side: number; part?: "head"; r?: number }; stroke: number; step?: number; track?: { pos: V3; heading: number; dist: number; speed: number; t: number } };
+export type PropAnim = (tt: number, anchors: Map<string, ActorAnchor>) => { target?: V3; up?: V3; hover?: { lift: number; side: number; part?: "head" | "feet"; r?: number }; stroke: number; step?: number; track?: { pos: V3; heading: number; dist: number; speed: number; t: number } };
 /** a stepped prop's progress at shot time tt: steps done + the eased fraction of the one playing (STEP_DUR s each) */
 export const STEP_DUR = 0.7;
 export const stepAt = (steps: { t?: number }[], tt: number) => steps.reduce((n, c) => n + glide((tt - (c.t ?? 0)) / STEP_DUR), 0);
@@ -411,7 +411,7 @@ const propAnim = (s: ShotSpec, q: PropSpec): PropAnim | undefined => {
     return (tt, anchors) => {
       const an = anchors.get(h.who); if (!an) return { stroke: 0, ...(q.steps ? { step: stepAt(q.steps, tt) } : {}) };
       const d: V3 = [an.crown[0] - an.head[0], an.crown[1] - an.head[1], an.crown[2] - an.head[2]], L = Math.hypot(...d) || 1, up: V3 = [d[0] / L, d[1] / L, d[2] / L];
-      return { target: h.part === "head" ? an.head : an.crown, up, hover: { lift: h.lift ?? 0.42, side: h.side ?? 1, ...(h.part === "head" ? { part: "head" as const, r: an.headR[0] } : {}) }, stroke: 0, ...(q.steps ? { step: stepAt(q.steps, tt) } : {}) };
+      return { target: h.part === "feet" ? an.floor : h.part === "head" ? an.head : an.crown, up, hover: { lift: h.lift ?? 0.42, side: h.side ?? 1, ...(h.part === "head" ? { part: "head" as const, r: an.headR[0] } : h.part === "feet" ? { part: "feet" as const } : {}) }, stroke: 0, ...(q.steps ? { step: stepAt(q.steps, tt) } : {}) };
     };
   }
   if (q.ball) {

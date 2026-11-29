@@ -131,6 +131,19 @@ Opt-in and fully backwards-compatible: a storyboard without `engine45` renders p
   - `silenceDrop`: the baseline hard-cuts to dead silence at `at`, stays silent for `silence` s (0.5-1.0, default 0.8), then the new track fades in over `fadeDuration` (default 0.4).
   - The new track plays from its start to the end of the film; `gain` trims it in dB. Ducking under VO/SFX (8 dB on punchlines), the -14 LUFS master and the dual export (scored + `.nomusic.mp3`) work as before. Code: `story/types.ts` (`musicSwitch`), `sound/cues.ts` (compiles it to a layer), `sound/build.py` (layer `xfade` / `mute`). Without `musicSwitch` nothing changes.
 
+**Recurring `(animated)` cast voices (owner-created in ElevenLabs, registered 29 Nov 2026; presets in `src/studio/voice/voices.ts`; use these for every new episode):**
+
+| Character | Preset | ElevenLabs name | Voice ID |
+|---|---|---|---|
+| Principal Hale | `animPrincipal` | Principal (Animated) | `0h2lIAQiO5iLRy1telB4` |
+| Coach / Mr. Park | `animCoach` | Coach (animated) | `Co5cmg6klkMAYsZtvK0M` |
+| Mrs. Lee | `animMrsLee` | Mrs. Lee (animated) | `xtJI4bhKxO6o9o1ubTFH` |
+| Mia / Tia | `animMia` | Mia (animated) | `tCwQvFUpKWESBPZXlAGq` |
+| Tom | `animTom` | Tom (animated) | `KoCUBXWzwkTrP38EnX3a` |
+| Mom / parent | `animMom` | Emotional Mom / Parent (Animated) | `JN1VOrw9yY01dj0v8rhU` |
+
+Episode 5 (`time-freeze-1`) uses `animPrincipal` for Principal Hale. Episodes 1-4 keep their existing voices. No separate Tia voice was found: Mia's voice covers Mia and Tia.
+
 **Audit gates (inspect and cite before changing anything):**
 - **Before Phase 2:** inspect and cite the exact camera controller files in the codebase before modifying the camera
   system.

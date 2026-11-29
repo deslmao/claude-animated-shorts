@@ -191,10 +191,10 @@ export type ComicKind = "angerVein" | "sweatDrop" | "shockLines" | "smugSparkle"
 const comicTex = (kind: ComicKind) => mkTex("comic2" + kind, 256, 256, (g) => {
   g.clearRect(0, 0, 256, 256); g.lineCap = "round"; g.lineJoin = "round";
   if (kind === "angerVein") {
-    // the classic anime anger mark: four fat curved wedges (convex outside, concave toward a clear centre), red with a dark outline
-    g.strokeStyle = "#1a1a2e"; g.fillStyle = "#e8252d"; g.lineWidth = 9;
+    // a subtle anime anger mark: four slim curved wedges (curved inward toward a clear centre), muted red, thin dark outline
+    g.strokeStyle = "#2a1015"; g.fillStyle = "#c93a40"; g.lineWidth = 5;
     for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]] as [number, number][]) {
-      const cx = 128, cy = 128; g.beginPath(); g.moveTo(cx + sx * 16, cy + sy * 112); g.quadraticCurveTo(cx + sx * 112, cy + sy * 112, cx + sx * 112, cy + sy * 16); g.quadraticCurveTo(cx + sx * 48, cy + sy * 48, cx + sx * 16, cy + sy * 112); g.closePath(); g.fill(); g.stroke();
+      const cx = 128, cy = 128; g.beginPath(); g.moveTo(cx + sx * 20, cy + sy * 108); g.quadraticCurveTo(cx + sx * 100, cy + sy * 100, cx + sx * 108, cy + sy * 20); g.quadraticCurveTo(cx + sx * 40, cy + sy * 40, cx + sx * 20, cy + sy * 108); g.closePath(); g.fill(); g.stroke();
     }
   } else if (kind === "sweatDrop") {
     for (const [x, y, r, a] of [[110, 120, 44, 1], [180, 70, 22, 0.9]] as [number, number, number, number][]) {
@@ -205,31 +205,31 @@ const comicTex = (kind: ComicKind) => mkTex("comic2" + kind, 256, 256, (g) => {
   } else if (kind === "shockLines") {
     for (let i = 0; i < 14; i++) { const ang = (i / 14) * Math.PI * 2 + 0.2, r0 = 78 + (i % 2) * 12, r1 = 122 + (i % 3) * 4; g.strokeStyle = "#1a1a2e"; g.lineWidth = 15; g.beginPath(); g.moveTo(128 + Math.cos(ang) * r0, 128 + Math.sin(ang) * r0); g.lineTo(128 + Math.cos(ang) * r1, 128 + Math.sin(ang) * r1); g.stroke(); g.strokeStyle = "#ffffff"; g.lineWidth = 7; g.stroke(); }
   } else {
-    // one bright 4-point glint with two tiny ones (three stars, not a swarm)
-    const star = (cx: number, cy: number, R: number) => { g.shadowColor = "#ffb400"; g.shadowBlur = 14; g.fillStyle = "#ffd23a"; g.strokeStyle = "#1a1a2e"; g.lineWidth = 6; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? R * 0.22 : R, ang = (i * Math.PI) / 4 - Math.PI / 2; g.lineTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r); } g.closePath(); g.stroke(); g.fill(); g.shadowBlur = 0; };
-    star(110, 140, 88); star(196, 70, 30); star(210, 190, 22);
+    // two small clean 4-point sparkles and one tiny one (not a swarm), thin outline, a soft glow
+    const star = (cx: number, cy: number, R: number) => { g.shadowColor = "#ffcf40"; g.shadowBlur = 8; g.fillStyle = "#fff0a0"; g.strokeStyle = "#7a5a10"; g.lineWidth = 3; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? R * 0.2 : R, ang = (i * Math.PI) / 4 - Math.PI / 2; g.lineTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r); } g.closePath(); g.fill(); g.stroke(); g.shadowBlur = 0; };
+    star(96, 150, 62); star(178, 88, 36); star(206, 174, 22);
   }
 });
 export const comicOverlayRig = (kind: ComicKind) => (a: At): PropRig => {
   const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
   const mat = new THREE.MeshBasicMaterial({ map: comicTex(kind), transparent: true, depthWrite: false, toneMapped: false });
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.45), mat); plane.renderOrder = 10; pivot.add(plane);
-  const k = kind === "smugSparkle" ? 0.6 : 1;   // sparkles are small
+  const k = kind === "smugSparkle" ? 0.5 : kind === "angerVein" ? 0.5 : 1;   // sparkles and the anger mark are small
   return { root, update: (st) => {
     const s = st.step ?? 0, t = st.track?.t ?? 0; root.visible = s > 0;
     if (st.target) root.position.set(st.target[0], st.target[1], st.target[2]);
     faceCam(root, st.camPos);
     // anchored to the head: beside it (the camera's right) at the head's own edge, a little up for the anger mark and the sparkle, level for sweat, centred for shock lines
     if (st.hover?.part === "head" && st.hover.r !== undefined) {
-      const yaw = root.rotation.y, side = st.hover.side, r = st.hover.r, rx = Math.cos(yaw), rz = -Math.sin(yaw), e = kind === "shockLines" ? 0 : r + 0.1 * (a.s ?? 1) * k + 0.04;
-      root.position.x += rx * side * e; root.position.z += rz * side * e; root.position.y += (kind === "angerVein" ? 0.55 : kind === "smugSparkle" ? 0.2 : kind === "sweatDrop" ? 0.25 : 0) * r + (st.hover.lift ?? 0);
+      const yaw = root.rotation.y, side = st.hover.side, r = st.hover.r, rx = Math.cos(yaw), rz = -Math.sin(yaw), e = kind === "shockLines" ? 0 : kind === "angerVein" || kind === "smugSparkle" ? r * 0.8 : r + 0.1 * (a.s ?? 1) * k + 0.04;
+      root.position.x += rx * side * e; root.position.z += rz * side * e; root.position.y += (kind === "angerVein" ? 0.5 : kind === "smugSparkle" ? -0.15 : kind === "sweatDrop" ? 0.25 : 0) * r + (st.hover.lift ?? 0);
     } else { if (st.target) root.position.y += st.hover?.lift ?? 0.05; const yaw = root.rotation.y, sd = (st.hover?.side ?? 1) * 0.3; root.position.x += Math.cos(yaw) * sd; root.position.z += -Math.sin(yaw) * sd; }
     const pop = easeOutBack(Math.min(1, s / 0.5), 2.2);
     let sc = Math.max(0.001, pop) * k, rot = 0, dy = 0;
-    if (kind === "angerVein") sc *= 1 + 0.12 * Math.max(0, Math.sin(t * 9));
+    if (kind === "angerVein") sc *= 1 + 0.08 * Math.max(0, Math.sin(t * 7));
     else if (kind === "sweatDrop") dy = -0.04 * ((t * 1.4) % 1);
     else if (kind === "shockLines") sc *= 1 + 0.06 * Math.sin(t * 14);
-    else { rot = Math.sin(t * 4) * 0.2; sc *= 0.92 + 0.14 * Math.abs(Math.sin(t * 5)); }
+    else { rot = Math.sin(t * 2) * 0.08; sc *= 0.95 + 0.1 * Math.abs(Math.sin(t * 3)); mat.opacity = 0.5 + 0.5 * Math.abs(Math.sin(t * 3)); }
     pivot.scale.setScalar(sc); pivot.rotation.z = rot; pivot.position.y = dy;
   } };
 };
@@ -385,10 +385,12 @@ export const drippingRig = (a: At): PropRig => {
 };
 /** the tied laces: a red bow-knot between a pair of shoes, drawn at the shoes (hover with a lift of about minus the crown height) */
 export const laceKnotRig = (a: At): PropRig => {
+  // the tied laces: a thin 2D lace string between the two sneakers with a small knot and two loops, pinned at the actor's FEET (hover.part "feet"
+  // = the floor anchor under the card), so it steps, trips and falls with the card's own sneakers instead of hovering
   const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
-  const tex = mkTex("laceknot", 256, 128, (g) => { g.clearRect(0, 0, 256, 128); g.strokeStyle = "#d8302a"; g.lineWidth = 12; g.lineCap = "round"; g.beginPath(); g.moveTo(10, 90); g.quadraticCurveTo(70, 100, 128, 70); g.quadraticCurveTo(190, 100, 246, 90); g.stroke(); g.beginPath(); g.ellipse(100, 52, 38, 22, -0.4, 0, 6.3); g.stroke(); g.beginPath(); g.ellipse(156, 52, 38, 22, 0.4, 0, 6.3); g.stroke(); g.fillStyle = "#a01c18"; g.beginPath(); g.arc(128, 72, 17, 0, 6.3); g.fill(); g.strokeStyle = "#1a1a2e"; g.lineWidth = 4; g.stroke(); });
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.17), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })); plane.renderOrder = 8; pivot.add(plane);
-  return { root, update: (st) => { const s = st.step ?? 0; root.visible = s > 0; if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? -1.3), st.target[2]); faceCam(root, st.camPos); pivot.scale.setScalar(Math.max(0.001, easeSnap(Math.min(1, s)))); } };
+  const tex = mkTex("laceknot2", 256, 96, (g) => { g.clearRect(0, 0, 256, 96); g.lineCap = "round"; const lace = () => { g.beginPath(); g.moveTo(8, 62); g.quadraticCurveTo(68, 80, 128, 56); g.quadraticCurveTo(188, 80, 248, 62); g.stroke(); g.beginPath(); g.ellipse(106, 42, 24, 11, -0.45, 0, 6.3); g.stroke(); g.beginPath(); g.ellipse(150, 42, 24, 11, 0.45, 0, 6.3); g.stroke(); }; g.strokeStyle = "#1a1a2e"; g.lineWidth = 9; lace(); g.strokeStyle = "#f6f2e6"; g.lineWidth = 5; lace(); g.fillStyle = "#e6e0d0"; g.beginPath(); g.arc(128, 56, 8, 0, 6.3); g.fill(); g.strokeStyle = "#1a1a2e"; g.lineWidth = 2.5; g.stroke(); });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.1125), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })); plane.renderOrder = 8; pivot.add(plane);
+  return { root, update: (st) => { const s = st.step ?? 0; root.visible = s > 0; if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? 0.07), st.target[2]); faceCam(root, st.camPos); pivot.scale.setScalar(Math.max(0.001, easeSnap(Math.min(1, s)))); } };
 };
 export const burgerPlateRig = (a: At): PropRig => staticRig(a, (g) => {
   g.add(mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.02, 24), std("#f4f2ee", { roughness: 0.3 }), 0, 0.01, 0));
