@@ -108,12 +108,13 @@ const dress = (root: THREE.Object3D, kit: Kit): THREE.PointLight | undefined => 
   return p;
 };
 
-type CleanState = { practical?: THREE.PointLight; emissive: { m: THREE.MeshStandardMaterial; base: number }[]; kit?: Kit };
+type CleanState = { practical?: THREE.PointLight; emissive: { m: THREE.MeshStandardMaterial; base: number }[]; kit?: Kit; baked?: boolean };
 const states = new WeakMap<THREE.Object3D, CleanState>();
 
 /** once per built set: textures, palette, dressing and the warm practical (sets without a kit get the lighting and materials only) */
 export const cleanSet = (setId: string, root: THREE.Object3D) => {
   if (states.has(root)) return;
+  if (root.userData.baked) { states.set(root, { emissive: [], baked: true }); return; }   // a Blender-baked set keeps its own lights, textures and dressing
   const kit = CLEAN_KITS[setId], emissive: CleanState["emissive"] = [];
   if (kit) detail(root, kit.pal);
   root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && m.isMeshStandardMaterial && m.emissiveIntensity > 1) emissive.push({ m, base: m.emissiveIntensity }); });
@@ -127,7 +128,7 @@ const scaleLight = (l: THREE.Light, k: number) => { if (written.get(l) === l.int
 
 /** every frame, AFTER the set's own light rig: tone the flood down, aim a warm directional window key low across the floor, keep the practical on */
 export const cleanFrame = (root: THREE.Object3D, ctx: { env: { sun: THREE.DirectionalLight; hemi: THREE.HemisphereLight; fog: THREE.Fog }; focus: THREE.Vector3 }) => {
-  const st = states.get(root); if (!st) return;
+  const st = states.get(root); if (!st || st.baked) return;
   scaleLight(ctx.env.hemi, 0.4);
   root.traverse((o) => {
     const l = o as THREE.Light;
