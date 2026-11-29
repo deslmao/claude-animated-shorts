@@ -16965,3 +16965,24 @@ Before starting Episode 5, upgrade Engine 4 with three reusable visual/animation
    - Add 4 reusable 2D comic overlays in Lane 4: `angerVein`, `sweatDrop`, `shockLines`, and `smugSparkle`.
 
 Update CLAUDE.md to document these Engine 4.5 defaults for all future episodes, run preflight across existing episodes to confirm zero regressions, commit and push, and let me know when you're ready for Episode 5.
+
+## 29 Nov 2026 — Episode 5 Step 1 (verbatim)
+Engine 4.5 looks solid—ready to kick off Episode 5 in productions/time-freeze-1/ (target runtime: ~2:15–2:30).
+
+Enable `engine45: true` and use every Engine 4.5 default (`springWords`, mid-line face `snaps` on long lines, paired comic overlays `angerVein`/`sweatDrop`/`shockLines`/`smugSparkle`, and declared `surfaces` for every set used—including an explicit airborne/mid-air exemption for frozen floating Dex so surface-contact validation doesn't block the hook/climax). Follow every CLAUDE.md rule (Hook & Retention Gate, Strict 1-to-1 Literal Action, 3 distinct environments in the first 21 seconds).
+
+### Concept: The Time-Freeze Paradox (Leo vs. Dex)
+- **PenguRuckus-Style Intro (0:00–0:03):** 0.45s camera blur-in + sharp Freeze/Ice-Crack SFX on an impossible visual anomaly: Dex (`LOCKED: 03:00:00` glowing red timer over his head) frozen mid-air in the gym with a basketball 2 inches from his own nose, while students laugh and take photos around him.
+  - Hook VO: "In my world, everyone can freeze time for ten seconds a day—so why has the school bully been frozen in mid-air for three hours?"
+- **OPENING QUESTION:** If everyone only gets 10 seconds of time-freeze a day, how is Dex stuck frozen in mid-air for 3 hours?
+- **PAYOFF:** Dex abuses his 10-second freeze every day to prank and rob Leo—until Leo learns that freezing someone *inside* their own freeze cancels the timers and locks them until midnight. Leo baits Dex into freezing during gym class, triggers his own freeze at `0:01`, steps aside, puts the ball 2 inches from Dex's nose, and leaves him stuck mid-air for the whole school to see.
+
+### Story Arc & Fast Set Pacing
+1. **World Proof (0:03–0:21 — 3 sets in 21s):** `GYM` (hook freeze) -> `CLASS` (student freezes time for 3s to peek at a test answer, timer ticks `0:10` -> `0:07`, `sweatDrop` overlay) -> `CAFE` (kid freezes time to snag the last burger, `smugSparkle` overlay).
+2. **The Bully's Abuse (0:21–0:55):** `HALL` & `CLASS` — Dex uses his 10 seconds every day to tie Leo's shoelaces together, swap Leo's lunch with a shoe, and dump water over Leo's head right before unfreezing (`angerVein` overlay on Leo).
+3. **The Discovery (0:55–1:25):** `LIBRARY` — Leo spots a warning poster on the wall: "NEVER FREEZE A FROZEN PERSON — DOUBLE-FREEZE LOCKS UNTIL MIDNIGHT." Lightbulb moment (`shockLines` + `smugSparkle`).
+4. **The Trap & Climax (1:25–2:05):** `GYM` — During basketball, Dex leaps to slam a basketball at Leo's face and hits his freeze (`0:10` blue tint, world stops). At `0:01`, Leo—who was only pretending to be frozen—triggers his own freeze right back. Flash/RGB-glitch cut + bass drop. The blue tint cracks into purple/ice-lock; Dex's timer glitches to `LOCKED: 03:00:00`. Leo casually steps aside and places the basketball 2 inches from Dex's nose.
+5. **Payoff & Punchline (2:05–2:25):** Time resumes for everyone except Dex. Kids gather, laugh, and snap photos of floating Dex. Principal Hale walks in, stares up, and hangs a "DO NOT TOUCH" sign on him (or pitch an even sharper comedic closer).
+
+### Step 1 (Do This Now)
+Write `script.md` (with `OPENING QUESTION:` and `PAYOFF:` at the top, ~2:15–2:30) and the 80–90 beat `shot-list.md` (listing `[PROP]`, `[POSE/ACTION]`, and `[SNAP/OVERLAY]` on every beat) in productions/time-freeze-1/. Flag any new props, sets (with `surfaces`), or poses to build in Step 2, then stop and show me the script for a quick thumbs-up before generating audio or previews.
