@@ -101,6 +101,10 @@ export type ActorSpec = {
   play?: import("../engine4/motion").PlayMove[];
   /** Engine 4.5: word-anchored mid-line face snaps ({ word, expr, brow, look, hold }); the snapped face stays while the mouth talks */
   snaps?: import("../engine4/e45").ExprSnap[];
+  /** Engine 4.5: the actor is deliberately off its surface (frozen mid-air): true = the whole shot, or [{ from, to }] shot seconds; the contact check skips it and its contact shadow is pinned to the surface top below */
+  airborne?: boolean | { from?: number; to?: number }[];
+  /** Engine 4.5: frozen in time (true = the whole shot, or [{ from, to }] shot seconds): no idle sway, no blink, no springPop, no dialogue bob */
+  frozen?: boolean | { from?: number; to?: number }[];
   /** Engine 4: the body size over the shot (a grow or shrink pop): [{ word | t, to: 1.4, dur }] eased with overshoot; default 1 */
   size?: import("../engine4/motion").SizeKey[];
   talk?: [number, number][];  // speaking spans without audio (mouth + talking hands); voiced lines set this themselves

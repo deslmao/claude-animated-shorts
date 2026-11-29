@@ -690,6 +690,61 @@
    "s": 0.5,
    "level": -8,
    "p": "A tiny comic squeak like a very small mouse, a short high-pitched squeaky voice sound, no words, no music"
+  },
+  "el_freeze_whoosh": {
+   "s": 1.3,
+   "level": -8,
+   "p": "A sci-fi time-freeze: a deep rising whoosh that snaps into a crystalline silence with a short icy crack, cinematic, no music"
+  },
+  "el_ice_crack": {
+   "s": 1.0,
+   "level": -7,
+   "p": "A sharp ice cracking sound with a bright glassy crystal chime, punchy and clean, no music"
+  },
+  "el_ice_lock": {
+   "s": 1.9,
+   "level": -5,
+   "p": "Ice crystals rapidly growing and locking over something: crackling crystal growth then a heavy low thud, ominous, cinematic, no music"
+  },
+  "el_double_freeze": {
+   "s": 1.7,
+   "level": -5,
+   "p": "A purple energy ripple of a second time freeze inside the first: a double whoosh, a deep pulse and a glassy shimmer, cinematic, no music"
+  },
+  "el_timer_tick": {
+   "s": 0.6,
+   "level": -14,
+   "p": "A single soft digital countdown clock tick, clean, quiet, no music"
+  },
+  "el_timer_urgent": {
+   "s": 0.6,
+   "level": -10,
+   "p": "A sharper urgent digital countdown beep tick, tense, no music"
+  },
+  "el_unfreeze_pop": {
+   "s": 0.9,
+   "level": -8,
+   "p": "Time restarting: a quick reverse whoosh into a cartoon pop and a crowd noise resuming, short, no music"
+  },
+  "el_knot_tug": {
+   "s": 0.8,
+   "level": -12,
+   "p": "A cloth shoelace being pulled tight and knotted, close, quiet, no music"
+  },
+  "el_water_splash": {
+   "s": 1.3,
+   "level": -6,
+   "p": "A whole bottle of water emptied over a boys head: a big splash and a gasp, comic, no music"
+  },
+  "el_will_pulse": {
+   "s": 1.5,
+   "level": -9,
+   "p": "A silent mental energy pulse: a low sub swell and an airy shimmer, no click, no voice, no music"
+  },
+  "el_ice_tinkle": {
+   "s": 1.0,
+   "level": -10,
+   "p": "Glass ice crystals tinkling and settling, delicate, no music"
   }
  },
  "bed": {
@@ -788,6 +843,14 @@
   "elb_principal": {
    "s": 22,
    "p": "A quiet principal office: a faint air-conditioning hum, a distant muffled school bell and an occasional creak of a leather chair, calm, tense"
+  },
+  "elb_library": {
+   "s": 22,
+   "p": "A quiet school library: faint air conditioning, a distant page turning, a soft cough, the creak of a wooden chair, calm hush"
+  },
+  "elb_freeze_void": {
+   "s": 22,
+   "p": "Time frozen: a muffled low drone, a faint high crystalline shimmer, an eerie underwater silence with no voices"
   }
  }
 }

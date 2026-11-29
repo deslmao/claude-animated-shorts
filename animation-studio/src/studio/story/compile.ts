@@ -14,7 +14,7 @@ import { extra } from "../characters/cast";
 import { ROSTER } from "../characters/roster";
 import { act as actPose, Look, Pose, Expr, anchorsFront, Anchors, Mode } from "../characters/figure";
 import { playAt, ballAt, sizeAt, type BallSeg } from "../engine4/motion";
-import { springPop, bobAt, snapAt } from "../engine4/e45";
+import { springPop, bobAt, snapAt, inRanges, surfaceTop } from "../engine4/e45";
 import { idle, nod as nodAt, shake as shakeAt, talk as talkAt, speak as speakAt, layer, faceToward, e4Track, easeSnap } from "../characters/acting";
 import { lookCard, contactShadow, lidAt, cardPoint } from "../cards/person";
 import { fxNear, fxHalo, HALO_KINDS } from "../fx/effects";
@@ -522,7 +522,8 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
         const tqa = t0 + tq;
         const { base, held: held0 } = basePoseAt(a, tq); let held = held0;
         const swaps = (a.beats ?? []).map((x) => t0 + (x.t ?? 0));
-        const life = { ...idle(tqa, seed, a.idle ?? 1), blink: a.blink === false ? 0 : lidAt(tqa, seed, swaps) };
+        const stilled = sb.engine45 && inRanges(a.frozen, tq);   // Engine 4.5 frozen: no idle sway, no blink
+        const life = { ...idle(tqa, seed, stilled ? 0 : a.idle ?? 1), blink: a.blink === false || stilled ? 0 : lidAt(tqa, seed, swaps) };
         // voiced lines: the mouth follows the narration's word timings; otherwise the stand-in talking rhythm
         const talking = a.speech?.length ? speakAt(tq, a.speech, seed)
           : (a.talk ?? []).map(([x, y]) => talkAt(tqa, t0 + x, t0 + y, seed, (base.expr as Expr) ?? "talk")).find((x) => Object.keys(x).length) ?? {};
@@ -626,7 +627,7 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
         if (pose.e4 && a.keys?.length) { const tr4 = e4Track(a.keys, tt); card.squash = tr4.squash; flip = tr4.flip; if (flip) { card.flip = flip; card.flipC = crownOf(L) / 2; } }   // Engine 4 squash and stretch, headstand
         if (pl) card.squash = (card.squash ?? 1) * pl.squash;
         // Engine 4.5 springPop on beat entry, pose changes and punchline words, plus a 2 % dialogue bob (engine4/e45.ts)
-        if (sb.engine45) {
+        if (sb.engine45 && !inRanges(a.frozen, tt)) {
           const punch = new Set((sb.springWords ?? []).map((x) => x.toLowerCase().replace(/[^a-z0-9']/g, ""))), ev = [0, ...(a.keys ?? []).map((k) => k.t).filter((t) => t > 0), ...(a.beats ?? []).map((b) => b.t ?? 0), ...(a.snaps ?? []).map((x) => x.t ?? 0),
             ...(a.speech ?? []).filter((w) => punch.has(String(w.w).toLowerCase().replace(/[^a-z0-9']/g, ""))).map((w) => w.t0)];
           const [sx, sy] = springPop(ev, tt), bob = a.speech?.length ? bobAt(a.speech.map((w) => ({ t0: w.t0, t1: w.t1 })), tt) : a.talk?.length ? bobAt(a.talk.map(([x, y]) => ({ t0: x, t1: y })), tt) : 1;
@@ -636,7 +637,9 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
         const an0 = anchorOf(cam, L, p, anchorsFront(L, pose), false, sz);
         out.anchors.set(a.who, flip ? flipAnchor(an0, p, cam.pos, flip, crownOf(L) / 2) : an0);
       }
-      contactShadow(out, cam.sun, shot.light, p[0], p[1] - (plays.get(a.who)?.dy ?? 0), p[2], sz);   // the shadow stays on the floor while the body jumps
+      // Engine 4.5 airborne (frozen mid-air): the contact shadow stays pinned to the surface top under the body
+      const flying = !!sb.engine45 && inRanges(a.airborne, tt);
+      contactShadow(out, cam.sun, shot.light, p[0], flying ? surfaceTop(LAYOUTS[s.set]?.surfaces, p[0], p[2]) : p[1] - (plays.get(a.who)?.dy ?? 0), p[2], sz);   // the shadow stays on the floor while the body jumps
     }
     // effects sit beside the head on the side facing the frame centre (a character right of centre gets it on the left;
     // a centred one always on the right, so the mark never jumps sides while the camera moves)

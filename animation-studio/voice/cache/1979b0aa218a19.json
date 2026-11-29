@@ -1,0 +1,135 @@
+{
+ "hash": "1979b0aa218a19",
+ "text": "He hung there through lunch, through math, and through the fire drill. Dex unfreezes at three o'clock. It's 2:59, and I'm already running.",
+ "voice": "leo",
+ "lead": 0,
+ "end": 8.545,
+ "dur": 8.594286,
+ "words": [
+  {
+   "w": "He",
+   "t0": 0,
+   "t1": 0.197
+  },
+  {
+   "w": "hung",
+   "t0": 0.29,
+   "t1": 0.488
+  },
+  {
+   "w": "there",
+   "t0": 0.546,
+   "t1": 0.72
+  },
+  {
+   "w": "through",
+   "t0": 0.755,
+   "t1": 0.987
+  },
+  {
+   "w": "lunch,",
+   "t0": 1.033,
+   "t1": 1.393
+  },
+  {
+   "w": "through",
+   "t0": 1.463,
+   "t1": 1.765
+  },
+  {
+   "w": "math,",
+   "t0": 1.834,
+   "t1": 2.241
+  },
+  {
+   "w": "and",
+   "t0": 2.276,
+   "t1": 2.566
+  },
+  {
+   "w": "through",
+   "t0": 2.635,
+   "t1": 2.879
+  },
+  {
+   "w": "the",
+   "t0": 2.914,
+   "t1": 2.984
+  },
+  {
+   "w": "fire",
+   "t0": 3.053,
+   "t1": 3.39
+  },
+  {
+   "w": "drill.",
+   "t0": 3.425,
+   "t1": 3.82
+  },
+  {
+   "w": "Dex",
+   "t0": 3.924,
+   "t1": 4.238
+  },
+  {
+   "w": "unfreezes",
+   "t0": 4.342,
+   "t1": 4.946
+  },
+  {
+   "w": "at",
+   "t0": 5.004,
+   "t1": 5.062
+  },
+  {
+   "w": "three",
+   "t0": 5.085,
+   "t1": 5.271
+  },
+  {
+   "w": "o'clock.",
+   "t0": 5.306,
+   "t1": 5.759
+  },
+  {
+   "w": "It's",
+   "t0": 5.805,
+   "t1": 6.06
+  },
+  {
+   "w": "2:59,",
+   "t0": 6.2,
+   "t1": 7.036
+  },
+  {
+   "w": "and",
+   "t0": 7.082,
+   "t1": 7.21
+  },
+  {
+   "w": "I'm",
+   "t0": 7.326,
+   "t1": 7.546
+  },
+  {
+   "w": "already",
+   "t0": 7.593,
+   "t1": 7.918
+  },
+  {
+   "w": "running.",
+   "t0": 7.999,
+   "t1": 8.545
+  }
+ ],
+ "voiceId": "7g0kmMsyK30rO4fU1Sli",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.38,
+  "similarity_boost": 0.75,
+  "style": 0.2,
+  "use_speaker_boost": true,
+  "speed": 1.06
+ },
+ "created": "2026-11-29T04:28:43.031Z"
+}

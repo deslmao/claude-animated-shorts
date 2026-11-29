@@ -46,7 +46,7 @@ Every beat lists `[PROP]`, `[POSE/ACTION]` and `[SNAP/OVERLAY]` (Strict 1-to-1 L
 | 40 | 1:06.2 | L13 | LIBRARY | 35mm Leo | [PROP] — | [POSE/ACTION] Leo reads with one finger tracing the words | [SNAP/OVERLAY] Leo snap `shock` on 'locks' | — |
 | 41 | 1:07.8 | L13 | LIBRARY | 24mm low | [PROP] poster | [POSE/ACTION] Leo steps back, mouth open, the poster behind him | [SNAP/OVERLAY] shockLines on Leo | — |
 | 42 | 1:09.7 | L14 | LIBRARY | 50mm close-up Leo | [PROP] bulb glow | [POSE/ACTION] Leo's eyes light up, finger raised: the plan | [SNAP/OVERLAY] shockLines + smugSparkle on Leo (lightbulb moment) | lightbulb ding |
-| 43 | 1:11.5 | L14 | LIBRARY | 85mm insert on Leo's wrist | [PROP] wrist ★freezeButton `10s` | [POSE/ACTION] Leo's thumb hovers over his wrist button | [SNAP/OVERLAY] — | — |
+| 43 | 1:11.5 | L14 | LIBRARY | 85mm insert on Leo's wrist | [PROP] wrist ★freezeButton `10s` | [POSE/ACTION] Leo's wrist band glows, thumb still | [SNAP/OVERLAY] — | — |
 | 44 | 1:13.3 | L14 | LIBRARY | 35mm tracking | [PROP] — | [POSE/ACTION] Leo strides out of the library, fist pumped | [SNAP/OVERLAY] Leo snap `smile` | footsteps |
 | 45 | 1:15.2 | L15 | GYM | 24mm wide gym | [PROP] basketballs (rack); ★gym floor surfaces | [POSE/ACTION] Mr. Park hands basketballs to a line of kids | [SNAP/OVERLAY] — | gym ambience |
 | 46 | 1:17.9 | L15 | GYM | 50mm medium Dex and Leo | [PROP] basketball in Dex's hands | [POSE/ACTION] Dex bounces a ball hard, staring at Leo | [SNAP/OVERLAY] Dex snap `grin` on 'Dex' | ball bounce |
@@ -54,7 +54,7 @@ Every beat lists `[PROP]`, `[POSE/ACTION]` and `[SNAP/OVERLAY]` (Strict 1-to-1 L
 | 48 | 1:23.3 | L17 | GYM | 85mm close-up Dex | [PROP] — | [POSE/ACTION] Dex's face goes red, brows down | [SNAP/OVERLAY] angerVein on Dex; snap `angry` on 'Watch' | impact shake |
 | 49 | 1:24.1 | L18 | GYM | 24mm low push-in | [PROP] basketball in Dex's right hand | [POSE/ACTION] Dex crouches, coiled, both knees bent | [SNAP/OVERLAY] angerVein on Dex | coil creak |
 | 50 | 1:25.1 | L18 | GYM | 35mm side | [PROP] basketball cocked back over Dex's head | [POSE/ACTION] Dex leaps off the floor, ball cocked back, aimed at Leo | [SNAP/OVERLAY] snap `angry` | whoosh |
-| 51 | 1:26.2 | L18 | GYM | 85mm insert on Dex's wrist | [PROP] Dex's wrist ★freezeButton | [POSE/ACTION] Dex's thumb slams the wrist button mid-leap | [SNAP/OVERLAY] shockLines on Dex's wrist | button click |
+| 51 | 1:26.2 | L18 | GYM | 85mm insert on Dex's wrist | [PROP] Dex's wrist ★freezeButton | [POSE/ACTION] Dex's thumb slams the wrist button mid-leap | [SNAP/OVERLAY] shockLines on Dex's wrist | will-pulse swell (no click) |
 | 52 | 1:27.2 | L18 | GYM | 28mm wide, freeze shockwave | [PROP] ★frostRing (blue shock ring) over the gym; ★freezeTint blue fade-in | [POSE/ACTION] a blue ring ripples from Dex across the gym; kids freeze mid-run | [SNAP/OVERLAY] — | freeze whoosh + ice-crack; ★GLITCH #3 on 'freeze' + SFX; music ducks |
 | 53 | 1:28.2 | L18 | GYM | 50mm close-up Leo | [PROP] blue grade; ★freezeTimer `FREEZE 0:10` over Dex | [POSE/ACTION] Leo stands frozen, eyes wide | [SNAP/OVERLAY] sweatDrop on Leo | timer starts |
 | 54 | 1:29.3 | L19 | GYM | 20mm bird's-eye over the frozen gym | [PROP] ★freezeTint blue; frozen kids; ★iceShell | [POSE/ACTION] every kid, Mr. Park and Leo frozen where they stand; the ball hangs in the air | [SNAP/OVERLAY] — | low drone |
@@ -63,7 +63,7 @@ Every beat lists `[PROP]`, `[POSE/ACTION]` and `[SNAP/OVERLAY]` (Strict 1-to-1 L
 | 57 | 1:37.6 | L20 | GYM | 85mm insert `FREEZE 0:09` | [PROP] ★freezeTimer `FREEZE 0:09`>`0:08`>`0:07` | [POSE/ACTION] timer ticks down in big cyan digits | [SNAP/OVERLAY] — | tick x3 |
 | 58 | 1:38.9 | L20 | GYM | 50mm close-up Leo | [PROP] timer reflection | [POSE/ACTION] Leo, frozen like a statue, a single drop of sweat | [SNAP/OVERLAY] sweatDrop on Leo | tick |
 | 59 | 1:40.3 | L21 | GYM | 85mm insert `FREEZE 0:01` | [PROP] ★freezeTimer `FREEZE 0:01` flashes red | [POSE/ACTION] the timer hits `0:01` | [SNAP/OVERLAY] shockLines on timer | urgent tick |
-| 60 | 1:41.8 | L21 | GYM | 85mm close-up Leo's wrist | [PROP] Leo's wrist ★freezeButton | [POSE/ACTION] Leo's thumb presses his own button, ring of light | [SNAP/OVERLAY] snap `smile` on 'myself' | button click |
+| 60 | 1:41.8 | L21 | GYM | 85mm close-up Leo's wrist | [PROP] Leo's motionless wrist band | [POSE/ACTION] Leo does NOT move: body and hand motionless, eyes glowing; the purple pulse erupts from his wrist band by willpower alone | [SNAP/OVERLAY] snap `smile` on 'myself' | will-pulse swell (no click) |
 | 61 | 1:43.2 | L21 | GYM | 28mm wide, double-freeze ring | [PROP] ★frostRing (purple) over the gym | [POSE/ACTION] a purple ring ripples out from Leo, wrapping Dex's blue ring | [SNAP/OVERLAY] smugSparkle on Leo | double-freeze whoosh |
 | 62 | 1:44.9 | L22 | GYM | 50mm close-up the red timer | [PROP] ★lockedTimer glitching `FREEZE 0:01` > `LOCKED: 03:00:00` | [POSE/ACTION] Dex's timer flickers and locks red with ice cracks | [SNAP/OVERLAY] — | ★GLITCH #4 on 'glitched' (flash + RGB) + BASS DROP + ice-lock SFX |
 | 63 | 1:45.6 | L22 | GYM | 35mm medium Dex | [PROP] ★iceLock crystals growing over Dex; blue tint cracks to purple | [POSE/ACTION] ice-crystals lock over Dex's frozen body, tint turns purple | [SNAP/OVERLAY] shockLines on Dex | crystal growth |
@@ -88,8 +88,8 @@ Every beat lists `[PROP]`, `[POSE/ACTION]` and `[SNAP/OVERLAY]` (Strict 1-to-1 L
 | 82 | 2:10.5 | L28 | GYM | 35mm wide gym, lunch | [PROP] lunch tables dragged under Dex; clock `12:10` | [POSE/ACTION] kids eat lunch at folding tables beneath floating Dex, one kid sticks a cherry on his ball | [SNAP/OVERLAY] smugSparkle on a kid | clock tick, crowd murmur |
 | 83 | 2:11.9 | L28 | GYM | 28mm wide gym, math | [PROP] chalkboard on wheels `x + 4 = 9`; clock `1:30` | [POSE/ACTION] Mrs. Lee teaches math from a rolling board directly under hanging Dex, kids copying | [SNAP/OVERLAY] sweatDrop on a kid | chalk tap |
 | 84 | 2:13.3 | L28 | GYM | 24mm wide gym, fire drill | [PROP] ★fire alarm strobe; clock `2:05` | [POSE/ACTION] a fire-drill line files past Dex's feet, a teacher counting heads, alarm flashing | [SNAP/OVERLAY] shockLines on Mr. Park | alarm bell |
-| 85 | 2:14.9 | L29 | GYM | 24mm wide gym, 2:59 | [PROP] wall clock `2:59`; Dex's ★lockedTimer `LOCKED: 00:00:03` | [POSE/ACTION] Leo shoulders his bag and glances at the clock, the ice shell cracking over Dex behind him | [SNAP/OVERLAY] sweatDrop on Leo; snap `scared` on 'thaws' | clock tick |
-| 86 | 2:16.7 | L29 | GYM | 35mm tracking, Leo exits | [PROP] ★iceShell cracking; ★freezeCrack overlay | [POSE/ACTION] Leo sprints for the door as the ice cracks over Dex's frozen grin | [SNAP/OVERLAY] Leo snap `grin` on 'dentist' + smugSparkle | ice-crack, END |
+| 85 | 2:14.9 | L29 | GYM | 24mm wide gym, 2:59 | [PROP] wall clock `2:59`; Dex's ★lockedTimer `LOCKED: 00:00:03` | [POSE/ACTION] Leo shoulders his bag and glances at the clock, the ice shell cracking over Dex behind him | [SNAP/OVERLAY] sweatDrop on Leo; snap `scared` on 'unfreezes' | clock tick |
+| 86 | 2:16.7 | L29 | GYM | 35mm tracking, Leo exits | [PROP] ★iceShell cracking; ★freezeCrack overlay | [POSE/ACTION] Leo sprints for the door as the ice cracks over Dex's frozen grin | [SNAP/OVERLAY] Leo snap `grin` on 'running' + smugSparkle | ice-crack, END |
 
 ## Numbers check
 - Beats: **86**; est. runtime 2:18.5; average beat 1.61 s (target 1.5-2.0 s on Engine 4).
@@ -100,7 +100,7 @@ Every beat lists `[PROP]`, `[POSE/ACTION]` and `[SNAP/OVERLAY]` (Strict 1-to-1 L
 - Hook: beat 1 blur-in 0.45 s + sharp ice-crack SFX; the contradiction (a bully frozen in mid-air for hours while kids photograph him) is on screen at 0:00 and spoken by 0:08.
 
 ## Engine 4.5 plan
-- `engine45: true`; `springWords`: freeze, Dex, Locked, glitched, Watch, Nobody, thaws, dentist.
+- `engine45: true`; `springWords`: freeze, Dex, Locked, glitched, Watch, Nobody, unfreezes, running.
 - **Surfaces to declare (Step 2):** e4Gym (floor y 0; bleacher tiers where a kid sits), e4Hallway (floor only), e4Classroom (chair seats 0.44, teacher desk 0.76), e4Cafe (benches, done), ★e4Library (floor, reading-table tops 0.76, chair seats 0.45, a step stool 0.3).
 - **Airborne exemption (new):** `ActorSpec.airborne: true | [{ from, to }]` skips the contact check for those seconds and pins the contact shadow to `surfaceTop(x, z)` under the body (Dex frozen at y 1.2 m over the centre circle keeps a shadow on the hardwood).
 - **Frozen state (new):** `ActorSpec.frozen: [{ from, to }]` stops idle life, blink, springPop and the dialogue bob (a frozen card must be truly still) and shows the ice glaze.
@@ -111,5 +111,5 @@ Every beat lists `[PROP]`, `[POSE/ACTION]` and `[SNAP/OVERLAY]` (Strict 1-to-1 L
 - **Props (2D canvas, Lane 4):** `freezeTimer` (`FREEZE 0:10` down to `0:01`, cyan, ticking), `lockedTimer` (`LOCKED: 03:00:00`, red, glitch variant and countdown variant), `freezeCrack` (ice-crack overlay), `iceShell` (translucent ice glaze over a frozen card), `iceLock` (crystals growing).
 - **Props (3D / items):** `warningPoster` (two-line poster), `freezeButton` (a wrist button on every actor), `doNotTouchSign` (tied to Dex's shoe), burger + tray, test sheet with answer key, sweaty gym shoe (stink lines), water bottle + ice-crystal droplets, shoelaces on Leo's sneakers, rolling chalkboard, fire-alarm strobe, wall clock (2:59 to 3:00), phones (items), Hale's clipboard.
 - **Poses:** airborne leap (ball cocked back, knees tucked, y 1.2 m), crouch-coil, frozen statue (hands out, no sway), tiptoe sneak, knotting laces, tilting the head all the way back, taunt (hands up, one eyebrow), phone selfie, sprint.
-- **SFX (ElevenLabs, locked once generated):** freeze whoosh, ice-crack, ice-lock crystal growth, double-freeze whoosh, timer tick and urgent tick, freeze button click, unfreeze pop, knot tug, splat, camera flash, whistle drop, alarm bell.
+- **SFX (ElevenLabs, locked once generated):** freeze whoosh, ice-crack, ice-lock crystal growth, double-freeze whoosh, timer tick and urgent tick, freeze will-pulse swell (no click), unfreeze pop, knot tug, splat, camera flash, whistle drop, alarm bell.
 - **Voices:** narrator = Leo; Dex = VALF (`e4Rival`); Principal Hale = Adam (`kdCoach`); Mr. Park, Mrs. Lee, Mia, Tom and Tia are silent (no new voices). Looks: Mia (kidE), Tom (kidB), Tia (kidC), Mr. Park (`coach`), Mrs. Lee (`mrsLee`), Hale (`hale`), Dex (`dex`), Leo (`leoHoodie`).

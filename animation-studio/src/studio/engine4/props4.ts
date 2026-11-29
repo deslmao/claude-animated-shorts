@@ -228,3 +228,142 @@ export const comicOverlayRig = (kind: ComicKind) => (a: At): PropRig => {
     pivot.scale.setScalar(sc); pivot.rotation.z = rot; pivot.position.y = dy;
   } };
 };
+
+// ------------------------------------------------------------------ Episode 5 (The Time-Freeze Paradox): freeze UI and props
+//   freezeTimer    a floating timer badge. Variant "v1>v2>...": a value starting F is a freeze timer ("F0:10", cyan), one starting L is a lock timer ("L03:00:00", red, "LOCKED: " prefix);
+//                  each step shows the next value with a bump (the lock value jitters for a moment, a glitch)
+//   freezeCrack    white-blue ice cracks over a body        iceShell   a translucent ice glaze over a frozen body       iceLock  ice crystals growing over a body (step 1 grows them)
+//   wristPulse     a purple glow band at a wrist with rings erupting from it on step 1 (the willpower freeze: nobody moves a muscle)
+//   noTouchTag a small red DO NOT TOUCH tag               freezeTint  a full-frame colour plane over the scene (variant "blue>purple": step n shows colour n; 0 clears)
+//   frostRing      a shock ring on the floor, variant blue | purple    warningPoster  the library notice (WARNING ... 3 HOURS)
+//   wallClock      a wall clock, variant "2:59>3:00"                    knottedLaces  two sneakers with their laces tied together
+//   sweatyShoe     a gym shoe with stink lines                          burgerPlate   a plate with one burger         answerSheet  a test sheet with `7. B` circled
+//   waterPour      ice-crystal water droplets hanging in the air (step 1) that fall on step 2     rollingBoard  a chalkboard on wheels (variant = the chalk line)   alarmStrobe  a flashing fire-alarm light
+const timerTex = (txt: string, red: boolean) => mkTex("tmr" + txt + red, 640, 200, (g) => {
+  const main = red ? "#ff3a3a" : "#6fe3ff", glow = red ? "#ff1a1a" : "#2fb4ff";
+  g.clearRect(0, 0, 640, 200); g.shadowColor = glow; g.shadowBlur = 26; g.fillStyle = "rgba(6,10,26,0.93)"; g.beginPath(); g.roundRect(18, 24, 604, 152, 30); g.fill(); g.lineWidth = 9; g.strokeStyle = main; g.stroke();
+  g.shadowBlur = 16; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff"; g.font = "900 " + (txt.length > 14 ? 74 : 86) + "px Impact, Arial Black, sans-serif"; g.fillText(txt, 320, 102); g.shadowBlur = 0; g.globalAlpha = 0.9; g.fillStyle = main; g.fillText(txt, 320, 102);
+});
+export const freezeTimerRig = (a: At, variant?: string): PropRig => {
+  const vals = (variant ?? "F0:10").split(">");
+  const label = (v: string) => (v[0] === "L" ? "LOCKED: " + v.slice(1) : "FREEZE " + v.replace(/^F/, ""));
+  const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
+  const mat = new THREE.MeshBasicMaterial({ map: timerTex(label(vals[0]), vals[0][0] === "L"), transparent: true, depthWrite: false, toneMapped: false }); mat.color.setScalar(1.3);
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.244), mat); plane.renderOrder = 8; pivot.add(plane); let shown = vals[0];
+  return { root, update: (st) => {
+    const s = st.step ?? 0, t = st.track?.t ?? 0, k = easeSnap(Math.min(1, s)), idx = Math.max(0, Math.min(vals.length - 1, Math.ceil(s - 0.002) - 1)), v = vals[idx], frac = s - Math.floor(s);
+    if (v !== shown) { shown = v; mat.map = timerTex(label(v), v[0] === "L"); mat.needsUpdate = true; }
+    root.visible = s > 0;
+    if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? 0.3), st.target[2]);
+    faceCam(root, st.camPos);
+    const bump = s > 1 && frac > 0 && frac < 1 ? Math.sin(Math.PI * frac) * 0.3 : 0, jitter = v[0] === "L" && s > 1 && frac < 0.6 ? 0.03 * Math.sin(t * 90) : 0;
+    pivot.scale.setScalar(Math.max(0.001, k) * (1 + bump)); pivot.position.set(jitter, 0.018 * Math.sin(t * 2.3), 0); pivot.rotation.z = 0.02 * Math.sin(t * 1.7) + jitter;
+  } };
+};
+const frostTex = (kind: string) => mkTex("frost" + kind, 256, 512, (g) => {
+  g.clearRect(0, 0, 256, 512);
+  if (kind === "shell") {
+    const gr = g.createLinearGradient(0, 0, 256, 512); gr.addColorStop(0, "rgba(190,235,255,0.28)"); gr.addColorStop(1, "rgba(120,190,255,0.18)"); g.fillStyle = gr; g.strokeStyle = "rgba(230,248,255,0.95)"; g.lineWidth = 8;
+    g.beginPath(); g.moveTo(128, 18); g.bezierCurveTo(230, 30, 240, 200, 214, 330); g.bezierCurveTo(206, 450, 190, 500, 128, 500); g.bezierCurveTo(66, 500, 50, 450, 42, 330); g.bezierCurveTo(16, 200, 26, 30, 128, 18); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = "rgba(255,255,255,0.8)"; g.lineWidth = 6; g.beginPath(); g.moveTo(70, 90); g.lineTo(60, 200); g.moveTo(190, 120); g.lineTo(196, 230); g.stroke();
+  } else if (kind === "crack") {
+    g.strokeStyle = "#f4fbff"; g.shadowColor = "#7fd4ff"; g.shadowBlur = 16; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round";
+    for (const pts of [[[128, 20], [100, 120], [150, 210], [96, 330], [140, 490]], [[150, 210], [214, 250]], [[100, 120], [40, 150]], [[96, 330], [30, 380]]] as number[][][]) { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); }
+  } else {
+    for (let i = 0; i < 16; i++) { const x = 20 + (i * 13) % 220, base = 500 - (i % 4) * 8, hgt = 90 + ((i * 53) % 180), w = 20 + (i % 3) * 10; g.fillStyle = i % 2 ? "rgba(170,120,255,0.8)" : "rgba(130,190,255,0.8)"; g.strokeStyle = "rgba(240,235,255,0.95)"; g.lineWidth = 4; g.beginPath(); g.moveTo(x, base); g.lineTo(x + w / 2, base - hgt); g.lineTo(x + w, base); g.closePath(); g.fill(); g.stroke(); }
+  }
+});
+export const bodyOverlayRig = (kind: "shell" | "crack" | "lock", w: number, h: number) => (a: At): PropRig => {
+  const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
+  const mat = new THREE.MeshBasicMaterial({ map: frostTex(kind), transparent: true, depthWrite: false, toneMapped: false }), plane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); plane.renderOrder = 7; pivot.add(plane);
+  return { root, update: (st) => {
+    const s = st.step ?? 0, t = st.track?.t ?? 0; root.visible = s > 0;
+    if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? -0.7), st.target[2]);
+    faceCam(root, st.camPos);
+    const k = kind === "lock" ? Math.min(1, s) : easeOutBack(Math.min(1, s / 0.4), 1.7);
+    pivot.scale.set(Math.max(0.001, kind === "lock" ? 1 : k), Math.max(0.001, k), 1); pivot.position.y = kind === "lock" ? -0.5 * w * 0 + (k - 1) * 0.0 : 0;
+    mat.opacity = kind === "shell" ? 0.92 + 0.08 * Math.sin(t * 3) : 1;
+  } };
+};
+export const wristPulseRig = (a: At): PropRig => {
+  const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
+  const tex = mkTex("wristpulse", 256, 256, (g) => {
+    g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 6, 128, 128, 126); gr.addColorStop(0, "rgba(220,170,255,0.95)"); gr.addColorStop(0.45, "rgba(150,70,255,0.5)"); gr.addColorStop(1, "rgba(120,40,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = "#e8d2ff"; g.lineWidth = 9; g.shadowColor = "#b46bff"; g.shadowBlur = 20; g.beginPath(); g.ellipse(128, 128, 46, 16, 0, 0, 6.3); g.stroke(); g.fillStyle = "#6a2cff"; g.beginPath(); g.ellipse(128, 128, 38, 11, 0, 0, 6.3); g.fill();
+  });
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending }), plane = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), mat); plane.renderOrder = 9; pivot.add(plane);
+  const ringM = new THREE.MeshBasicMaterial({ color: "#b46bff", transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 48), ringM); ring.renderOrder = 9; pivot.add(ring);
+  return { root, update: (st) => {
+    const s = st.step ?? 0, t = st.track?.t ?? 0; root.visible = s > 0;
+    if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? -0.75), st.target[2]);
+    faceCam(root, st.camPos); { const yaw = root.rotation.y, side = (st.hover?.side ?? 1) * 0.12; root.position.x += Math.cos(yaw) * side; root.position.z += -Math.sin(yaw) * side; }
+    pivot.scale.setScalar(Math.max(0.001, easeSnap(Math.min(1, s))) * (1 + 0.1 * Math.sin(t * 9)));
+    const r = Math.min(1, Math.max(0, s - 1) / 0.8) , e = 1 - (1 - r) * (1 - r); ring.visible = s > 1 && r < 1; ring.scale.setScalar(0.2 + 2.6 * e); ringM.opacity = 0.9 * (1 - r);
+  } };
+};
+export const tagSignRig = (a: At): PropRig => {
+  const root = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.visible = false;
+  const tex = mkTex("dntsign", 256, 160, (g) => { g.fillStyle = "#fff3c2"; g.fillRect(0, 0, 256, 160); g.strokeStyle = "#c8252d"; g.lineWidth = 12; g.strokeRect(6, 6, 244, 148); g.fillStyle = "#c8252d"; g.font = "900 44px Arial Black, sans-serif"; g.textAlign = "center"; g.fillText("DO NOT", 128, 70); g.fillText("TOUCH", 128, 124); });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })); plane.renderOrder = 8; root.add(plane);
+  return { root, update: (st) => { const s = st.step ?? 0, t = st.track?.t ?? 0; root.visible = s > 0; if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? -1.4), st.target[2]); faceCam(root, st.camPos); { const yaw = root.rotation.y, side = (st.hover?.side ?? 1) * 0.25; root.position.x += Math.cos(yaw) * side; root.position.z += -Math.sin(yaw) * side; } plane.rotation.z = 0.25 * Math.sin(t * 2.2); plane.scale.setScalar(Math.max(0.001, easeSnap(Math.min(1, s)))); } };
+};
+export const freezeTintRig = (a: At, variant?: string): PropRig => {
+  const cols = (variant ?? "blue").split(">").map((c) => (c === "purple" ? "#7a3dff" : c === "white" ? "#ffffff" : "#3a86ff")), alpha = (c: string) => (c === "#ffffff" ? 0.0 : 0.3);
+  void a; const root = new THREE.Group(); root.visible = false;
+  const mat = new THREE.MeshBasicMaterial({ color: cols[0], transparent: true, opacity: 0, depthWrite: false, depthTest: false, toneMapped: false }), plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); plane.renderOrder = 5; root.add(plane);
+  return { root, update: (st) => { const s = st.step ?? 0, idx = Math.max(0, Math.min(cols.length - 1, Math.ceil(s - 0.002) - 1)); root.visible = s > 0; mat.color.set(cols[idx]); mat.opacity = alpha(cols[idx]) * Math.min(1, s / 0.3); } };
+};
+export const frostRingRig = (a: At, variant?: string): PropRig => {
+  const col = variant === "purple" ? "#b46bff" : "#6fd0ff";
+  const root = new THREE.Group(); root.position.set(a.x, (a.y ?? 0) + 0.03, a.z); root.visible = false;
+  const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.86, 1.0, 64).rotateX(-Math.PI / 2), mat); root.add(ring);
+  return { root, update: (st) => { const s = Math.max(0, Math.min(1, st.step ?? 0)); root.visible = s > 0 && s < 1; const e = 1 - (1 - s) * (1 - s), r = (0.3 + 9 * e) * (a.s ?? 1); ring.scale.set(r, 1, r); mat.opacity = 0.9 * (1 - s) * (1 - s); } };
+};
+export const warningPosterRig = (a: At): PropRig => staticRig(a, (g) => {
+  const tex = mkTex("warnposter", 400, 560, (c) => { c.fillStyle = "#fff6d8"; c.fillRect(0, 0, 400, 560); c.strokeStyle = "#c8252d"; c.lineWidth = 18; c.strokeRect(9, 9, 382, 542); c.fillStyle = "#c8252d"; c.font = "900 64px Arial Black, sans-serif"; c.textAlign = "center"; c.fillText("WARNING", 200, 100);
+    c.fillStyle = "#1a1a2e"; c.font = "900 46px Arial Black, sans-serif"; for (const [t, y] of [["NEVER", 190], ["FREEZE A", 244], ["FROZEN", 298], ["PERSON", 352]] as [string, number][]) c.fillText(t, 200, y);
+    c.fillStyle = "#c8252d"; c.fillRect(40, 380, 320, 5); c.fillStyle = "#1a1a2e"; c.font = "800 30px Arial, sans-serif"; c.fillText("A DOUBLE FREEZE LOCKS", 200, 430); c.fillText("THEM IN PLACE FOR", 200, 470); c.fillStyle = "#c8252d"; c.font = "900 44px Arial Black, sans-serif"; c.fillText("3 HOURS", 200, 524); });
+  g.add(mesh(new THREE.PlaneGeometry(0.5, 0.7), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), 0, 0, 0));
+});
+export const wallClockRig = (a: At, variant?: string): PropRig => {
+  const vals = (variant ?? "2:59").split(">"), root = new THREE.Group(), hands = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.rotation.y = a.yaw ?? 0;
+  const face = mkTex("wallclock", 256, 256, (g) => { g.fillStyle = "#f4f4ec"; g.beginPath(); g.arc(128, 128, 120, 0, 6.3); g.fill(); g.strokeStyle = "#222"; g.lineWidth = 12; g.stroke(); g.fillStyle = "#222"; for (let i = 0; i < 12; i++) { const an = (i / 12) * 6.283; g.fillRect(128 + Math.sin(an) * 96 - 4, 128 - Math.cos(an) * 96 - 4, 8, 8); } });
+  root.add(mesh(new THREE.CircleGeometry(0.22, 40), new THREE.MeshStandardMaterial({ map: face, roughness: 0.6 }), 0, 0, 0)); root.add(hands);
+  const hh = mesh(new THREE.BoxGeometry(0.014, 0.12, 0.004), std("#111"), 0, 0.06, 0.004), mh = mesh(new THREE.BoxGeometry(0.01, 0.18, 0.004), std("#111"), 0, 0.09, 0.006); const H = new THREE.Group(), M = new THREE.Group(); H.add(hh); M.add(mh); hands.add(H, M);
+  return { root, update: (st) => { const s = st.step ?? 0, idx = Math.max(0, Math.min(vals.length - 1, Math.ceil(s - 0.002) - 1)), [h, m] = vals[idx].split(":").map(Number); H.rotation.z = -((h % 12) + m / 60) * (Math.PI / 6); M.rotation.z = -m * (Math.PI / 30); } };
+};
+export const knottedLacesRig = (a: At): PropRig => staticRig(a, (g) => {
+  const shoe = std("#f4f1ea", { roughness: 0.6 }), sole = std("#2a2a2a"), lace = std("#d8302a");
+  for (const sx of [-0.09, 0.09]) { g.add(mesh(new THREE.BoxGeometry(0.1, 0.07, 0.26), shoe, sx, 0.045, 0)); g.add(mesh(new THREE.BoxGeometry(0.105, 0.02, 0.27), sole, sx, 0.01, 0)); }
+  g.add(mesh(new THREE.TorusGeometry(0.05, 0.007, 8, 20), lace, 0, 0.1, 0.0)); const k = mesh(new THREE.TorusGeometry(0.035, 0.007, 8, 20), lace, 0, 0.1, 0.0); k.rotation.y = Math.PI / 2; g.add(k); g.add(mesh(new THREE.SphereGeometry(0.018, 10, 8), lace, 0, 0.1, 0));
+});
+export const sweatyShoeRig = (a: At): PropRig => staticRig(a, (g) => {
+  g.add(mesh(new THREE.BoxGeometry(0.1, 0.09, 0.28), std("#7a8a3a", { roughness: 0.9 }), 0, 0.05, 0)); g.add(mesh(new THREE.BoxGeometry(0.105, 0.025, 0.29), std("#2a2a2a"), 0, 0.012, 0)); g.add(mesh(new THREE.BoxGeometry(0.09, 0.08, 0.1), std("#6a7a30"), 0, 0.12, -0.08));
+  const st = std("#9acd32", { transparent: true, opacity: 0.6 }); for (let i = 0; i < 4; i++) g.add(mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.12, 6), st, (i - 1.5) * 0.04, 0.24 + (i % 2) * 0.03, 0));
+}, (g, t) => { g.children.slice(-4).forEach((c, i) => { c.position.y = 0.22 + ((t * 0.12 + i * 0.05) % 0.16); }); });
+export const burgerPlateRig = (a: At): PropRig => staticRig(a, (g) => {
+  g.add(mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.02, 24), std("#f4f2ee", { roughness: 0.3 }), 0, 0.01, 0));
+  g.add(mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.035, 20), std("#d8903a"), 0, 0.04, 0)); g.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.02, 20), std("#5a2a14"), 0, 0.068, 0)); g.add(mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.008, 20), std("#f2b632"), 0, 0.082, 0)); g.add(mesh(new THREE.SphereGeometry(0.078, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), std("#d8903a"), 0, 0.086, 0));
+});
+export const answerSheetRig = (a: At): PropRig => staticRig(a, (g) => {
+  const tex = mkTex("answersheet", 256, 320, (c) => { c.fillStyle = "#fbfaf4"; c.fillRect(0, 0, 256, 320); c.fillStyle = "#1a1a2e"; c.font = "800 26px Arial, sans-serif"; c.textAlign = "left"; c.fillText("ANSWER KEY", 30, 44); for (let i = 0; i < 6; i++) { c.fillText(`${i + 2}. ${"ACDBAC"[i]}`, 36, 92 + i * 38); } c.strokeStyle = "#d8302a"; c.lineWidth = 6; c.beginPath(); c.ellipse(70, 92 + 3 * 38 - 8, 26, 20, 0, 0, 6.3); c.stroke(); });
+  g.add(mesh(new THREE.PlaneGeometry(0.22, 0.28).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), 0, 0.004, 0));
+});
+export const waterPourRig = (a: At): PropRig => {
+  const root = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.visible = false;
+  const m = new THREE.MeshStandardMaterial({ color: "#bfe6ff", transparent: true, opacity: 0.8, roughness: 0.1, emissive: "#6fb8ff", emissiveIntensity: 0.5 });
+  const drops = Array.from({ length: 22 }, (_, i) => { const d = mesh(new THREE.SphereGeometry(0.018 + (i % 3) * 0.006, 8, 6), m, ((i * 37) % 11 - 5) * 0.025, 0.5 + ((i * 23) % 9) * 0.06, ((i * 17) % 7 - 3) * 0.02); root.add(d); return { d, y0: d.position.y }; });
+  return { root, update: (st) => { const s = st.step ?? 0; root.visible = s > 0; const fall = Math.max(0, s - 1); for (const q of drops) { q.d.position.y = Math.max(0, q.y0 - 2.4 * fall * fall); q.d.visible = fall < 1; } } };
+};
+export const rollingBoardRig = (a: At, variant?: string): PropRig => staticRig(a, (g) => {
+  const tex = mkTex("rollboard" + (variant ?? ""), 512, 320, (c) => { c.fillStyle = "#24473a"; c.fillRect(0, 0, 512, 320); c.fillStyle = "#f4f4ec"; c.font = "700 64px 'Comic Sans MS', Arial, sans-serif"; c.textAlign = "center"; c.fillText(variant ?? "x + 4 = 9", 256, 180); });
+  g.add(mesh(new THREE.BoxGeometry(1.2, 0.8, 0.05), std("#8a8a8a", { metalness: 0.5 }), 0, 1.0, 0)); g.add(mesh(new THREE.PlaneGeometry(1.1, 0.7), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }), 0, 1.0, 0.03));
+  for (const sx of [-0.5, 0.5]) { g.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.6, 8), std("#555"), sx, 0.3, 0)); g.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 12).rotateZ(Math.PI / 2), std("#222"), sx, 0.05, 0)); }
+});
+export const alarmStrobeRig = (a: At): PropRig => {
+  const root = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1);
+  const m = new THREE.MeshStandardMaterial({ color: "#ff2a1a", emissive: "#ff2a1a", emissiveIntensity: 1 }); root.add(mesh(new THREE.BoxGeometry(0.16, 0.16, 0.08), std("#c8c8c8"), 0, 0, 0)); root.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 16).rotateX(Math.PI / 2), m, 0, 0, 0.06));
+  const pl = new THREE.PointLight(0xff3a2a, 0, 4, 1.6); pl.position.set(0, 0, 0.3); root.add(pl);
+  return { root, update: (st) => { const on = Math.sin((st.track?.t ?? 0) * 14) > 0; m.emissiveIntensity = on ? 3.2 : 0.2; pl.intensity = on ? 8 : 0; } };
+};

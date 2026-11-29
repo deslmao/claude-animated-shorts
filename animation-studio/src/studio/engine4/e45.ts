@@ -37,6 +37,10 @@ export const snapAt = (snaps: ExprSnap[] | undefined, tt: number): ExprSnap | un
   return hit;
 };
 
+/** is `tt` inside a flag's ranges (true = always)? */
+export const inRanges = (f: boolean | { from?: number; to?: number }[] | undefined, tt: number): boolean =>
+  f === undefined || f === false ? false : f === true ? true : f.some((r) => tt >= (r.from ?? 0) && tt <= (r.to ?? 1e9));
+
 /** the surface regions of a set (m): an actor's feet must stand on y 0 or on one of these tops (Engine 4.5 preflight) */
 export type Surface = { x0: number; x1: number; z0: number; z1: number; y: number };
 /** the surface top under (x, z): the highest region containing it, else 0 */
@@ -44,4 +48,4 @@ export const surfaceTop = (surfaces: Surface[] | undefined, x: number, z: number
   Math.max(0, ...(surfaces ?? []).filter((s) => x >= s.x0 && x <= s.x1 && z >= s.z0 && z <= s.z1).map((s) => s.y));
 
 /** the Lane 4 props: UI and VFX pulled in front of the cards */
-export const LANE4 = new Set(["lvlBadge", "heightBadge", "popPuff", "systemWindow", "arrowGlyph", "angerVein", "sweatDrop", "shockLines", "smugSparkle"]);
+export const LANE4 = new Set(["lvlBadge", "heightBadge", "popPuff", "systemWindow", "arrowGlyph", "angerVein", "sweatDrop", "shockLines", "smugSparkle", "freezeTimer", "lockedTimer", "freezeCrack", "iceShell", "iceLock", "wristPulse", "noTouchTag"]);

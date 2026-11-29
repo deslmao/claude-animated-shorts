@@ -25,6 +25,11 @@ const lane4 = (root: THREE.Object3D, cam: THREE.Vector3) => {
   root.position.x += (dx / dl) * 0.35; root.position.z += (dz / dl) * 0.35;
   root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.renderOrder = Math.max(m.renderOrder, 12); const mats = Array.isArray(m.material) ? m.material : [m.material]; for (const q of mats) { if (q && q.depthTest !== false) { q.depthTest = false; q.needsUpdate = true; } } } });
 };
+/** a full-frame plane 0.3 m in front of the lens (the freeze / lock tint), drawn over the scene and under the Lane 4 UI */
+const cameraPlane = (root: THREE.Object3D, cam: THREE.PerspectiveCamera) => {
+  const d = 0.3, h = 2 * d * Math.tan((cam.fov * Math.PI) / 360) * 1.05, w = h * (cam.aspect || 0.5625) * 1.05;
+  root.position.copy(cam.position).add(new THREE.Vector3(0, 0, -d).applyQuaternion(cam.quaternion)); root.quaternion.copy(cam.quaternion); root.scale.set(w, h, 1);
+};
 export type Director = (shot: WorldShot, f: number, cam: CamInfo, built: BuiltSet, out: Stage) => void;
 
 export class SetWorld implements StudioWorld {
@@ -94,6 +99,7 @@ export class SetWorld implements StudioWorld {
     // animated props pose AFTER the actors: they reach for where the hands really are this frame
     for (const r of this.rigs.get(s.id) ?? []) {
       r.inst.update({ ...r.animate((f - s.a) / 30, st.anchors ?? new Map()), camPos: cam.position });
+      if (r.id === "freezeTint") { cameraPlane(r.inst.root, cam); continue; }   // Engine 4.5: a full-frame grade plane stuck in front of the lens
       if (s.e45 && LANE4.has(r.id)) lane4(r.inst.root, cam.position);   // Engine 4.5 Lane 4: UI and VFX stand in front of the cards and are drawn over them
     }
     this.cards.render(st, cam, L.actorShadow || !!built.e4, built.e4?.tint);

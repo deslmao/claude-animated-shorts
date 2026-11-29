@@ -1,8 +1,8 @@
 {
-  "composition": "Short-reverse-lie-1",
+  "composition": "Short-time-freeze-1",
   "chunks": 20,
-  "preview": false,
+  "preview": true,
   "audio": "",
   "publish": false,
-  "note": "Episode 4 (The Reverse-Lie World): FINAL 1080p render (the owner approved preview 2). Narration locked, 0 new voice lines. Dual export (scored + no-music) after the render with scripts/dual-export.mjs. No GitHub Release."
+  "note": "Episode 5 (The Time-Freeze Paradox): 540p preview. Narration locked (144.0 s). Engine 4.5."
 }

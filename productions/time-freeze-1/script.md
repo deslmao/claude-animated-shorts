@@ -5,8 +5,8 @@ OPENING QUESTION: If everyone only gets ten seconds of time-freeze a day, how is
 PAYOFF: Dex uses his ten seconds every day to prank and rob Leo. Leo finds a poster saying a double freeze locks a frozen person for three hours, baits Dex into freezing during gym class, freezes time himself at 0:01 of Dex's freeze, and leaves Dex locked in mid-air with a basketball two inches from his nose.
 
 Hook type: 4 (contradiction / literal question) paired with 2 (visual anomaly: Dex hanging in mid-air under a red `LOCKED: 03:00:00` timer while kids photograph him), 0.45 s blur-in + a sharp ice-crack SFX.
-Status: **Step 1, awaiting owner thumbs-up. No audio, previews or renders yet.**
-Length estimate: about 2:18.5 (393 words, 29 lines, 86 beats; target 2:15-2:30).
+Status: **Step 2: script and voice masters LOCKED (144.0 s = 2:24), 540p preview requested.**
+Length (measured): 2:24.0 (about 393 words, 29 lines, 86 beats; target 2:15-2:30).
 
 ## Viewer script
 | # | Voice | Line | Start (est.) |
@@ -39,7 +39,7 @@ Length estimate: about 2:18.5 (393 words, 29 lines, 86 beats; target 2:15-2:30).
 | 26 | Narrator (Leo) | Principal Hale walked in, looked up, and hung a sign on his shoe: Do not touch. | 2:01.7 |
 | 27 | Principal Hale | Nobody touch him. Nobody photograph him. Okay. One photo. | 2:07.3 |
 | 28 | Narrator (Leo) | He hung there through lunch, through math, and through the fire drill. | 2:10.5 |
-| 29 | Narrator (Leo) | Dex thaws at three o'clock. I've booked a dentist appointment. | 2:14.9 |
+| 29 | Narrator (Leo) | Dex unfreezes at three o'clock. It's 2:59, and I'm already running. | 2:14.9 |
 
 ## Clarity block (facts the viewer is told, and the words that tell them)
 - Everyone can freeze time: "everyone can freeze time for ten seconds a day" (L1), "Hit your freeze, and the whole world stops. Ten seconds, once a day, and only you can move." (L2).
@@ -54,8 +54,8 @@ Length estimate: about 2:18.5 (393 words, 29 lines, 86 beats; target 2:15-2:30).
 Q (0:00) why is Dex frozen in mid-air for three hours? -> L2-L4 the rule -> L6-L10 Dex abuses it -> L13 the poster: a double freeze locks someone for three hours (the answer, planted) -> L18-L21 Dex freezes, Leo freezes inside it -> L22 "Locked. Three hours." -> L23 the ball two inches from his nose (the hook's exact image) -> L25-L29 the aftermath and the closer.
 
 ## Engine 4.5 plan
-- `springWords`: freeze, Dex, Locked, glitched, Watch, Nobody, thaws, dentist.
-- **Mid-line snaps (every long line):** L1 Tia `laugh` on 'bully'; L2 Mia `determined` on 'freeze'; L3 Mia `nervous` on 'Three'; L4 Tom `grin` on 'hand'; L5 Leo `suspicious` on 'Dex'; L6 Dex `grin` on 'Dex'; L7 Dex `grin` on 'froze', Leo `shock` on 'stood'; L8 Dex `grin`, Leo `disgusted`; L10 Leo `angry` on 'laughed'; L11 Leo `determined` on 'freeze'; L13 Leo `shock` on 'locks'; L16 Leo `grin` on 'hit'; L17 Dex `angry` on 'Watch'; L18 Dex `angry`; L19 Leo `determined` on 'decide'; L21 Leo `smile` on 'myself'; L22 Dex `shock` on 'Locked'; L23 Leo `smile` on 'two inches'; L25 Tia `laugh`, Dex `confused` on 'crossed'; L26 Hale `smug` on 'sign'; L27 Hale `stern` on 'Nobody', `smile` on 'photo'; L29 Leo `scared` on 'thaws', `grin` on 'dentist'.
+- `springWords`: freeze, Dex, Locked, glitched, Watch, Nobody, unfreezes, running.
+- **Mid-line snaps (every long line):** L1 Tia `laugh` on 'bully'; L2 Mia `determined` on 'freeze'; L3 Mia `nervous` on 'Three'; L4 Tom `grin` on 'hand'; L5 Leo `suspicious` on 'Dex'; L6 Dex `grin` on 'Dex'; L7 Dex `grin` on 'froze', Leo `shock` on 'stood'; L8 Dex `grin`, Leo `disgusted`; L10 Leo `angry` on 'laughed'; L11 Leo `determined` on 'freeze'; L13 Leo `shock` on 'locks'; L16 Leo `grin` on 'hit'; L17 Dex `angry` on 'Watch'; L18 Dex `angry`; L19 Leo `determined` on 'decide'; L21 Leo `smile` on 'myself'; L22 Dex `shock` on 'Locked'; L23 Leo `smile` on 'two inches'; L25 Tia `laugh`, Dex `confused` on 'crossed'; L26 Hale `smug` on 'sign'; L27 Hale `stern` on 'Nobody', `smile` on 'photo'; L29 Leo `scared` on 'unfreezes', `grin` on 'running'.
 - **Comic overlays, each paired with the matching snap:** `sweatDrop` (Mia L3; Leo L5, L11, L18, L20, L29), `smugSparkle` (Tom L4; Dex L9; Leo L14, L21, L23, L25; Hale L27), `angerVein` (Leo L7, L10; Dex L17, L18), `shockLines` (Leo L8, L13, L14; the timers L5, L21, L22; Hale L26; Mr. Park L24).
 - **Surfaces and the airborne exemption** are listed at the bottom of `shot-list.md`.
 
@@ -66,8 +66,14 @@ Morning Mood baseline, dual export (-14 LUFS scored plus no-music); 8 dB ducking
 1. **Poster wording:** your brief says the double freeze locks "until midnight", but the hook says three hours and the timer reads `LOCKED: 03:00:00`. The poster and the narration say **three hours** so the numbers agree everywhere.
 2. **Hook wording:** "has been frozen for three hours" became "is frozen in mid-air for three hours", so it also fits the locked timer at its start.
 3. **Why Leo can act inside Dex's freeze:** L19 says "a freeze starts when you decide, not when you move", the one line that explains it to the viewer.
-4. **Closer:** Principal Hale hangs the DO NOT TOUCH sign on Dex's shoe and says "Nobody touch him. Nobody photograph him. Okay. One photo."; then a montage (lunch, math and a fire drill under him) and the last line "Dex thaws at three o'clock. I've booked a dentist appointment." (the cliffhanger: the ice cracks as Leo runs).
+4. **Closer:** Principal Hale hangs the DO NOT TOUCH sign on Dex's shoe and says "Nobody touch him. Nobody photograph him. Okay. One photo."; then a montage (lunch, math and a fire drill under him) and the last line "Dex unfreezes at three o'clock. It's 2:59, and I'm already running." (the cliffhanger: the ice cracks as Leo runs).
 5. **First 21 s:** GYM, CLASS, CAFE by about 0:20; the cafe lands just inside 0:21, so the timing is tight until the audio is locked.
 
 ## Step 2 flags
 See "New builds flagged for Step 2" at the bottom of `shot-list.md`.
+
+## Step 2 changes (owner's three tweaks, 29 Nov)
+1. **Willpower freeze (beat 60, L21):** Leo's body and hand stay 100% motionless; his eyes go determined, then a smile, while a purple `wristPulse` erupts from his wrist band (no button, no thumb). The sound is `el_will_pulse`, not a click.
+2. **Closer (L29):** "Dex unfreezes at three o'clock. It's 2:59, and I'm already running." `springWords` and the closing snaps are now `unfreezes` and `running`.
+3. **Hard music silence:** Morning Mood is the only score; it is cut dead (full silence, not a duck) from 108.43 s, 1.0 s before the double-freeze bass drop and ice-lock on "glitched." (109.43 s), stays out through the drop and the lock, and returns cleanly at 113.10 s on "walked" (Leo's walk, the start of L23).
+4. **CAFE inside the first 21 s:** with the locked audio the hook runs 9.5 s, so the cafeteria now opens at 12.6 s (Tom walks among the frozen lunch line on "Ten seconds... only you can move"); classroom at 9.5 s; gym at 0:00.

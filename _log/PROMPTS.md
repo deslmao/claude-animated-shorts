@@ -16986,3 +16986,17 @@ Enable `engine45: true` and use every Engine 4.5 default (`springWords`, mid-lin
 
 ### Step 1 (Do This Now)
 Write `script.md` (with `OPENING QUESTION:` and `PAYOFF:` at the top, ~2:15–2:30) and the 80–90 beat `shot-list.md` (listing `[PROP]`, `[POSE/ACTION]`, and `[SNAP/OVERLAY]` on every beat) in productions/time-freeze-1/. Flag any new props, sets (with `surfaces`), or poses to build in Step 2, then stop and show me the script for a quick thumbs-up before generating audio or previews.
+
+## 29 Nov 2026 — Episode 5 Step 2 go-ahead (verbatim)
+Thumbs up on Step 1—the script, 86-beat shot list, timeline math (12:00 freeze -> 3:00 unfreeze), Engine 4.5 plan (including `ActorSpec.frozen` and `airborne`), and all 5 tweaks you flagged are approved.
+
+Make 3 quick tweaks before locking audio and starting Step 2:
+1. **Beat 60 (L21, 1:41.8 — Wrist-Button Paradox):** Since Line 19 says "a freeze starts when you decide, not when you move," Leo CANNOT move his thumb to press a physical wrist button while frozen. Change Beat 60 (and any wrist-button cues) so the freeze triggers purely by willpower/thought: keep Leo's body and hand 100% motionless in Beat 60 while his eyes flash/glow and the purple pulse erupts straight from his wrist band without him moving a muscle.
+2. **Line 29 (Closer clarity):** Change "Dex thaws at three o'clock. I've booked a dentist appointment." to "Dex unfreezes at three o'clock. It's 2:59, and I'm already running." (update `springWords` and Beat 85–86 snap cues from `thaws`/`dentist` to `unfreezes`/`running`).
+3. **Hard Music Silence Drop (Beat 61–62):** Keep *Morning Mood* as the single baseline track, but cut the music completely dead (full silence, not just 8 dB duck) for ~1.0 second right before Beat 62's double-freeze bass drop and ice-lock SFX, then bring it back in cleanly on Beat 65/69.
+
+Also make sure `CAFE` stays inside the first 21 seconds once the VO audio is locked.
+
+Proceed to Step 2: lock the script and audio masters (-14 LUFS dual export), build all flagged Engine 4.5 features/sets/surfaces/props/poses/SFX, run preflight (confirming zero surface-contact errors and clean Lane 4 overlays), commit and push, trigger the 540p GitHub Actions preview render, give me the run URL, and stop (do NOT poll GitHub Actions).
+
+Proceed to Step 2: lock the script and audio masters (Morning Mood baseline, -14 LUFS dual export), build all flagged Engine 4.5 features/sets/surfaces/props/poses/SFX, run preflight (confirming zero surface-contact errors and clean Lane 4 overlays), commit and push, trigger the 540p GitHub Actions preview render, give me the run URL, and stop (do NOT poll GitHub Actions).

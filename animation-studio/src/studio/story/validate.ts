@@ -78,6 +78,7 @@ export const validate = (sb0: Storyboard, narr?: Narration): Report => {
     const mark = (w: Where, who: string) => { if (typeof w === "string" && !LAYOUTS[s.set].spots[w]) errors.push(`${at}: ${who} stands on unknown mark "${w}" (marks: ${Object.keys(LAYOUTS[s.set].spots).join(", ")})`); };
     // Engine 4.5 contact preflight: every grounded actor's feet stand ON the surface under them (a floating or sinking card shows here); sets without declared surfaces are exempt
     if (sb.engine45 && LAYOUTS[s.set]?.surfaces) for (const a of s.actors) {
+      if (a.airborne) continue;   // frozen mid-air on purpose (Engine 4.5 airborne exemption)
       if (typeof a.at === "string" && !LAYOUTS[s.set].spots[a.at]) continue;
       const [ax, ay, az] = whereOf(s.set, a.at), top = surfaceTop(LAYOUTS[s.set].surfaces, ax, az);
       if (Math.abs(ay - top) > 0.06) errors.push(`${at}: ${a.who}'s feet are at y ${ay.toFixed(2)} but the surface under them is at ${top.toFixed(2)} (floating or sinking; Engine 4.5 contact check)`);
@@ -128,6 +129,7 @@ export const validate = (sb0: Storyboard, narr?: Narration): Report => {
       if (typeof q.at === "string" && !LAYOUTS[s.set].spots[q.at]) continue; // reported with the marks
       const w = whereOf(s.set, q.at), x = w[0] + (q.offset?.[0] ?? 0), z = w[2] + (q.offset?.[1] ?? 0), r = e.radius * (q.scale ?? 1);
       for (const a of s.actors) for (const p of [a.at, ...(a.walk ? [a.walk.to] : [])]) {
+        if (sb.engine45 && e.radius <= 0.2 && e.height <= 0.15) continue;   // Engine 4.5: a small floor-level prop (laces, a ring) may sit at an actor's feet on purpose
         if (a.size?.length && (a.size[a.size.length - 1].to ?? 1) < 0.2) continue;   // a six-inch actor stands beside a real-size prop on purpose (Episode 4)
         if (typeof p === "string" && !LAYOUTS[s.set].spots[p]) continue;
         const m = whereOf(s.set, p);
@@ -346,7 +348,7 @@ const staging = (film: ReturnType<typeof compile>, sb: Storyboard, i: number, a:
       }
     }
   }
-  (s.props ?? []).forEach((q, k) => { if (!seenProp.has(k) && !q.hover) report(`prop-${k}`, `prop "${q.id}" is never in frame (move it into the shot or drop it)`); });
+  (s.props ?? []).forEach((q, k) => { if (!seenProp.has(k) && !q.hover && q.id !== "freezeTint") report(`prop-${k}`, `prop "${q.id}" is never in frame (move it into the shot or drop it)`); });
   // arm snaps: around every beat, follow each hand frame by frame; a jump of more than SNAP metres in one frame means
   // a gesture changed without easing (cuts, walks and frames outside the shot are skipped; so is a hard camera cut
   // inside the shot: cards turn to the new camera, so the frame after a cut is never compared with the one before)

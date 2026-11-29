@@ -157,3 +157,42 @@ export const buildE4Principal = (): BuiltSet => {
   };
   return { root, env: { clouds: false, sky: false }, spots: { desk: [0, 0, -0.3], door: [-2.0, 0, 1.4], front: [0, 0, 1.2] }, views: [{ name: "office", pos: [1.6, 1.6, 2.4], look: [0, 1.1, -1.4], fov: 52 }], e4 };
 };
+
+// ---------------------------------------------------------------- the library (Episode 5)
+//   e4Library  tall bookshelves down both side walls (a canvas of coloured spines), two reading tables with chairs, a notice shelf on the back wall for the warning poster,
+//              warm green-shaded lamps, a window with dusty light. Light "interior". x -3..3, z -4.2..3.4, ceiling 3.0
+export const LIBRARY_ROOM = { x0: -2.8, x1: 2.8, z0: -4.0, z1: 3.2, y0: 0.1, y1: 2.9 };
+const spineTex = () => { const t = ctex("e4spines", 512, 512, (g) => {
+  const r = rng(31), cols = ["#8a2a2a", "#2a5a8a", "#2a7a4a", "#8a6a2a", "#5a2a7a", "#c8a050", "#3a3a4a", "#a04a2a"];
+  g.fillStyle = "#3a2410"; g.fillRect(0, 0, 512, 512);
+  for (let row = 0; row < 5; row++) { let x = 6; while (x < 500) { const w = 14 + r() * 22, h = 70 + r() * 20; g.fillStyle = cols[Math.floor(r() * cols.length)]; g.fillRect(x, row * 100 + 100 - h, w, h); g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(x + 2, row * 100 + 100 - h + 6, 3, h - 12); x += w + 1; } g.fillStyle = "#24160a"; g.fillRect(0, row * 100 + 98, 512, 6); }
+}); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1); return t; };
+export const buildE4Library = (): BuiltSet => {
+  const root = new THREE.Group();
+  mk(root, new THREE.PlaneGeometry(6.2, 8).rotateX(-Math.PI / 2), std(woodTex("e4libfloor", "#6a4a2a", 9), { roughness: 0.45 }), 0, 0, -0.4, { cast: false });
+  const wall = std("#e4d8bc", { roughness: 0.9 });
+  mk(root, box(6.4, 3.1, 0.2), wall, 0, 1.55, -4.4, { cast: false }); mk(root, box(6.4, 3.1, 0.2), wall, 0, 1.55, 3.6, { cast: false }); mk(root, box(0.2, 3.1, 8.2), wall, -3.1, 1.55, -0.4, { cast: false }); mk(root, box(0.2, 3.1, 8.2), wall, 3.1, 1.55, -0.4, { cast: false }); mk(root, box(6.4, 0.1, 8.2), std("#ece8de"), 0, 3.05, -0.4, { cast: false });
+  const spines = new THREE.MeshStandardMaterial({ map: spineTex(), roughness: 0.8 });
+  for (const sx of [-1, 1]) { mk(root, box(0.4, 2.6, 7.4), std("#4a2c12", { roughness: 0.6 }), sx * 2.85, 1.3, -0.4); mk(root, new THREE.PlaneGeometry(7.2, 2.5).rotateY(-sx * Math.PI / 2), spines, sx * 2.64, 1.3, -0.4, { cast: false }); }
+  // the back wall: a notice shelf for the warning poster, and a window with dust
+  mk(root, box(1.8, 0.06, 0.3), std("#4a2c12", { roughness: 0.6 }), 0, 1.0, -4.2); mk(root, box(1.8, 1.6, 0.08), std("#9a7a50", { roughness: 0.9 }), 0, 1.9, -4.28, { cast: false });
+  const win = windowTex("e4libwin"); mk(root, new THREE.PlaneGeometry(1.2, 1.5), new THREE.MeshBasicMaterial({ map: win, toneMapped: false }), -1.9, 2.0, -4.28, { cast: false });
+  // two reading tables with four chairs each (seat tops at 0.45)
+  const top = std("#a0703a", { roughness: 0.5 }), chair = std("#3a7bc8");
+  for (const x of [-1.1, 1.1]) { mk(root, box(1.5, 0.06, 0.8), top, x, 0.76, -0.8); for (const sx of [-0.65, 0.65]) for (const sz of [-0.3, 0.3]) mk(root, box(0.05, 0.74, 0.05), std("#5a3a1a"), x + sx, 0.37, -0.8 + sz);
+    for (const sx of [-0.4, 0.4]) for (const sz of [-0.75, 0.75]) { mk(root, box(0.42, 0.04, 0.42), chair, x + sx, 0.43, -0.8 + sz); mk(root, box(0.42, 0.42, 0.04), chair, x + sx, 0.66, -0.8 + sz + (sz > 0 ? 0.2 : -0.2)); } }
+  const lampM = new THREE.MeshStandardMaterial({ color: "#ffe9b0", emissive: "#ffd070", emissiveIntensity: 2.4 });
+  for (const x of [-1.1, 1.1]) { mk(root, new THREE.ConeGeometry(0.14, 0.12, 16, 1, true), std("#2f5d3a", { side: THREE.DoubleSide }), x, 1.0, -0.8, { cast: false }); mk(root, new THREE.SphereGeometry(0.05, 12, 8), lampM, x, 0.94, -0.8, { cast: false }); }
+  const warm = [-1.1, 1.1].map((x) => { const l = new THREE.PointLight(0xffd890, 0, 5, 1.6); l.position.set(x, 1.3, -0.8); root.add(l); return l; });
+  const key = new THREE.SpotLight(0xfff0d8, 0, 0, 0.95, 0.7, 1.5); key.position.set(0.4, 2.85, 2.4); key.target.position.set(0, 1.0, -1.8); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.camera.near = 0.5; key.shadow.bias = -0.0004; root.add(key, key.target);
+  const e4: NonNullable<BuiltSet["e4"]> = {
+    apply: ({ env, focus, t }) => {
+      const s = env.sun; s.color.set("#ffe9c8"); s.intensity = 1.0; s.position.copy(focus).add(new THREE.Vector3(-8, 10, 4)); s.target.position.copy(focus);
+      const sc = s.shadow.camera; sc.left = -4; sc.right = 4; sc.top = 4; sc.bottom = -4; sc.near = 4; sc.far = 40; sc.updateProjectionMatrix(); s.shadow.bias = -0.0004; s.shadow.normalBias = 0.03; s.shadow.mapSize.set(2048, 2048);
+      env.hemi.color.set("#e6d8b8"); env.hemi.groundColor.set("#5a3a1a"); env.hemi.intensity = 0.9; env.fog.color.set("#d8c8a8"); env.fog.near = 8; env.fog.far = 30;
+      key.intensity = 36; warm.forEach((l, i) => { l.intensity = 12 + 0.5 * Math.sin(t * 3 + i); });
+    },
+    tint: () => [1.03, 0.99, 0.94],
+  };
+  return { root, env: { clouds: false, sky: false }, spots: { table: [0, 0, 0.6], shelf: [0, 0, -3.4], door: [2.4, 0, 3.0] }, views: [{ name: "library", pos: [2.0, 1.6, 3.0], look: [0, 1.1, -2.4], fov: 52 }], e4 };
+};

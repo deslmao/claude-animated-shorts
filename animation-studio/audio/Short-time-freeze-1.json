@@ -1,0 +1,17 @@
+{
+ "composition": "Short-time-freeze-1",
+ "fingerprint": "001dde57f1c95a",
+ "engine": "sound-2",
+ "frames": 4321,
+ "seconds": 144.03333333333333,
+ "lines": 7,
+ "lufs": -14.0,
+ "truePeak": -1.7,
+ "stems": {
+  "voice_lufs": -13.32,
+  "music_vs_voice_lu": -10.0,
+  "ambience_vs_voice_lu": -19.91,
+  "sfx_cues": 81
+ },
+ "built": "2026-11-29T04:39:23Z"
+}

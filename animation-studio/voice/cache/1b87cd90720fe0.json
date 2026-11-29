@@ -1,0 +1,40 @@
+{
+ "hash": "1b87cd90720fe0",
+ "text": "Enjoy your lunch, Leo.",
+ "voice": "e4Rival",
+ "lead": 0,
+ "end": 1.811,
+ "dur": 1.854694,
+ "words": [
+  {
+   "w": "Enjoy",
+   "t0": 0,
+   "t1": 0.511
+  },
+  {
+   "w": "your",
+   "t0": 0.569,
+   "t1": 0.731
+  },
+  {
+   "w": "lunch,",
+   "t0": 0.813,
+   "t1": 1.149
+  },
+  {
+   "w": "Leo.",
+   "t0": 1.184,
+   "t1": 1.811
+  }
+ ],
+ "voiceId": "loY1uopAz31XyhAEhNSa",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75,
+  "style": 0.35,
+  "use_speaker_boost": true,
+  "speed": 1.04
+ },
+ "created": "2026-11-29T04:28:35.627Z"
+}
