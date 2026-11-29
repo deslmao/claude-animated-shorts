@@ -82,7 +82,7 @@ type St = ({ t: number } | { word: string; n?: number })[];
 /** a Lane 4 overlay hovered on an actor: id, who, side, lift, steps, scale */
 const COMIC = ["angerVein", "sweatDrop", "shockLines", "smugSparkle", "dripping"];
 const ov = (id: string, who: string, side: 1 | -1, lift: number, steps: St = SHOW, scale = 0.75): PropS => ({ id, at: [0, 0, 0] as V, scale, hover: { who, side, lift: COMIC.includes(id) ? 0 : lift, ...(COMIC.includes(id) ? { part: "head" as const } : {}) }, steps }) as PropS;
-const tmr = (who: string, variant: string, steps: St, lift = 0.28): PropS => ({ id: "freezeTimer", variant, at: [0, 0, 0] as V, scale: 1, hover: { who, side: 1 as const, lift }, steps }) as PropS;
+const tmr = (who: string, variant: string, steps: St, lift = 0.28, side = 1): PropS => ({ id: "freezeTimer", variant, at: [0, 0, 0] as V, scale: 1, hover: { who, side: side as 1, lift }, steps }) as PropS;
 const ice = (who: string, steps: St = SHOW, lift = -0.68) => ov("iceShell", who, 1, lift, steps, 0.8);
 const tint = (variant: string, steps: St = SHOW): PropS => ({ id: "freezeTint", variant, at: [0, 0, 0] as V, scale: 1, steps }) as PropS;
 /** nth global occurrence of a word (for the glitch anchors) */
@@ -104,17 +104,17 @@ const SEGS: Seg[][] = [
       actors: [ac("cafe", "tom", ["determined"], { at: [-2.0, 0, -1.4], gesture: "hang", snaps: [{ word: "only", expr: "grin", hold: 0.8 }] }), ac("cafe", "kidA", ["neutral"], { frozen: true }), ac("cafe", "kidC", ["neutral"], { frozen: true }), ac("cafe", "kidB", ["neutral"], { frozen: true })],
       props: [tint("blue"), tmr("tom", "F0:10>F0:05", [{ t: 0.1 }, { word: "move." }], 0.25), ice("kidA", SHOW), ice("kidC", SHOW), ice("kidB", SHOW)] }],
   /* 3 Mia peeks at the answer key on Mrs. Lee's desk; then a TOP-DOWN ceiling shot: the test papers and Mia's timer ticking 10 > 7 */ [
-    { sc: "class", amb: "elb_freeze_void", light: "interior", until: { word: "Her" }, cuts: [[null, A([1.2, 1.4, -0.4], [-1.3, 1.0, -2.9], 28, { creep: 0.1 })], ["peek", A([0.2, 1.6, -1.2], [-1.4, 0.9, -3.0], 40, { creep: 0.05 })], ["Three", cu("class", "miaS", 12, 2.8, 50, { creep: 0.12 })]],
+    { sc: "class", amb: "elb_freeze_void", light: "interior", until: { word: "Her" }, cuts: [[null, A([1.2, 1.4, -0.4], [-1.3, 1.0, -2.9], 28, { creep: 0.1 })], ["peek", A([-2.2, 1.7, -2.1], [-1.5, 0.8, -3.2], 36, { creep: 0.04 })], ["Three", cu("class", "miaS", 12, 2.8, 50, { creep: 0.12 })]],
       actors: [ac("class", "miaS", ["determined", "nervous", 1.6], { snaps: [{ word: "Three", expr: "nervous", hold: 0.7 }] }), ac("class", "lee", ["neutral"], { frozen: true, gesture: "hips" }), ac("class", "kidA", ["neutral"], { frozen: true })],
-      props: [tint("blue"), { id: "answerSheet", at: [-1.5, 0.78, -3.2], steps: SHOW } as PropS, tmr("miaS", "F0:10", SHOW, 0.25), ov("sweatDrop", "miaS", -1, 0.0, [{ word: "Three" }]), ice("lee", SHOW)] },
+      props: [tint("blue"), { id: "answerSheet", at: [-1.5, 0.805, -3.2], scale: 1.8, steps: SHOW } as PropS, tmr("miaS", "F0:10", SHOW, 0.25), ov("sweatDrop", "miaS", -1, 0.0, [{ word: "Three" }]), ice("lee", SHOW)] },
     { sc: "class", amb: "elb_classroom", light: "interior", cuts: [[null, A([0.3, 2.85, 0.1], [0.0, 0.8, 1.0], 19, { creep: 0.04 })]],
       actors: [ac("class", "mia", ["scared", "smile", 1.0], { mode: "sit", snaps: [{ word: "seven.", expr: "smile", hold: 0.8 }] }), ac("class", "lee", ["suspicious"], { gesture: "hips" })],
-      props: [{ id: "answerSheet", at: [0.25, 0.77, 0.5], steps: SHOW } as PropS, { id: "answerSheet", at: [-0.25, 0.77, 0.4], steps: SHOW } as PropS, tmr("mia", "F0:10>F0:09>F0:08>F0:07", [{ t: -1 }, { word: "timer" }, { word: "dropped" }, { word: "seven." }], 0.3)] }],
+      props: [{ id: "answerSheet", variant: "test", at: [0.05, 0.77, 0.6], scale: 1.8, steps: SHOW } as PropS, tmr("mia", "F0:10>F0:09>F0:08>F0:07", [{ t: -1 }, { word: "Her" }, { word: "timer" }, { word: "dropped" }], 0.3, 1.0)] }],
   /* 4 Tom freezes time in the cafeteria and grabs the last burger (staged so the counter, the burger and Tom's hand are all in clear view) */ [
     { sc: "cafe", amb: "elb_freeze_void", light: "interior", until: { word: "blink," }, cuts: [[null, A([-0.5, 1.45, -0.4], [-2.5, 1.0, -2.5], 28, { creep: 0.1 })], ["burger.", A([-1.2, 1.3, -1.0], [-2.75, 1.0, -2.4], 55, { creep: 0.06 })]],
       actors: [ac("cafe", "tom", ["grin"], { gesture: "hang" }), ac("cafe", "kidA", ["neutral"], { frozen: true }), ac("cafe", "kidC", ["neutral"], { frozen: true })],
       props: [tint("blue"), { id: "burgerPlate", at: [-2.75, 0.97, -2.4], steps: SHOW } as PropS, tmr("tom", "F0:10", [{ t: -1 }], 0.25), ice("kidA", SHOW), ice("kidC", SHOW)] },
-    { sc: "cafe", amb: "elb_cafe", light: "interior", cuts: [[null, cu("cafe", "tom", 25, 2.8, 50, { creep: 0.12 })], ["hand.", A([-1.1, 1.55, -1.0], [-2.0, 1.4, -2.4], 50, { creep: 0.05 })]],
+    { sc: "cafe", amb: "elb_cafe", light: "interior", cuts: [[null, A([-0.7, 1.4, -0.4], [-2.2, 1.0, -2.4], 30, { creep: 0.08 })], ["hand.", A([-0.9, 1.45, -0.5], [-2.0, 1.2, -2.4], 30, { creep: 0.05 })]],
       actors: [ac("cafe", "tom", ["grin"], { gesture: "hold", hold: "burger", snaps: [{ word: "hand.", expr: "grin", hold: 0.8 }] }), ac("cafe", "kidA", ["confused"]), ac("cafe", "kidC", ["confused"])],
       props: [] }],
   /* 5 Everybody cheats a little; nobody cheats like DEX: the camera finds Dex in the cafeteria */ [{ sc: "cafe", amb: "elb_cafe", light: "interior",
@@ -132,7 +132,7 @@ const SEGS: Seg[][] = [
       props: [{ id: "laceKnot", at: [0, 0, 0], scale: 1.3, hover: { who: "leo", side: 1, lift: 0.15, part: "feet" }, steps: SHOW } as PropS] },
     { sc: "hall", amb: "elb_school_hall", light: "interior", cuts: [[null, A([2.0, 1.3, 3.4], [1.1, 0.5, -0.8], 26, { creep: 0.08 })], ["lockers.", A([2.0, 1.2, 2.2], [1.4, 0.7, -0.9], 30, { creep: 0.06 })]],
       actors: [ac("hall", "leo", ["shock", "pained", 1.6], { at: [1.2, 0, -0.9], sideMode: "kneel", slump: 0.8 })],
-      props: [{ id: "laceKnot", at: [0, 0, 0], scale: 1.3, hover: { who: "leo", side: 1, lift: 0.15, part: "feet" }, steps: SHOW } as PropS, ov("angerVein", "leo", 1, 0.0, [{ word: "lockers." }])], shake: [{ word: "face" }] as never }],
+      props: [{ id: "laceKnot", at: [0, 0, 0], scale: 1.3, hover: { who: "leo", side: 1, lift: 0.15, part: "feet" }, steps: SHOW } as PropS], shake: [{ word: "face" }] as never }],
   /* 8 Tuesday: Dex swaps the sandwich in Leo's lunch bag for a sweaty gym shoe (the bag zoomed, the swap shown) */ [
     { sc: "class", amb: "elb_freeze_void", light: "interior", until: { word: "swapped" }, cuts: [[null, A([-0.3, 1.5, 0.4], [-1.6, 0.9, -1.1], 32, { creep: 0.1 })]],
       actors: [ac("class", "dex", ["grin"], { at: [-1.2, 0, -1.6], gesture: "hold", hold: "sandwich" }), ac("class", "leo", ["neutral"], { at: [-0.7, 0, 0.3], frozen: true })],
@@ -211,13 +211,13 @@ const SEGS: Seg[][] = [
     actors: [ac("gym", "dex", ["confused"], { frozen: true, airborne: true, gesture: "raiseHand", snaps: [{ word: "crossed", expr: "confused", hold: 1.2 }] }), ac("gym", "kidA", ["laugh"], { gesture: "hold", hold: "phone" }), ac("gym", "kidB", ["laugh"], { snaps: [{ word: "laughed.", expr: "laugh", hold: 0.8 }] }), ac("gym", "kidE", ["laugh"], { at: [1.9, 0, -0.6], gesture: "hold", hold: "phone" }), ac("gym", "tia", ["laugh"], { at: [-0.9, 0, 0.7], gesture: "hold", hold: "phone" }), ac("gym", "leo", ["smile"], { at: [-1.6, 0, 0.5] })],
     props: [GBALL(NOSE), tmr("dex", "L03:00:00", SHOW, 0.45), ice("dex", SHOW, -0.7)] }],
   /* 26 Principal Hale walks in (round the kids), looks up, and HANGS a DO NOT TOUCH tag on Dex's floating shoe */ [{ sc: "gym", amb: "elb_gym_crowd", light: "interior",
-    cuts: [[null, A([2.0, 1.5, 6.4], [2.4, 1.2, 2.4], 24, { creep: 0.1 })], ["up,", A([-1.2, 1.4, 2.4], [0.4, 1.6, -1.8], 32, { creep: 0.1 })], ["sign", A([1.1, 1.5, 0.6], [0.35, 1.3, -1.9], 38, { creep: 0.05 })]],
-    actors: [ac("gym", "hale", ["stern"], { at: [4.0, 0, 3.2], walk: { to: [0.75, 0, -1.7], t0: 0.0, t1: 2.8, view: "front" }, snaps: [{ word: "sign", expr: "smile", hold: 1.0 }] }), ac("gym", "dex", ["confused"], { frozen: true, airborne: true, gesture: "raiseHand" }), ac("gym", "kidA", ["laugh"], { at: [-2.0, 0, 0.8] }), ac("gym", "kidE", ["laugh"], { at: [2.6, 0, -0.6] })],
-    props: [GBALL(NOSE), tmr("dex", "L03:00:00", SHOW, 0.45), ice("dex", SHOW, -0.7), { id: "noTouchTag", at: [0, 0, 0], scale: 1, hover: { who: "dex", side: 1, lift: -1.3 }, steps: [{ word: "sign" }] } as PropS, ov("shockLines", "hale", 1, 0.0, [{ word: "up," }])] }],
+    cuts: [[null, A([2.0, 1.5, 6.4], [2.4, 1.2, 2.4], 24, { creep: 0.1 })], ["up,", A([-1.2, 1.4, 2.4], [0.4, 1.6, -1.8], 32, { creep: 0.1 })], ["sign", A([1.3, 1.9, 2.0], [-0.1, 1.7, -1.9], 30, { creep: 0.05 })]],
+    actors: [ac("gym", "hale", ["stern"], { at: [4.0, 0, 3.2], walk: { to: [-0.85, 0, -1.5], t0: 0.0, t1: 2.8, view: "front" }, snaps: [{ word: "sign", expr: "smile", hold: 1.0 }] }), ac("gym", "dex", ["confused"], { frozen: true, airborne: true, gesture: "raiseHand" }), ac("gym", "kidA", ["laugh"], { at: [-2.0, 0, 0.8] }), ac("gym", "kidE", ["laugh"], { at: [2.6, 0, -0.6] })],
+    props: [GBALL(NOSE), tmr("dex", "L03:00:00", SHOW, 0.45), ice("dex", SHOW, -0.7), { id: "noTouchTag", at: [0, 0, 0], scale: 1, hover: { who: "dex", side: 1, lift: 0.12, part: "feet" }, steps: [{ word: "sign" }] } as PropS, ov("shockLines", "hale", 1, 0.0, [{ word: "up," }])] }],
   /* 27 Hale: Nobody touch him. Nobody photograph him. Okay... maybe one photo (his phone clearly aimed at Dex) */ [{ sc: "gym", amb: "elb_gym_crowd", light: "interior",
-    cuts: [[null, A([2.0, 1.5, 1.8], [0.4, 1.4, -1.5], 28, { creep: 0.1 })], ["photo.", A([1.9, 1.5, 0.6], [0.5, 1.5, -1.4], 34, { creep: 0.05 })]],
-    actors: [ac("gym", "hale", ["stern", "smile", 2.8], { at: [0.75, 0, -1.2], gesture: "hold", hold: "phone", keepFace: true, snaps: [{ word: "Nobody", expr: "stern", hold: 0.8 }, { word: "photo.", expr: "smile", hold: 1.0 }] }), ac("gym", "dex", ["confused"], { frozen: true, airborne: true, gesture: "raiseHand" })],
-    props: [GBALL(NOSE), tmr("dex", "L03:00:00", SHOW, 0.45), ice("dex", SHOW, -0.7), { id: "noTouchTag", at: [0, 0, 0], scale: 1, hover: { who: "dex", side: 1, lift: -1.3 }, steps: SHOW } as PropS], shake: [{ word: "Nobody" }] as never }],
+    cuts: [[null, A([1.8, 1.7, 2.4], [-0.2, 1.6, -1.6], 28, { creep: 0.1 })], ["photo.", A([1.7, 1.8, 2.3], [-0.1, 1.8, -1.6], 26, { creep: 0.05 })]],
+    actors: [ac("gym", "hale", ["stern", "smile", 2.8], { at: [-0.85, 0, -1.3], gesture: "hold", hold: "phone", keepFace: true, snaps: [{ word: "Nobody", expr: "stern", hold: 0.8 }, { word: "photo.", expr: "smile", hold: 1.0 }] }), ac("gym", "dex", ["confused"], { frozen: true, airborne: true, gesture: "raiseHand" })],
+    props: [GBALL(NOSE), tmr("dex", "L03:00:00", SHOW, 0.45), ice("dex", SHOW, -0.7), { id: "noTouchTag", at: [0, 0, 0], scale: 1, hover: { who: "dex", side: 1, lift: 0.12, part: "feet" }, steps: SHOW } as PropS], shake: [{ word: "Nobody" }] as never }],
   /* 28 he hung there through lunch, through math (a real classroom lesson, then back to Dex), and through the fire drill (the alarm, then back to Dex) */ [
     { sc: "gym", amb: "elb_gym_crowd", light: "interior", until: { word: "through", n: 2 }, cuts: [[null, A([2.4, 1.4, 5.0], [0.0, 3.0, -10.0], 20, { creep: 0.1 })]],
       actors: [ac("gym", "dex", ["confused"], { frozen: true, airborne: true, gesture: "raiseHand" }), ac("gym", "kidA", ["smile"], { at: [-1.4, 0, 0.4] }), ac("gym", "kidB", ["smile"], { at: [1.6, 0, 0.0] })],

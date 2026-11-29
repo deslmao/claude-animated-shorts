@@ -13,7 +13,9 @@ no pull requests.
 
 ## EPISODE 5 (time-freeze-1), PREVIEW 1 REQUESTED (29 Nov, newest): script locked (144.0 s), voices generated (never regenerate), sets/props/engine 4.5 additions built, preflight PASS, 540p preview requested (render-request.json); waiting for the owner to upload the preview (never poll). Then corrections, final 1080p render, dual export (scripts/dual-export.mjs), QA, PUBLISHING.md (not written), cover. Episode 4 final render (run 79) is with the owner: when told it finished, `node scripts/dual-export.mjs <mp4> reverse-lie-1`, QA, cover.
 
-## EPISODE 5 PREVIEW 3 (29 Nov, newest): animated Principal voice (`animPrincipal`), feet-pinned shoelaces, redesigned and pruned comic overlays; preview-3 cloud render requested. Recurring (animated) voice IDs are in CLAUDE.md. Never poll.
+## EPISODE 5 FINAL RENDER REQUESTED (29 Nov, newest): owner approved run 82 with 4 polish tweaks (all applied); final 1080p cloud render requested, then QA (`qa-request.json`), dual export and cover when the owner says it finished. Never poll.
+
+## EPISODE 5 PREVIEW 3: animated Principal voice (`animPrincipal`), feet-pinned shoelaces, redesigned and pruned comic overlays; preview-3 cloud render requested. Recurring (animated) voice IDs are in CLAUDE.md. Never poll.
 
 ## EPISODE 5 PREVIEW 2 (29 Nov, newest): preview-1 QA fixes applied (script L18/L19/L27, new Principal voice, overlays, beats); preview-2 cloud render requested via render-request.json (540p, 20 chunks, publish false). Owner downloads the preview and uploads it for inspection. Never poll.
 

@@ -87,16 +87,18 @@ Voice -13.5 LUFS; music -9.99 LU and ambience -19.94 LU relative to the voice.
 | 121.76 s | 3653 | sfx el_gym_cheer: storyboard cue, shot 35 |
 | 122.85 s | 3686 | sfx viral_camera_flash: storyboard cue, shot 35 |
 | 123.15 s | 3695 | sfx viral_camera_flash: storyboard cue, shot 35 |
-| 126.79 s | 3804 | sfx step_floor: hale walks, shot 36 |
+| 126.74 s | 3802 | sfx step_floor: hale walks, shot 36 |
 | 126.87 s | 3806 | sfx el_door_bang: storyboard cue, shot 36 |
 | 126.94 s | 3808 | sfx step_hard: word "walked" |
-| 127.08 s | 3813 | sfx step_floor: hale walks, shot 36 |
-| 127.33 s | 3820 | sfx step_floor: hale walks, shot 36 |
-| 127.58 s | 3827 | sfx step_floor: hale walks, shot 36 |
-| 127.81 s | 3834 | sfx step_floor: hale walks, shot 36 |
-| 128.06 s | 3842 | sfx step_floor: hale walks, shot 36 |
-| 128.35 s | 3850 | sfx step_floor: hale walks, shot 36 |
+| 127.02 s | 3810 | sfx step_floor: hale walks, shot 36 |
+| 127.24 s | 3817 | sfx step_floor: hale walks, shot 36 |
+| 127.45 s | 3824 | sfx step_floor: hale walks, shot 36 |
+| 127.65 s | 3830 | sfx step_floor: hale walks, shot 36 |
+| 127.86 s | 3836 | sfx step_floor: hale walks, shot 36 |
+| 128.08 s | 3843 | sfx step_floor: hale walks, shot 36 |
+| 128.34 s | 3850 | sfx step_floor: hale walks, shot 36 |
 | 128.61 s | 3858 | sfx whoosh_short: storyboard cue, shot 36 |
+| 128.73 s | 3862 | sfx step_floor: hale walks, shot 36 |
 | 134.36 s | 4031 | sfx viral_camera_flash: storyboard cue, shot 37 |
 | 136.37 s | 4091 | ambience: elb_classroom |
 | 137.13 s | 4114 | ambience: elb_gym_crowd |

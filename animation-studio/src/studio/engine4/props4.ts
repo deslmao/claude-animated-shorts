@@ -263,7 +263,7 @@ export const freezeTimerRig = (a: At, variant?: string): PropRig => {
     if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? 0.3), st.target[2]);
     root.lookAt(st.camPos);   // a full billboard, so it reads from a steep high angle too
     const bump = s > 1 && frac > 0 && frac < 1 ? Math.sin(Math.PI * frac) * 0.3 : 0, jitter = v[0] === "L" && s > 1 && frac < 0.6 ? 0.03 * Math.sin(t * 90) : 0;
-    pivot.scale.setScalar(Math.max(0.001, k) * (1 + bump)); pivot.position.set(jitter, 0.018 * Math.sin(t * 2.3), 0); pivot.rotation.z = 0.02 * Math.sin(t * 1.7) + jitter;
+    pivot.scale.setScalar(Math.max(0.001, k) * (1 + bump)); pivot.position.set(jitter, 0.018 * Math.sin(t * 2.3) + (st.hover && Math.abs(st.hover.side) > 1.001 ? st.hover.side * 0.4 : 0), 0); pivot.rotation.z = 0.02 * Math.sin(t * 1.7) + jitter;
   } };
 };
 const frostTex = (kind: string) => mkTex("frost" + kind, 256, 512, (g) => {
@@ -396,8 +396,9 @@ export const burgerPlateRig = (a: At): PropRig => staticRig(a, (g) => {
   g.add(mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.02, 24), std("#f4f2ee", { roughness: 0.3 }), 0, 0.01, 0));
   g.add(mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.035, 20), std("#d8903a"), 0, 0.04, 0)); g.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.02, 20), std("#5a2a14"), 0, 0.068, 0)); g.add(mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.008, 20), std("#f2b632"), 0, 0.082, 0)); g.add(mesh(new THREE.SphereGeometry(0.078, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), std("#d8903a"), 0, 0.086, 0));
 });
-export const answerSheetRig = (a: At): PropRig => staticRig(a, (g) => {
-  const tex = mkTex("answersheet", 256, 320, (c) => { c.fillStyle = "#fbfaf4"; c.fillRect(0, 0, 256, 320); c.fillStyle = "#1a1a2e"; c.font = "800 26px Arial, sans-serif"; c.textAlign = "left"; c.fillText("ANSWER KEY", 30, 44); for (let i = 0; i < 6; i++) { c.fillText(`${i + 2}. ${"ACDBAC"[i]}`, 36, 92 + i * 38); } c.strokeStyle = "#d8302a"; c.lineWidth = 6; c.beginPath(); c.ellipse(70, 92 + 3 * 38 - 8, 26, 20, 0, 0, 6.3); c.stroke(); });
+export const answerSheetRig = (a: At, variant?: string): PropRig => staticRig(a, (g) => {
+  const test = variant === "test";   // "test" = Mia's own plain test paper (name line, blank answer lines, a few pencil marks); default = the red-ink answer key on the teacher's desk
+  const tex = test ? mkTex("testpaper", 256, 320, (c) => { c.fillStyle = "#fbfaf4"; c.fillRect(0, 0, 256, 320); c.fillStyle = "#1a1a2e"; c.font = "800 24px Arial, sans-serif"; c.textAlign = "left"; c.fillText("TEST", 30, 44); c.strokeStyle = "#9aa0b0"; c.lineWidth = 3; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(34, 98 + i * 40); c.lineTo(220, 98 + i * 40); c.stroke(); } c.fillStyle = "#5a5f70"; c.font = "700 26px Arial, sans-serif"; c.fillText("2. ?", 40, 92); }) : mkTex("answersheet", 256, 320, (c) => { c.fillStyle = "#fbfaf4"; c.fillRect(0, 0, 256, 320); c.fillStyle = "#1a1a2e"; c.font = "800 26px Arial, sans-serif"; c.textAlign = "left"; c.fillText("ANSWER KEY", 30, 44); c.fillStyle = "#d8201e"; c.font = "900 34px Arial Black, Arial, sans-serif"; for (let i = 0; i < 6; i++) { c.fillText(`${i + 2}. ${"ACDBAC"[i]}`, 36, 94 + i * 40); } c.strokeStyle = "#d8302a"; c.lineWidth = 6; c.beginPath(); c.ellipse(80, 94 + 3 * 40 - 10, 34, 24, 0, 0, 6.3); c.stroke(); });
   g.add(mesh(new THREE.PlaneGeometry(0.22, 0.28).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), 0, 0.004, 0));
 });
 export const waterPourRig = (a: At): PropRig => {
