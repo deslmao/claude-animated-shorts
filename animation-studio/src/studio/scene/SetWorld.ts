@@ -13,11 +13,13 @@ import { Batch } from "../materials/geo";
 import type { At } from "../props/kit";
 import { handheld } from "../engine4/camera";
 import { LANE4 } from "../engine4/e45";
+import { cleanSet, cleanFrame } from "../engine4/clean";
+import { CARD_K } from "../look/cardshade";
 
 /** props: story props shown in this shot only (built the first time the shot is drawn) */
 /** shutter: camera motion blur exposure in frames (0.5 = a 180-degree shutter), or a function of the frame (less on
  *  close-ups, full on flights); absent = none */
-export type WorldShot = { id: number; /** Engine 4.5 lanes */ e45?: boolean; a: number; b: number; set: string; light: LightName; keys: Key[]; dof: (f: number) => { cInf: number; focus?: V3 }; kicks?: [number, number][]; shutter?: number | ((f: number) => number); shutterCap?: (f: number) => number;
+export type WorldShot = { id: number; /** Engine 4.5 lanes */ e45?: boolean; /** Engine 4.5 clean look */ clean?: boolean; a: number; b: number; set: string; light: LightName; keys: Key[]; dof: (f: number) => { cInf: number; focus?: V3 }; kicks?: [number, number][]; shutter?: number | ((f: number) => number); shutterCap?: (f: number) => number;
   props?: { id: string; variant?: string; at: At; animate?: (tt: number, anchors: Map<string, ActorAnchor>) => { target?: V3; up?: V3; hover?: { lift: number; side: number; part?: "head" | "feet"; r?: number }; stroke: number; step?: number; track?: { pos: V3; heading: number; dist: number; speed: number; t: number } } }[] };
 /** Engine 4.5 Lane 4: pull a UI / VFX prop 0.35 m toward the camera and draw it over everything (no depth test, high render order), so it never slices through a card or a set */
 const lane4 = (root: THREE.Object3D, cam: THREE.Vector3) => {
@@ -85,6 +87,8 @@ export class SetWorld implements StudioWorld {
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene): FrameInfo {
     const s = this.shots.find((x) => x.id === id) ?? this.shots[0], built = this.use(s.set);
     this.shotProps(s);
+    if (s.clean && built.e4) cleanSet(s.set, built.root);   // Engine 4.5 clean look (opt-in): textured PBR, palette, dressing, the warm practical (once per set)
+    CARD_K.uMatte.value = s.clean ? 1 : 0;                    // matte character cards
     this.hand = !!built.e4;   // Engine 4 sets: a subtle hand-held drift on every shot (also in the motion-blur shutter below)
     const c = this.camAt(s, f, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
@@ -92,6 +96,7 @@ export class SetWorld implements StudioWorld {
     const focus = new THREE.Vector3(...c.look), sun = this.sunOf(s, built);
     const L = this.env.apply(s.light, cam, focus, sun, scene);
     if (built.e4) built.e4.apply({ env: this.env, focus, t: f / 30, light: s.light });
+    if (s.clean && built.e4) cleanFrame(built.root, { env: this.env, focus });
     const pv = new THREE.Vector3();
     const info: CamInfo = { pos: cam.position, right: new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), sun, project: (p) => { pv.set(...p).project(cam); return [pv.x, pv.y]; } };
     const st: Stage = { places: [], fx: [] };

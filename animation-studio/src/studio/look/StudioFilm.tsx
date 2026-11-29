@@ -28,15 +28,15 @@ export interface StudioWorld { root: THREE.Object3D; update(shot: number, f: num
 /** flashes: 4-frame white fades starting at each frame; dips: 12-frame dips to black centred on each frame (the cut) */
 /** motionBlur: the film uses camera motion blur (look/motionblur.ts); without it the post chain is unchanged */
 /** stableInk: engine-2 world ink (look/ink.ts `stable`: minimum feature width, wider anti-aliasing) */
-export interface Timeline { total: number; layersAt(f: number): { id: number; alpha: number }[]; flashes?: number[]; dips?: number[]; motionBlur?: boolean; controlledBlur?: boolean; stableInk?: boolean; inkSides?: boolean; engine4?: boolean }
+export interface Timeline { total: number; layersAt(f: number): { id: number; alpha: number }[]; flashes?: number[]; dips?: number[]; motionBlur?: boolean; controlledBlur?: boolean; stableInk?: boolean; inkSides?: boolean; engine4?: boolean; clean?: boolean }
 
 /** A/B switches for test stills only (inputProps `{ post: { ink: false, ... } }`); everything is on by default */
 type PostToggles = { ink: boolean; ink2: boolean; sides: boolean; lens: boolean; pre: boolean; bloom: boolean; grade: boolean; grain: boolean; motion: boolean; ao: boolean };
 const toggles = (): PostToggles => ({ ink: true, ink2: true, sides: true, lens: true, pre: true, bloom: true, grade: true, grain: false, motion: true, ao: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
 
 /** bloom for emissive sources only; its MIP chain always starts at half of 1080x1920 so the glow keeps its size */
-const makeBloom = () => {
-  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
+const makeBloom = (clean = false) => {
+  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: clean ? 0.14 : 0.5, luminanceThreshold: clean ? 1.6 : 1.0, luminanceSmoothing: clean ? 0.1 : 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
   const mip = b.mipmapBlurPass;
   const setSize = mip.setSize.bind(mip);
   mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920);
@@ -44,15 +44,15 @@ const makeBloom = () => {
 };
 
 /** Engine 4 ambient occlusion (N8AO): contact darkening in the corners, under the table, behind the props */
-const makeAO = (scene: THREE.Scene, camera: THREE.PerspectiveCamera) => {
+const makeAO = (scene: THREE.Scene, camera: THREE.PerspectiveCamera, clean = false) => {
   const ao = new N8AOPostPass(scene, camera);
-  Object.assign(ao.configuration, { aoRadius: 0.5, distanceFalloff: 0.6, intensity: 2.4, aoSamples: 16, denoiseSamples: 6, denoiseRadius: 10, halfRes: false, color: new THREE.Color(0x000000) });
+  Object.assign(ao.configuration, { aoRadius: clean ? 0.7 : 0.5, distanceFalloff: 0.6, intensity: clean ? 3.6 : 2.4, aoSamples: 16, denoiseSamples: 6, denoiseRadius: 10, halfRes: false, color: new THREE.Color(0x000000) });
   return ao;
 };
 
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3(), ivp = new THREE.Matrix4(), mOpen = new THREE.Matrix4(), mClose = new THREE.Matrix4(), pcam = new THREE.PerspectiveCamera();
 
-function Inner<K>({ id, kit, makeWorld, blur, stableInk, controlledBlur = false, inkSides = false, engine4 = false }: { id: number; kit: K; makeWorld: (kit: K) => StudioWorld; blur: boolean; stableInk: boolean; controlledBlur?: boolean; inkSides?: boolean; engine4?: boolean }) {
+function Inner<K>({ id, kit, makeWorld, blur, stableInk, controlledBlur = false, inkSides = false, engine4 = false, clean = false }: { id: number; kit: K; makeWorld: (kit: K) => StudioWorld; blur: boolean; stableInk: boolean; controlledBlur?: boolean; inkSides?: boolean; engine4?: boolean; clean?: boolean }) {
   const f = useCurrentFrame();
   const { camera, scene } = useThree();
   const world = useMemo(() => makeWorld(kit), [kit, makeWorld]);
@@ -73,14 +73,14 @@ function Inner<K>({ id, kit, makeWorld, blur, stableInk, controlledBlur = false,
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera, { ...(stableInk && on.ink2 ? { stable: true } : {}), ...(inkSides && on.sides ? { sides: true } : {}) }),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
-    bloom: makeBloom(),
+    bloom: makeBloom(clean),
     // Engine 4 (opt-in): ACES filmic for the unified PBR look, with N8AO ambient occlusion first in the chain; no world ink, no stylised grade
-    tone: new ToneMappingEffect({ mode: engine4 ? ToneMappingMode.ACES_FILMIC : ToneMappingMode.NEUTRAL }),
-    ao: engine4 ? makeAO(scene, camera as THREE.PerspectiveCamera) : null,
+    tone: new ToneMappingEffect({ mode: engine4 ? (clean ? ToneMappingMode.AGX : ToneMappingMode.ACES_FILMIC) : ToneMappingMode.NEUTRAL }),
+    ao: engine4 ? makeAO(scene, camera as THREE.PerspectiveCamera, clean) : null,
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
     grain: new GrainEffect({ amount: 0.025, cellPx: 1.5 }), // OFF by default: the reference has no grain
     motion: new MotionBlurEffect({ controlled: controlledBlur }),
-  }), [camera, scene, stableInk, on, controlledBlur, inkSides, engine4]);
+  }), [camera, scene, stableInk, on, controlledBlur, inkSides, engine4, clean]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
   const post = useMemo(() => (
     <EffectComposer multisampling={4} ref={composer}>
@@ -146,7 +146,7 @@ export function StudioFilm<K>({ timeline, makeWorld, load, background = "#cfe3f2
           <ThreeCanvas width={1080} height={1920} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows
             gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
             camera={{ fov: 40, near: 0.2, far: 1500 }}>
-            <Inner id={l.id} kit={kit} makeWorld={makeWorld} blur={!!timeline.motionBlur} stableInk={!!timeline.stableInk} controlledBlur={!!timeline.controlledBlur} inkSides={!!timeline.inkSides} engine4={!!timeline.engine4} />
+            <Inner id={l.id} kit={kit} makeWorld={makeWorld} blur={!!timeline.motionBlur} stableInk={!!timeline.stableInk} controlledBlur={!!timeline.controlledBlur} inkSides={!!timeline.inkSides} engine4={!!timeline.engine4} clean={!!timeline.clean} />
           </ThreeCanvas>
         </AbsoluteFill>
       ))}

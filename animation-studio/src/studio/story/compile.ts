@@ -445,7 +445,7 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
     const { a, b } = ranges[k], pre = s.transition === "fade" ? FADE : s.transition === "dissolve" ? DISSOLVE : s.transition === "zoom" || s.transition === "whip" ? ZFADE : 0;
     const p = cameraOf(s, sb.cast, a, b, pre);
     const props = (s.props ?? []).map((q) => { const w = whereOf(s.set, q.at); return { id: q.id, variant: q.variant, at: { x: w[0] + (q.offset?.[0] ?? 0), y: w[1], z: w[2] + (q.offset?.[1] ?? 0), yaw: ((q.yaw ?? 0) * Math.PI) / 180, s: q.scale ?? 1 }, animate: propAnim(s, q) }; });
-    return { id: k + 1, e45: !!sb.engine45, a, b, set: s.set, light: s.light ?? SETS[s.set].lights[0], keys: p.keys, dof: p.dof, kicks: [...(s.kicks ?? []), ...(s.shake ?? [])].map((t) => [a / FPS + (t as number), 1] as [number, number]), ...(props.length ? { props } : {}), ...(sb.motionBlur ? { ...(() => { const sh = shutterOf(s, a, b, sb.motionBlur === true ? 0.5 : sb.motionBlur, ["zoom", "whip"].includes(sb.shots[k + 1]?.transition ?? ""), !!sb.controlledBlur, ["zoom", "whip"].includes(s.transition ?? "")) as ((f: number) => number) & { cap?: (f: number) => number }; return { shutter: sh, ...(sh.cap ? { shutterCap: sh.cap } : {}) }; })() } : {}) };
+    return { id: k + 1, e45: !!sb.engine45, ...(sb.cleanLook ? { clean: true } : {}), a, b, set: s.set, light: s.light ?? SETS[s.set].lights[0], keys: p.keys, dof: p.dof, kicks: [...(s.kicks ?? []), ...(s.shake ?? [])].map((t) => [a / FPS + (t as number), 1] as [number, number]), ...(props.length ? { props } : {}), ...(sb.motionBlur ? { ...(() => { const sh = shutterOf(s, a, b, sb.motionBlur === true ? 0.5 : sb.motionBlur, ["zoom", "whip"].includes(sb.shots[k + 1]?.transition ?? ""), !!sb.controlledBlur, ["zoom", "whip"].includes(s.transition ?? "")) as ((f: number) => number) & { cap?: (f: number) => number }; return { shutter: sh, ...(sh.cap ? { shutterCap: sh.cap } : {}) }; })() } : {}) };
   });
   // crowds: extras join the shot's actors (after the cameras are planned: cameras frame the named cast only)
   const notes: string[] = [];
@@ -476,7 +476,7 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
   const flashes = sb.shots.map((s, k) => (s.transition === "flash" ? ranges[k].a : -1)).filter((f) => f >= 0);
   const dips = sb.shots.map((s, k) => (s.transition === "dip" ? ranges[k].a : -1)).filter((f) => f >= 0);
   const timeline: Timeline = {
-    total, flashes, dips, motionBlur: !!sb.motionBlur, controlledBlur: !!(sb.motionBlur && sb.controlledBlur), stableInk: (sb.engine ?? 1) >= 2, inkSides: (sb.engine ?? 1) >= 3, ...(sb.engine === 4 ? { engine4: true } : {}),
+    total, flashes, dips, motionBlur: !!sb.motionBlur, controlledBlur: !!(sb.motionBlur && sb.controlledBlur), stableInk: (sb.engine ?? 1) >= 2, inkSides: (sb.engine ?? 1) >= 3, ...(sb.engine === 4 ? { engine4: true } : {}), ...(sb.cleanLook ? { clean: true } : {}),
     layersAt: (f) => {
       for (let k = 1; k < sb.shots.length; k++) {
         const tr = sb.shots[k].transition, F = tr === "fade" ? FADE : tr === "dissolve" ? DISSOLVE : tr === "zoom" || tr === "whip" ? ZFADE : 0; if (!F) continue;

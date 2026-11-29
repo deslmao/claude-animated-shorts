@@ -286,6 +286,10 @@ export type Storyboard = {
   /** Engine 4.5 defaults (opt-in, with `engine: 4`): strict Z-depth lanes (set / contact shadow / card / front VFX and UI), a 4-frame springPop on beat entry, pose changes
    *  and the `springWords`, a 2 % dialogue bob, word-anchored face `snaps`, and the surface-contact preflight (engine4/e45.ts). Default false: nothing earlier changes */
   engine45?: boolean;
+  /** Engine 4.5 "clean look" (opt-in, needs engine: 4; every new episode from Episode 6 sets it; code: engine4/clean.ts): AgX tone mapping with soft bloom (no blown whites), a toned-down ceiling, one warm
+   *  practical plus a directional window key light with long grounded shadows, stronger ambient occlusion, textured PBR walls/floors/doors/lockers, a cohesive colour palette per room, 4-6 grounded background
+   *  props per room, and matte character cards (no lit-side lift, no rim, no specular). Without it every film renders exactly as before. */
+  cleanLook?: boolean;
   /** Engine 4.5: punchline words that fire a springPop on whoever says them */
   springWords?: string[];
 };
