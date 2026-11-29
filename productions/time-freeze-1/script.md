@@ -77,3 +77,10 @@ See "New builds flagged for Step 2" at the bottom of `shot-list.md`.
 2. **Closer (L29):** "Dex unfreezes at three o'clock. It's 2:59, and I'm already running." `springWords` and the closing snaps are now `unfreezes` and `running`.
 3. **Hard music silence:** Morning Mood is the only score; it is cut dead (full silence, not a duck) from 108.43 s, 1.0 s before the double-freeze bass drop and ice-lock on "glitched." (109.43 s), stays out through the drop and the lock, and returns cleanly at 113.10 s on "walked" (Leo's walk, the start of L23).
 4. **CAFE inside the first 21 s:** with the locked audio the hook runs 9.5 s, so the cafeteria now opens at 12.6 s (Tom walks among the frozen lunch line on "Ten seconds... only you can move"); classroom at 9.5 s; gym at 0:00.
+
+
+## Preview-1 QA changes (29 Nov)
+- L18: "And he activated his freeze."
+- L19: "You can't move inside someone else's freeze—but you can still trigger your own."
+- L27: "Okay... maybe one photo." (Principal Hale now has his own voice, `e4Principal`).
+- Beat fixes per the QA list are in `src/studio/stories/time-freeze-1.ts`.

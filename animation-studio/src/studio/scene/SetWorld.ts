@@ -18,7 +18,7 @@ import { LANE4 } from "../engine4/e45";
 /** shutter: camera motion blur exposure in frames (0.5 = a 180-degree shutter), or a function of the frame (less on
  *  close-ups, full on flights); absent = none */
 export type WorldShot = { id: number; /** Engine 4.5 lanes */ e45?: boolean; a: number; b: number; set: string; light: LightName; keys: Key[]; dof: (f: number) => { cInf: number; focus?: V3 }; kicks?: [number, number][]; shutter?: number | ((f: number) => number); shutterCap?: (f: number) => number;
-  props?: { id: string; variant?: string; at: At; animate?: (tt: number, anchors: Map<string, ActorAnchor>) => { target?: V3; up?: V3; hover?: { lift: number; side: number }; stroke: number; step?: number; track?: { pos: V3; heading: number; dist: number; speed: number; t: number } } }[] };
+  props?: { id: string; variant?: string; at: At; animate?: (tt: number, anchors: Map<string, ActorAnchor>) => { target?: V3; up?: V3; hover?: { lift: number; side: number; part?: "head"; r?: number }; stroke: number; step?: number; track?: { pos: V3; heading: number; dist: number; speed: number; t: number } } }[] };
 /** Engine 4.5 Lane 4: pull a UI / VFX prop 0.35 m toward the camera and draw it over everything (no depth test, high render order), so it never slices through a card or a set */
 const lane4 = (root: THREE.Object3D, cam: THREE.Vector3) => {
   const dx = cam.x - root.position.x, dz = cam.z - root.position.z, dl = Math.hypot(dx, dz) || 1;

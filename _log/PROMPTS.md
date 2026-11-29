@@ -17000,3 +17000,53 @@ Also make sure `CAFE` stays inside the first 21 seconds once the VO audio is loc
 Proceed to Step 2: lock the script and audio masters (-14 LUFS dual export), build all flagged Engine 4.5 features/sets/surfaces/props/poses/SFX, run preflight (confirming zero surface-contact errors and clean Lane 4 overlays), commit and push, trigger the 540p GitHub Actions preview render, give me the run URL, and stop (do NOT poll GitHub Actions).
 
 Proceed to Step 2: lock the script and audio masters (Morning Mood baseline, -14 LUFS dual export), build all flagged Engine 4.5 features/sets/surfaces/props/poses/SFX, run preflight (confirming zero surface-contact errors and clean Lane 4 overlays), commit and push, trigger the 540p GitHub Actions preview render, give me the run URL, and stop (do NOT poll GitHub Actions).
+
+## 29 Nov 2026 — Episode 5 preview-1 QA fixes (verbatim)
+We did a full frame-by-frame QA pass on the 1st 540p preview for productions/time-freeze-1/. Fix all script/audio tweaks, Engine 4.5 overlay/realism issues, and beat-by-beat camera/blocking bugs below before generating the 2nd 540p preview.
+
+### 1. Script & Audio Updates (Re-render affected lines & re-lock master)
+- **Line 18:** Change "And he hit his freeze." -> "And he activated his freeze."
+- **Line 19 (Rule clarity):** Replace the confusing line "But a freeze starts when you decide, not when you move." -> "You can't move inside someone else's freeze—but you can still trigger your own."
+- **Line 27 + New Principal Voice:** Change "Okay. One photo." -> "Okay... maybe one photo." AND generate/assign a **new, distinct voice for Principal Hale** (do not reuse `kdCoach`/Adam).
+
+### 2. Engine 4.5 Overlays, UI & Realism Fixes (Global)
+- **Comic overlays anchored to heads (never floating mid-air):**
+  - `angerVein`: Redesign into a classic anime/comic anger cross-mark (not weird red crosses) and anchor it directly to the side of the character's head.
+  - `smugSparkle`: Reduce the number of yellow stars (currently way too many) and anchor them tightly beside the character's head/face—never floating in empty air.
+- **VFX cleanup:** Refine the purple `frostRing` so it reads as a crisp freeze shockwave (not a weird purple blob), and scale down / lower the opacity of `iceLock` spikes at 1:54–1:56 so they don't block the screen.
+- **Timers & Basketball:**
+  - Widen `lockedTimer` canvas/padding so `LOCKED: 03:00:00` / `01:30:00` never clips the `L` or trailing `0`.
+  - Raise the floating basketball so it sits **2 inches directly in front of Dex's NOSE** (currently at his waist/crotch at 0:00, 1:58, 2:02, 2:16–2:20).
+- **Character seating & pathing collisions:** Fix realistic seating (no clipping into tables/chairs) and pathing (no walking through furniture or other characters).
+
+### 3. Beat-by-Beat Visual & Storytelling Fixes
+- **Hook (0:02–0:08):** Clear the foreground kid blocking the right half of the frame (0:02–0:04) and reframe 0:06–0:08 to show Dex's frozen face + ball 2 inches from his nose (not zoomed into his legs/torso).
+- **Mia / Classroom (0:14–0:20):**
+  - 0:14: Fix the green-shirt girl stuck inside the table, and fix Mia's seating glitching into her chair (realistic sitting).
+  - 0:18–0:20: Replace the blocked shot (zoomed into a random head) with a **vertical top-down ceiling shot** showing the test papers AND Mia's `10 -> 7` timer clearly ticking down on "Her timer dropped to seven."
+- **Tom / Cafeteria (0:24–0:26):** Unblock Tom's burger (currently blocked by Tom's hair, the yellow-shirt guy, and a blank wall at 0:26) so grabbing and holding the last burger reads clearly.
+- **"Cheats like Dex" (0:28–0:31):** Point the camera at **Dex**, not Leo.
+- **Monday Shoelaces & Fall (0:36–0:42):**
+  - 0:36: Remove the random floating water droplet in the middle of nowhere.
+  - Upgrade shoes and shoelaces to **Episode 1 realism** (realistic shoes, not weird blocks; Leo's feet must actually be *inside* the shoes).
+  - Animate the fall realistically in 3 clear beats (keeping Leo fully inside the frame): **unfroze -> took a step -> tripped and dropped to the floor**.
+- **Tuesday Lunch Swap (0:44):** Zoom in on Leo's lunch bag and clearly show Dex swapping the sandwich for the sweaty gym shoe (no unreadable blocky shape).
+- **Wednesday Water Dump (0:50–0:54):** Make the water bottle larger/clearly visible, animate Dex's arm holding it **above Leo's head** pouring down (currently pointing at empty floor), and show Leo visibly **drenched/dripping** afterward.
+- **Library & Poster (0:59–1:08):**
+  - Fix Leo walking *through* tables and chairs when entering the library.
+  - Poster (1:04–1:08): Pull back so the **entire warning sentence** fits cleanly inside the poster borders and camera frame (no words spilling outside the poster, no zoom into the bottom, no empty brown wall at 1:08).
+- **Gym Setup, Climax & Timer Sync (1:18–1:56):**
+  - 1:18–1:20: Put Mr. Park in the shot handing out basketballs.
+  - 1:24–1:28 & 1:38: Fix the glitching basketball, keep full body/head in frame (not staring at legs/shoes), and clearly show Dex mid-air when he activates his freeze.
+  - 1:37–1:42: Sync the on-screen timer digits to match the VO (`9, 8, 7` must display `0:09, 0:08, 0:07`, not `8, 7, 6`), and keep `freezeBlue` tint active on "At one second" (no 1-beat flash back to normal lighting).
+  - 1:50–1:56 & 2:04 ("two inches from his nose" / crossed eyes): Do NOT zoom into a full-screen basketball—frame both the basketball AND Dex's crossed eyes/face clearly so the 2-inch gap is obvious.
+- **Principal Hale & `DO NOT TOUCH` Sign (2:02–2:14):**
+  - Fix Principal Hale walking *through* the pink-shirt girl.
+  - 2:06–2:10 ("hung a sign on his shoe"): Do NOT zoom into an empty floor—show Hale visibly **hanging the `DO NOT TOUCH` sign onto Dex's floating shoe** (currently stuck on Hale's chest while Dex is unfrozen in the frame; keep Dex frozen mid-air!).
+  - 2:14 ("Okay... maybe one photo"): Pull back slightly so Hale's phone is clearly visible aimed at Dex.
+- **Montage & Closer (2:16–2:24):**
+  - **"through math":** Show a real **classroom** math lesson, then cut to Dex still stuck floating in the gym (do NOT put math class inside the gym).
+  - **"through the fire drill":** Zoom in on a **ringing fire alarm**, then cut to Dex still stuck floating in the gym.
+  - **"I'm already running" (2:22):** Show **Leo actually running away from the cracking frozen Dex** toward the exit (not a static full-screen clock).
+
+Verify all fixes in preflight stills, commit and push, trigger the 2nd 540p GitHub Actions preview render, give me the run URL, and stop (do NOT poll GitHub Actions).

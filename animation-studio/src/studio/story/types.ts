@@ -154,7 +154,7 @@ export type FxSpec = When & { kind: FxKind; on: string; life?: number; side?: -1
 export type PropSpec = { id: string; at: Where; yaw?: number; scale?: number; variant?: string; offset?: [number, number];
   follow?: { who: string };
   /** Engine 4: the prop floats over this actor's head (lift metres above the crown, along the body's own up: a headstand turns it with the head) */
-  hover?: { who: string; lift?: number; side?: -1 | 1 };
+  hover?: { who: string; lift?: number; side?: -1 | 1; /** Engine 4.5: "head" anchors to the head (centre, with its radius), not the crown */ part?: "head" };
   /** a stepped prop (a registry entry with `steps`, e.g. lootPiles): each step plays on its word, in order */
   steps?: When[];
   drive?: { who: string; delay?: number; changes?: (When & { delay: number })[] };

@@ -48,4 +48,4 @@ export const surfaceTop = (surfaces: Surface[] | undefined, x: number, z: number
   Math.max(0, ...(surfaces ?? []).filter((s) => x >= s.x0 && x <= s.x1 && z >= s.z0 && z <= s.z1).map((s) => s.y));
 
 /** the Lane 4 props: UI and VFX pulled in front of the cards */
-export const LANE4 = new Set(["lvlBadge", "heightBadge", "popPuff", "systemWindow", "arrowGlyph", "angerVein", "sweatDrop", "shockLines", "smugSparkle", "freezeTimer", "lockedTimer", "freezeCrack", "iceShell", "iceLock", "wristPulse", "noTouchTag"]);
+export const LANE4 = new Set(["lvlBadge", "heightBadge", "popPuff", "systemWindow", "arrowGlyph", "angerVein", "sweatDrop", "shockLines", "smugSparkle", "freezeTimer", "lockedTimer", "freezeCrack", "iceShell", "iceLock", "wristPulse", "noTouchTag", "dripping", "laceKnot"]);

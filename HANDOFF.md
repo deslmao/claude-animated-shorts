@@ -13,6 +13,8 @@ no pull requests.
 
 ## EPISODE 5 (time-freeze-1), PREVIEW 1 REQUESTED (29 Nov, newest): script locked (144.0 s), voices generated (never regenerate), sets/props/engine 4.5 additions built, preflight PASS, 540p preview requested (render-request.json); waiting for the owner to upload the preview (never poll). Then corrections, final 1080p render, dual export (scripts/dual-export.mjs), QA, PUBLISHING.md (not written), cover. Episode 4 final render (run 79) is with the owner: when told it finished, `node scripts/dual-export.mjs <mp4> reverse-lie-1`, QA, cover.
 
+## EPISODE 5 PREVIEW 2 (29 Nov, newest): preview-1 QA fixes applied (script L18/L19/L27, new Principal voice, overlays, beats); preview-2 cloud render requested via render-request.json (540p, 20 chunks, publish false). Owner downloads the preview and uploads it for inspection. Never poll.
+
 ## ENGINE 4.5 DONE (29 Nov, newest): opt-in `engine45: true` (lanes, contact preflight, springPop + dialogue bob, snaps, 4 comic overlays; see CLAUDE.md "Engine 4.5 defaults"). Episodes 1-4 unchanged (preflight PASS, stills pixel-identical). Ready for Episode 5 Step 1. Episode 4 final 1080p render (run 79) is with the owner: when told it finished, run `node scripts/dual-export.mjs <mp4> reverse-lie-1`, then QA, then the cover. Never poll.
 
 ## EPISODE 4 (reverse-lie-1), FINAL 1080p RENDER REQUESTED (28 Nov, newest): preview 2 approved; PUBLISHING.md written. Next: when the owner says the render finished and uploads the MP4, run `node scripts/dual-export.mjs <mp4> reverse-lie-1` (scored + no-music), then the QA (qa-request.json), then the cover. Never poll.

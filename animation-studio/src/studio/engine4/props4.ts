@@ -188,12 +188,13 @@ export const pizzaTrayRig = (a: At): PropRig => staticRig(a, (g) => {
 //   shockLines  radial burst lines round the head (white with a dark edge)  smugSparkle  a gold 4-point glint that twinkles on the cheek
 // Hover them on an actor (`hover: { who, side, lift }`): step 1 pops it in with an easeOutBack, then it idles until the shot ends. 0.45 m across x scale.
 export type ComicKind = "angerVein" | "sweatDrop" | "shockLines" | "smugSparkle";
-const comicTex = (kind: ComicKind) => mkTex("comic" + kind, 256, 256, (g) => {
+const comicTex = (kind: ComicKind) => mkTex("comic2" + kind, 256, 256, (g) => {
   g.clearRect(0, 0, 256, 256); g.lineCap = "round"; g.lineJoin = "round";
   if (kind === "angerVein") {
-    g.strokeStyle = "#1a1a2e"; g.fillStyle = "#e8252d";
-    for (const [cx, cy, sx, sy] of [[88, 88, 1, 1], [168, 88, -1, 1], [88, 168, 1, -1], [168, 168, -1, -1]] as [number, number, number, number][]) {
-      g.beginPath(); g.moveTo(128 + sx * 6, 128 + sy * 6); g.quadraticCurveTo(cx + sx * -2, 128 + sy * 6, cx + sx * -4, cy + sy * -4); g.quadraticCurveTo(128 + sx * 6, cy + sy * -4, 128 + sx * 6, 128 + sy * 6); g.closePath(); g.lineWidth = 10; g.stroke(); g.fill();
+    // the classic anime anger mark: four fat curved wedges (convex outside, concave toward a clear centre), red with a dark outline
+    g.strokeStyle = "#1a1a2e"; g.fillStyle = "#e8252d"; g.lineWidth = 9;
+    for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]] as [number, number][]) {
+      const cx = 128, cy = 128; g.beginPath(); g.moveTo(cx + sx * 16, cy + sy * 112); g.quadraticCurveTo(cx + sx * 112, cy + sy * 112, cx + sx * 112, cy + sy * 16); g.quadraticCurveTo(cx + sx * 48, cy + sy * 48, cx + sx * 16, cy + sy * 112); g.closePath(); g.fill(); g.stroke();
     }
   } else if (kind === "sweatDrop") {
     for (const [x, y, r, a] of [[110, 120, 44, 1], [180, 70, 22, 0.9]] as [number, number, number, number][]) {
@@ -204,27 +205,31 @@ const comicTex = (kind: ComicKind) => mkTex("comic" + kind, 256, 256, (g) => {
   } else if (kind === "shockLines") {
     for (let i = 0; i < 14; i++) { const ang = (i / 14) * Math.PI * 2 + 0.2, r0 = 78 + (i % 2) * 12, r1 = 122 + (i % 3) * 4; g.strokeStyle = "#1a1a2e"; g.lineWidth = 15; g.beginPath(); g.moveTo(128 + Math.cos(ang) * r0, 128 + Math.sin(ang) * r0); g.lineTo(128 + Math.cos(ang) * r1, 128 + Math.sin(ang) * r1); g.stroke(); g.strokeStyle = "#ffffff"; g.lineWidth = 7; g.stroke(); }
   } else {
-    g.shadowColor = "#ffb400"; g.shadowBlur = 18; g.fillStyle = "#ffd23a"; g.strokeStyle = "#1a1a2e"; g.lineWidth = 7;
-    g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 22 : 100, ang = (i * Math.PI) / 4 - Math.PI / 2; g.lineTo(128 + Math.cos(ang) * r, 128 + Math.sin(ang) * r); } g.closePath(); g.stroke(); g.fill();
-    g.shadowBlur = 0; g.fillStyle = "#fff6c8"; g.beginPath(); g.arc(128, 128, 14, 0, 6.3); g.fill();
+    // one bright 4-point glint with two tiny ones (three stars, not a swarm)
+    const star = (cx: number, cy: number, R: number) => { g.shadowColor = "#ffb400"; g.shadowBlur = 14; g.fillStyle = "#ffd23a"; g.strokeStyle = "#1a1a2e"; g.lineWidth = 6; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? R * 0.22 : R, ang = (i * Math.PI) / 4 - Math.PI / 2; g.lineTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r); } g.closePath(); g.stroke(); g.fill(); g.shadowBlur = 0; };
+    star(110, 140, 88); star(196, 70, 30); star(210, 190, 22);
   }
 });
 export const comicOverlayRig = (kind: ComicKind) => (a: At): PropRig => {
   const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
   const mat = new THREE.MeshBasicMaterial({ map: comicTex(kind), transparent: true, depthWrite: false, toneMapped: false });
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.45), mat); plane.renderOrder = 10; pivot.add(plane);
+  const k = kind === "smugSparkle" ? 0.6 : 1;   // sparkles are small
   return { root, update: (st) => {
     const s = st.step ?? 0, t = st.track?.t ?? 0; root.visible = s > 0;
-    if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? 0.05), st.target[2]);
+    if (st.target) root.position.set(st.target[0], st.target[1], st.target[2]);
     faceCam(root, st.camPos);
-    // beside the head on the hover side (the camera's right)
-    { const yaw = root.rotation.y, side = (st.hover?.side ?? 1) * 0.3; root.position.x += Math.cos(yaw) * side; root.position.z += -Math.sin(yaw) * side; }
+    // anchored to the head: beside it (the camera's right) at the head's own edge, a little up for the anger mark and the sparkle, level for sweat, centred for shock lines
+    if (st.hover?.part === "head" && st.hover.r !== undefined) {
+      const yaw = root.rotation.y, side = st.hover.side, r = st.hover.r, rx = Math.cos(yaw), rz = -Math.sin(yaw), e = kind === "shockLines" ? 0 : r + 0.1 * (a.s ?? 1) * k + 0.04;
+      root.position.x += rx * side * e; root.position.z += rz * side * e; root.position.y += (kind === "angerVein" ? 0.55 : kind === "smugSparkle" ? 0.2 : kind === "sweatDrop" ? 0.25 : 0) * r + (st.hover.lift ?? 0);
+    } else { if (st.target) root.position.y += st.hover?.lift ?? 0.05; const yaw = root.rotation.y, sd = (st.hover?.side ?? 1) * 0.3; root.position.x += Math.cos(yaw) * sd; root.position.z += -Math.sin(yaw) * sd; }
     const pop = easeOutBack(Math.min(1, s / 0.5), 2.2);
-    let sc = Math.max(0.001, pop), rot = 0, dy = 0;
+    let sc = Math.max(0.001, pop) * k, rot = 0, dy = 0;
     if (kind === "angerVein") sc *= 1 + 0.12 * Math.max(0, Math.sin(t * 9));
     else if (kind === "sweatDrop") dy = -0.04 * ((t * 1.4) % 1);
     else if (kind === "shockLines") sc *= 1 + 0.06 * Math.sin(t * 14);
-    else { rot = Math.sin(t * 4) * 0.25; sc *= 0.9 + 0.2 * Math.abs(Math.sin(t * 5)); }
+    else { rot = Math.sin(t * 4) * 0.2; sc *= 0.92 + 0.14 * Math.abs(Math.sin(t * 5)); }
     pivot.scale.setScalar(sc); pivot.rotation.z = rot; pivot.position.y = dy;
   } };
 };
@@ -239,23 +244,24 @@ export const comicOverlayRig = (kind: ComicKind) => (a: At): PropRig => {
 //   wallClock      a wall clock, variant "2:59>3:00"                    knottedLaces  two sneakers with their laces tied together
 //   sweatyShoe     a gym shoe with stink lines                          burgerPlate   a plate with one burger         answerSheet  a test sheet with `7. B` circled
 //   waterPour      ice-crystal water droplets hanging in the air (step 1) that fall on step 2     rollingBoard  a chalkboard on wheels (variant = the chalk line)   alarmStrobe  a flashing fire-alarm light
-const timerTex = (txt: string, red: boolean) => mkTex("tmr" + txt + red, 640, 200, (g) => {
+const timerTex = (txt: string, red: boolean) => mkTex("tmr2" + txt + red, 960, 200, (g) => {
   const main = red ? "#ff3a3a" : "#6fe3ff", glow = red ? "#ff1a1a" : "#2fb4ff";
-  g.clearRect(0, 0, 640, 200); g.shadowColor = glow; g.shadowBlur = 26; g.fillStyle = "rgba(6,10,26,0.93)"; g.beginPath(); g.roundRect(18, 24, 604, 152, 30); g.fill(); g.lineWidth = 9; g.strokeStyle = main; g.stroke();
-  g.shadowBlur = 16; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff"; g.font = "900 " + (txt.length > 14 ? 74 : 86) + "px Impact, Arial Black, sans-serif"; g.fillText(txt, 320, 102); g.shadowBlur = 0; g.globalAlpha = 0.9; g.fillStyle = main; g.fillText(txt, 320, 102);
+  g.clearRect(0, 0, 960, 200); g.shadowColor = glow; g.shadowBlur = 26; g.fillStyle = "rgba(6,10,26,0.93)"; g.beginPath(); g.roundRect(18, 24, 924, 152, 30); g.fill(); g.lineWidth = 9; g.strokeStyle = main; g.stroke();
+  g.shadowBlur = 16; g.textAlign = "center"; g.textBaseline = "middle"; let fs = 96; g.font = `900 ${fs}px Impact, Arial Black, sans-serif`; while (g.measureText(txt).width > 800 && fs > 40) { fs -= 4; g.font = `900 ${fs}px Impact, Arial Black, sans-serif`; }
+  g.fillStyle = "#ffffff"; g.fillText(txt, 480, 102); g.shadowBlur = 0; g.globalAlpha = 0.9; g.fillStyle = main; g.fillText(txt, 480, 102);
 });
 export const freezeTimerRig = (a: At, variant?: string): PropRig => {
   const vals = (variant ?? "F0:10").split(">");
   const label = (v: string) => (v[0] === "L" ? "LOCKED: " + v.slice(1) : "FREEZE " + v.replace(/^F/, ""));
   const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
   const mat = new THREE.MeshBasicMaterial({ map: timerTex(label(vals[0]), vals[0][0] === "L"), transparent: true, depthWrite: false, toneMapped: false }); mat.color.setScalar(1.3);
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.244), mat); plane.renderOrder = 8; pivot.add(plane); let shown = vals[0];
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.1875), mat); plane.renderOrder = 8; pivot.add(plane); let shown = vals[0];
   return { root, update: (st) => {
     const s = st.step ?? 0, t = st.track?.t ?? 0, k = easeSnap(Math.min(1, s)), idx = Math.max(0, Math.min(vals.length - 1, Math.ceil(s - 0.002) - 1)), v = vals[idx], frac = s - Math.floor(s);
     if (v !== shown) { shown = v; mat.map = timerTex(label(v), v[0] === "L"); mat.needsUpdate = true; }
     root.visible = s > 0;
     if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? 0.3), st.target[2]);
-    faceCam(root, st.camPos);
+    root.lookAt(st.camPos);   // a full billboard, so it reads from a steep high angle too
     const bump = s > 1 && frac > 0 && frac < 1 ? Math.sin(Math.PI * frac) * 0.3 : 0, jitter = v[0] === "L" && s > 1 && frac < 0.6 ? 0.03 * Math.sin(t * 90) : 0;
     pivot.scale.setScalar(Math.max(0.001, k) * (1 + bump)); pivot.position.set(jitter, 0.018 * Math.sin(t * 2.3), 0); pivot.rotation.z = 0.02 * Math.sin(t * 1.7) + jitter;
   } };
@@ -282,7 +288,7 @@ export const bodyOverlayRig = (kind: "shell" | "crack" | "lock", w: number, h: n
     faceCam(root, st.camPos);
     const k = kind === "lock" ? Math.min(1, s) : easeOutBack(Math.min(1, s / 0.4), 1.7);
     pivot.scale.set(Math.max(0.001, kind === "lock" ? 1 : k), Math.max(0.001, k), 1); pivot.position.y = kind === "lock" ? -0.5 * w * 0 + (k - 1) * 0.0 : 0;
-    mat.opacity = kind === "shell" ? 0.92 + 0.08 * Math.sin(t * 3) : 1;
+    mat.opacity = kind === "shell" ? 0.92 + 0.08 * Math.sin(t * 3) : kind === "lock" ? 0.45 : 1;
   } };
 };
 export const wristPulseRig = (a: At): PropRig => {
@@ -314,16 +320,16 @@ export const freezeTintRig = (a: At, variant?: string): PropRig => {
   return { root, update: (st) => { const s = st.step ?? 0, idx = Math.max(0, Math.min(cols.length - 1, Math.ceil(s - 0.002) - 1)); root.visible = s > 0; mat.color.set(cols[idx]); mat.opacity = alpha(cols[idx]) * Math.min(1, s / 0.3); } };
 };
 export const frostRingRig = (a: At, variant?: string): PropRig => {
-  const col = variant === "purple" ? "#b46bff" : "#6fd0ff";
+  const col = variant === "purple" ? "#d9c4ff" : "#d6f2ff";
   const root = new THREE.Group(); root.position.set(a.x, (a.y ?? 0) + 0.03, a.z); root.visible = false;
-  const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.86, 1.0, 64).rotateX(-Math.PI / 2), mat); root.add(ring);
-  return { root, update: (st) => { const s = Math.max(0, Math.min(1, st.step ?? 0)); root.visible = s > 0 && s < 1; const e = 1 - (1 - s) * (1 - s), r = (0.3 + 9 * e) * (a.s ?? 1); ring.scale.set(r, 1, r); mat.opacity = 0.9 * (1 - s) * (1 - s); } };
+  const mk = (r0: number, r1: number, o: number) => { const m = new THREE.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }); const rg = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 96).rotateX(-Math.PI / 2), m); root.add(rg); return { rg, m, o }; };
+  const rings = [mk(0.965, 1.0, 0.95), mk(0.9, 0.925, 0.5)];
+  return { root, update: (st) => { const s = Math.max(0, Math.min(1, st.step ?? 0)); root.visible = s > 0 && s < 1; const e = 1 - (1 - s) * (1 - s) * (1 - s), r = (0.3 + 8 * e) * (a.s ?? 1); rings.forEach((q, i) => { const rr = r * (1 - 0.06 * i); q.rg.scale.set(rr, 1, rr); q.m.opacity = q.o * (1 - s) * (1 - s); }); } };
 };
 export const warningPosterRig = (a: At): PropRig => staticRig(a, (g) => {
-  const tex = mkTex("warnposter", 400, 560, (c) => { c.fillStyle = "#fff6d8"; c.fillRect(0, 0, 400, 560); c.strokeStyle = "#c8252d"; c.lineWidth = 18; c.strokeRect(9, 9, 382, 542); c.fillStyle = "#c8252d"; c.font = "900 64px Arial Black, sans-serif"; c.textAlign = "center"; c.fillText("WARNING", 200, 100);
-    c.fillStyle = "#1a1a2e"; c.font = "900 46px Arial Black, sans-serif"; for (const [t, y] of [["NEVER", 190], ["FREEZE A", 244], ["FROZEN", 298], ["PERSON", 352]] as [string, number][]) c.fillText(t, 200, y);
-    c.fillStyle = "#c8252d"; c.fillRect(40, 380, 320, 5); c.fillStyle = "#1a1a2e"; c.font = "800 30px Arial, sans-serif"; c.fillText("A DOUBLE FREEZE LOCKS", 200, 430); c.fillText("THEM IN PLACE FOR", 200, 470); c.fillStyle = "#c8252d"; c.font = "900 44px Arial Black, sans-serif"; c.fillText("3 HOURS", 200, 524); });
+  const tex = mkTex("warnposter2", 400, 560, (c) => { c.fillStyle = "#fff6d8"; c.fillRect(0, 0, 400, 560); c.strokeStyle = "#c8252d"; c.lineWidth = 16; c.strokeRect(10, 10, 380, 540); c.textAlign = "center"; c.fillStyle = "#c8252d"; c.font = "900 58px Arial Black, sans-serif"; c.fillText("WARNING", 200, 96);
+    c.fillStyle = "#1a1a2e"; c.font = "900 40px Arial Black, sans-serif"; for (const [t, y] of [["NEVER FREEZE", 170], ["A FROZEN", 218], ["PERSON", 266]] as [string, number][]) c.fillText(t, 200, y);
+    c.fillStyle = "#c8252d"; c.fillRect(46, 296, 308, 5); c.fillStyle = "#1a1a2e"; c.font = "800 27px Arial, sans-serif"; c.fillText("A DOUBLE FREEZE", 200, 350); c.fillText("LOCKS THEM IN PLACE", 200, 390); c.fillText("FOR", 200, 430); c.fillStyle = "#c8252d"; c.font = "900 52px Arial Black, sans-serif"; c.fillText("3 HOURS", 200, 498); });
   g.add(mesh(new THREE.PlaneGeometry(0.5, 0.7), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), 0, 0, 0));
 });
 export const wallClockRig = (a: At, variant?: string): PropRig => {
@@ -339,9 +345,51 @@ export const knottedLacesRig = (a: At): PropRig => staticRig(a, (g) => {
   g.add(mesh(new THREE.TorusGeometry(0.05, 0.007, 8, 20), lace, 0, 0.1, 0.0)); const k = mesh(new THREE.TorusGeometry(0.035, 0.007, 8, 20), lace, 0, 0.1, 0.0); k.rotation.y = Math.PI / 2; g.add(k); g.add(mesh(new THREE.SphereGeometry(0.018, 10, 8), lace, 0, 0.1, 0));
 });
 export const sweatyShoeRig = (a: At): PropRig => staticRig(a, (g) => {
-  g.add(mesh(new THREE.BoxGeometry(0.1, 0.09, 0.28), std("#7a8a3a", { roughness: 0.9 }), 0, 0.05, 0)); g.add(mesh(new THREE.BoxGeometry(0.105, 0.025, 0.29), std("#2a2a2a"), 0, 0.012, 0)); g.add(mesh(new THREE.BoxGeometry(0.09, 0.08, 0.1), std("#6a7a30"), 0, 0.12, -0.08));
-  const st = std("#9acd32", { transparent: true, opacity: 0.6 }); for (let i = 0; i < 4; i++) g.add(mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.12, 6), st, (i - 1.5) * 0.04, 0.24 + (i % 2) * 0.03, 0));
-}, (g, t) => { g.children.slice(-4).forEach((c, i) => { c.position.y = 0.22 + ((t * 0.12 + i * 0.05) % 0.16); }); });
+  // a real-looking gym shoe: a rounded upper, a toe cap, a collar, a tongue, white laces, a thick two-tone sole, and stink lines
+  const up = std("#7f9a3a", { roughness: 0.85 }), cap = std("#6a8230", { roughness: 0.85 }), sole = std("#f0f0e8", { roughness: 0.6 }), sole2 = std("#2a2a2a");
+  g.add(mesh(new THREE.BoxGeometry(0.11, 0.035, 0.3), sole, 0, 0.02, 0)); g.add(mesh(new THREE.BoxGeometry(0.112, 0.012, 0.302), sole2, 0, 0.045, 0));
+  const body = mesh(new THREE.SphereGeometry(0.075, 20, 14), up, 0, 0.1, 0.03); body.scale.set(0.74, 0.8, 1.9); g.add(body);
+  const toe = mesh(new THREE.SphereGeometry(0.06, 16, 12), cap, 0, 0.082, 0.11); toe.scale.set(0.86, 0.62, 1.0); g.add(toe);
+  const col = mesh(new THREE.TorusGeometry(0.05, 0.016, 10, 20), cap, 0, 0.17, -0.07); col.rotation.x = Math.PI / 2; col.scale.set(1, 1.2, 1); g.add(col);
+  g.add(mesh(new THREE.BoxGeometry(0.05, 0.1, 0.012), sole, 0, 0.165, -0.015));
+  for (let i = 0; i < 3; i++) g.add(mesh(new THREE.BoxGeometry(0.075, 0.006, 0.01), sole, 0, 0.14 + i * 0.001, 0.03 + i * 0.03));
+  const st = std("#9acd32", { transparent: true, opacity: 0.6 }); for (let i = 0; i < 4; i++) g.add(mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.12, 6), st, (i - 1.5) * 0.04, 0.3 + (i % 2) * 0.03, 0));
+}, (g, t) => { g.children.slice(-4).forEach((c, i) => { c.position.y = 0.28 + ((t * 0.12 + i * 0.05) % 0.16); }); });
+/** a brown paper lunch bag: variant "sandwich>shoe": step 1 shows a sandwich sticking out, step 2 shows the gym shoe in its place (the swap) */
+export const lunchBagRig = (a: At, variant?: string): PropRig => {
+  const vals = (variant ?? "sandwich").split(">"), root = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.rotation.y = a.yaw ?? 0;
+  const paper = std("#b88a52", { roughness: 0.95 }); root.add(mesh(new THREE.BoxGeometry(0.2, 0.26, 0.12), paper, 0, 0.13, 0)); root.add(mesh(new THREE.BoxGeometry(0.2, 0.05, 0.12), std("#a67a44"), 0, 0.28, 0));
+  const sand = new THREE.Group(); sand.add(mesh(new THREE.BoxGeometry(0.15, 0.025, 0.1), std("#e8c98a"), 0, 0.0, 0)); sand.add(mesh(new THREE.BoxGeometry(0.14, 0.02, 0.09), std("#5fae4a"), 0, 0.022, 0)); sand.add(mesh(new THREE.BoxGeometry(0.15, 0.025, 0.1), std("#e8c98a"), 0, 0.045, 0)); sand.position.set(0, 0.33, 0); sand.rotation.z = 0.2; root.add(sand);
+  const shoe = new THREE.Group(); const b2 = mesh(new THREE.SphereGeometry(0.06, 14, 10), std("#7f9a3a"), 0, 0, 0.0); b2.scale.set(0.8, 1.0, 1.5); shoe.add(b2); shoe.add(mesh(new THREE.BoxGeometry(0.1, 0.025, 0.2), std("#f0f0e8"), 0, -0.05, 0.02)); shoe.position.set(0, 0.36, 0); shoe.rotation.x = -0.5; root.add(shoe);
+  const lines = Array.from({ length: 3 }, (_, i) => { const m = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.1, 6), std("#9acd32", { transparent: true, opacity: 0.6 }), (i - 1) * 0.04, 0.5, 0); root.add(m); return m; });
+  return { root, update: (st) => { const s = st.step ?? 0, idx = Math.max(0, Math.min(vals.length - 1, Math.ceil(s - 0.002) - 1)), v = vals[idx]; sand.visible = v === "sandwich"; shoe.visible = v === "shoe"; lines.forEach((m, i) => { m.visible = v === "shoe"; m.position.y = 0.5 + ((((st.track?.t ?? 0) * 0.12 + i * 0.05) % 0.14)); }); } };
+};
+/** a clear water bottle tipped upside down (cap down) with a blue stream: step 1 shows the bottle, step 2 the stream starts */
+export const waterBottleRig = (a: At): PropRig => {
+  const root = new THREE.Group(), tilt = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(tilt); tilt.rotation.z = Math.PI * 0.9;
+  tilt.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 20), new THREE.MeshStandardMaterial({ color: "#bfe6ff", transparent: true, opacity: 0.6, roughness: 0.1 }), 0, 0.15, 0)); tilt.add(mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.2, 20), std("#4aa8ff", { transparent: true, opacity: 0.7 }), 0, 0.12, 0)); tilt.add(mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.05, 16), std("#2a6fb8"), 0, 0.325, 0));
+  const stream = mesh(new THREE.CylinderGeometry(0.014, 0.01, 0.9, 10), new THREE.MeshStandardMaterial({ color: "#8fd0ff", transparent: true, opacity: 0.8, emissive: "#4aa8ff", emissiveIntensity: 0.4 }), 0.0, -0.5, 0); root.add(stream);
+  return { root, update: (st) => { const s = st.step ?? 0; root.visible = s > 0; stream.visible = s > 1; stream.scale.y = Math.min(1, Math.max(0, s - 1) * 3); } };
+};
+/** the drenched look: blue water drops that keep running down from the head (hover on the head) */
+export const drippingRig = (a: At): PropRig => {
+  const root = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.visible = false;
+  const m = new THREE.MeshStandardMaterial({ color: "#a8dcff", transparent: true, opacity: 0.9, roughness: 0.1, emissive: "#5fb8ff", emissiveIntensity: 0.5 });
+  const drops = Array.from({ length: 9 }, (_, i) => { const d = mesh(new THREE.SphereGeometry(0.02 + (i % 3) * 0.006, 8, 6), m, 0, 0, 0); d.scale.y = 1.5; root.add(d); return d; });
+  return { root, update: (st) => {
+    const s = st.step ?? 0, t = st.track?.t ?? 0; root.visible = s > 0;
+    if (st.target) root.position.set(st.target[0], st.target[1], st.target[2]);
+    const yaw = Math.atan2(st.camPos.x - root.position.x, st.camPos.z - root.position.z), rx = Math.cos(yaw), rz = -Math.sin(yaw), R = st.hover?.r ?? 0.2;
+    drops.forEach((d, i) => { const u = (t * 0.9 + i * 0.37) % 1, off = (((i * 5) % 9) / 8 - 0.5) * 2.1 * R; d.position.set(rx * off, 0.5 * R - u * (0.85 + (i % 3) * 0.15), rz * off); d.visible = true; });
+  } };
+};
+/** the tied laces: a red bow-knot between a pair of shoes, drawn at the shoes (hover with a lift of about minus the crown height) */
+export const laceKnotRig = (a: At): PropRig => {
+  const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
+  const tex = mkTex("laceknot", 256, 128, (g) => { g.clearRect(0, 0, 256, 128); g.strokeStyle = "#d8302a"; g.lineWidth = 12; g.lineCap = "round"; g.beginPath(); g.moveTo(10, 90); g.quadraticCurveTo(70, 100, 128, 70); g.quadraticCurveTo(190, 100, 246, 90); g.stroke(); g.beginPath(); g.ellipse(100, 52, 38, 22, -0.4, 0, 6.3); g.stroke(); g.beginPath(); g.ellipse(156, 52, 38, 22, 0.4, 0, 6.3); g.stroke(); g.fillStyle = "#a01c18"; g.beginPath(); g.arc(128, 72, 17, 0, 6.3); g.fill(); g.strokeStyle = "#1a1a2e"; g.lineWidth = 4; g.stroke(); });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.17), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })); plane.renderOrder = 8; pivot.add(plane);
+  return { root, update: (st) => { const s = st.step ?? 0; root.visible = s > 0; if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? -1.3), st.target[2]); faceCam(root, st.camPos); pivot.scale.setScalar(Math.max(0.001, easeSnap(Math.min(1, s)))); } };
+};
 export const burgerPlateRig = (a: At): PropRig => staticRig(a, (g) => {
   g.add(mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.02, 24), std("#f4f2ee", { roughness: 0.3 }), 0, 0.01, 0));
   g.add(mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.035, 20), std("#d8903a"), 0, 0.04, 0)); g.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.02, 20), std("#5a2a14"), 0, 0.068, 0)); g.add(mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.008, 20), std("#f2b632"), 0, 0.082, 0)); g.add(mesh(new THREE.SphereGeometry(0.078, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), std("#d8903a"), 0, 0.086, 0));
