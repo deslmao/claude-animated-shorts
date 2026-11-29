@@ -16947,3 +16947,21 @@ Verify these 7 fixes in preflight stills, commit everything, trigger one more 54
 The 2nd 540p preview for productions/reverse-lie-1/ is 100% approved—all 7 visual fixes landed cleanly. Do NOT touch the locked audio masters.
 
 Trigger the final 1080p GitHub Actions render (scored + no-music dual export at -14 LUFS) and generate `PUBLISHING.md` (title, description, tags, pinned comment). Commit any final files, give me the run URL, and stop (do NOT poll GitHub Actions).
+
+## 29 Nov 2026 — Engine 4.5 upgrade request (verbatim)
+Before starting Episode 5, upgrade Engine 4 with three reusable visual/animation systems (keep them 100% backwards-compatible so Episodes 1–4 still pass preflight with zero regressions):
+
+1. **Strict Z-Depth Lanes + Auto Contact Shadows:**
+   - Enforce 4 strict Z-depth lanes so 2D cards and VFX never slice through each other or 3D geometry:
+     - Lane 1 (Back): Set / 3D surfaces
+     - Lane 2: Auto Contact Shadow (soft dark oval auto-pinned to `Y = surfaceTop` directly beneath every character's feet—grounds characters and exposes floating/sinking bugs in preflight)
+     - Lane 3: Character Card
+     - Lane 4 (Front): Foreground VFX & UI (`POP!` clouds, shock rings, comic overlays, floating badges always offset cleanly in front)
+2. **Automatic Squash, Stretch & Overshoot:**
+   - Add a reusable `springPop` transform to the character controller: on beat entry, pose changes, or punchline keywords, run a 4-frame inverse squash-and-stretch (`scaleX: 1.08 / scaleY: 0.92` -> overshoot `0.97 / 1.04` -> settle `1.0 / 1.0`).
+   - Add a subtle 2% rhythmic chest/head bob during active VO dialogue so characters never look like frozen stickers.
+3. **Mid-Line Micro-Expressions & 4 Comic Overlays:**
+   - Support word-anchored expression snaps (brows, eyes, mouth) mid-line on emphasis keywords so characters don't hold one static face for an entire beat.
+   - Add 4 reusable 2D comic overlays in Lane 4: `angerVein`, `sweatDrop`, `shockLines`, and `smugSparkle`.
+
+Update CLAUDE.md to document these Engine 4.5 defaults for all future episodes, run preflight across existing episodes to confirm zero regressions, commit and push, and let me know when you're ready for Episode 5.

@@ -116,6 +116,14 @@ tell it. `npm run short` fails without it. The owner approves `productions/<id>/
   baked lightmaps aren't washed out or crushed. Bake the indirect bounce light into lightmaps; use live three.js lights
   for the dynamic character shadows and rim lighting.
 
+**Engine 4.5 defaults (owner-approved 29 Nov 2026; every new Engine 4 episode sets `engine45: true`; code: `engine4/e45.ts`; test clip: `e45-test`):**
+Opt-in and fully backwards-compatible: a storyboard without `engine45` renders pixel-identically (checked on Episodes 1-4 stills and preflight). The five standards above still apply; 4.5 makes three of them automatic.
+1. **Four strict Z-depth lanes.** Lane 1 Back: the set and its 3D surfaces. Lane 2: the auto contact shadow, a soft dark oval pinned to the surface top directly under every character's feet (it follows jumps and `size` scaling). Lane 3: the character card. Lane 4 Front: foreground VFX and UI (`popPuff`, `shockRing`, `heightBadge`, `lvlBadge`, `systemWindow`, `arrowGlyph` and the four comic overlays); they are pulled 0.35 m toward the camera and drawn over everything, so they never slice through a card or the set. Nothing else goes in Lane 4; never put a prop in front of a card any other way.
+2. **Contact preflight.** With `engine45`, validation fails if an actor's feet are not ON the surface under them (y 0, or a top declared in the set layout's `surfaces`: a bench, a desk, a chair). Sets without `surfaces` are exempt: add `surfaces` to a set before using it in an Engine 4.5 episode (cafeteria and principal's office have them).
+3. **Automatic springPop and dialogue bob.** On every shot entry, every pose change (`keys`, `beats`, `snaps`) and every word in the story's `springWords`, the card runs a 4-frame inverse squash and stretch: scaleX 1.08 / scaleY 0.92 -> overshoot 0.97 / 1.04 -> settle 1 / 1 (eased, never linear). While an actor is speaking (or inside its `talk` spans) the body bobs 2 % in height about 2.6 times a second. List the punchline words in `springWords`; don't add hand-made squash for the same beat.
+4. **Mid-line micro-expressions.** `ActorSpec.snaps: [{ word, expr, brow, look, hold }]` snaps the face (expression, brows, gaze) on an emphasis word for `hold` seconds (default 0.5), then the authored face returns; the snapped face stays while the mouth talks. Use at least one snap per long line; no character holds one static face for a whole beat.
+5. **Four comic overlays (Lane 4), hovered on an actor** (`hover: { who, side, lift }`, step 1 pops it in with an overshoot): `angerVein` (anger), `sweatDrop` (nerves), `shockLines` (shock), `smugSparkle` (smug). Pair each with the matching snap.
+
 **Audit gates (inspect and cite before changing anything):**
 - **Before Phase 2:** inspect and cite the exact camera controller files in the codebase before modifying the camera
   system.

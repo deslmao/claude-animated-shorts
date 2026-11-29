@@ -99,6 +99,8 @@ export type ActorSpec = {
   keys?: import("../characters/acting").E4Key[];
   /** Engine 4 basketball moves (engine4/motion.ts): a crossover, a pull-up (or an off-balance brick), a dunk, a whip pass, a catch, shaking a hand out. Each drives the torso tilt, the arms, the jump arc and glide, and the squash together on easeOutQuad / easeInOutCubic / easeOutBack curves */
   play?: import("../engine4/motion").PlayMove[];
+  /** Engine 4.5: word-anchored mid-line face snaps ({ word, expr, brow, look, hold }); the snapped face stays while the mouth talks */
+  snaps?: import("../engine4/e45").ExprSnap[];
   /** Engine 4: the body size over the shot (a grow or shrink pop): [{ word | t, to: 1.4, dur }] eased with overshoot; default 1 */
   size?: import("../engine4/motion").SizeKey[];
   talk?: [number, number][];  // speaking spans without audio (mouth + talking hands); voiced lines set this themselves
@@ -271,4 +273,9 @@ export type Storyboard = {
    *  before 2.0 render exactly as they were approved. 3 = engine 2 plus the Video 03 render corrections: the outline
    *  buffer draws only the faces the picture draws (no phantom lines when a camera grazes or enters geometry) */
   engine?: 1 | 2 | 3 | 4;
+  /** Engine 4.5 defaults (opt-in, with `engine: 4`): strict Z-depth lanes (set / contact shadow / card / front VFX and UI), a 4-frame springPop on beat entry, pose changes
+   *  and the `springWords`, a 2 % dialogue bob, word-anchored face `snaps`, and the surface-contact preflight (engine4/e45.ts). Default false: nothing earlier changes */
+  engine45?: boolean;
+  /** Engine 4.5: punchline words that fire a springPop on whoever says them */
+  springWords?: string[];
 };

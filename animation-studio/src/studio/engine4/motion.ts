@@ -172,7 +172,7 @@ export type BallCtx = { r: number; hand: (who: string, which: "hi" | "lo" | "mid
 const lerp3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 /** a ball dropped from `from` onto a floor: gravity, then up to 3 bounces losing half their speed */
 const dropAt = (from: V3, floor: number, r: number, u: number): V3 => {
-  const g = 9.8; let h = Math.max(0.001, from[1] - floor - r), t = u, v = 0;
+  const g = 9.8, h = Math.max(0.001, from[1] - floor - r); let t = u, v = 0;
   const fall = Math.sqrt((2 * h) / g); if (t < fall) return [from[0], from[1] - 0.5 * g * t * t, from[2]];
   t -= fall; v = g * fall * 0.5;
   for (let i = 0; i < 3; i++) { const air = (2 * v) / g; if (t < air) return [from[0] + 0.12 * (u - fall), floor + r + v * t - 0.5 * g * t * t, from[2] + 0.05 * (u - fall)]; t -= air; v *= 0.5; }

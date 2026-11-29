@@ -1,6 +1,7 @@
 // Storyboard validator (stage 1E, narration in stage 2): catches mistakes before any render time or voice credits are
 // spent, and checks vertical framing. It checks the narration-timed storyboard (story/timing.ts).
 // errors = the film would be wrong (unknown names, collisions, a subject's head out of frame); warnings = worth a look.
+import { surfaceTop } from "../engine4/e45";
 import { paceOf } from "../engine4/pacing";
 import * as THREE from "three";
 import { SETS } from "../sets";
@@ -75,6 +76,12 @@ export const validate = (sb0: Storyboard, narr?: Narration): Report => {
     if (s.light && indoor !== (s.light === "interior" || s.light === "interiorCool")) warnings.push(`${at}: light "${s.light}" on a${indoor ? "n indoor" : "n outdoor"} set`);
     if (i === 0 && s.transition && s.transition !== "cut") warnings.push(`${at}: first shot transition "${s.transition}" ignored`);
     const mark = (w: Where, who: string) => { if (typeof w === "string" && !LAYOUTS[s.set].spots[w]) errors.push(`${at}: ${who} stands on unknown mark "${w}" (marks: ${Object.keys(LAYOUTS[s.set].spots).join(", ")})`); };
+    // Engine 4.5 contact preflight: every grounded actor's feet stand ON the surface under them (a floating or sinking card shows here); sets without declared surfaces are exempt
+    if (sb.engine45 && LAYOUTS[s.set]?.surfaces) for (const a of s.actors) {
+      if (typeof a.at === "string" && !LAYOUTS[s.set].spots[a.at]) continue;
+      const [ax, ay, az] = whereOf(s.set, a.at), top = surfaceTop(LAYOUTS[s.set].surfaces, ax, az);
+      if (Math.abs(ay - top) > 0.06) errors.push(`${at}: ${a.who}'s feet are at y ${ay.toFixed(2)} but the surface under them is at ${top.toFixed(2)} (floating or sinking; Engine 4.5 contact check)`);
+    }
     const seen = new Set<string>(), used = new Map<string, string>();
     for (const a of s.actors) {
       if (!(a.who in sb.cast)) errors.push(`${at}: actor "${a.who}" is not in the cast`);

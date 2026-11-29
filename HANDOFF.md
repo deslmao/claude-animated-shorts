@@ -11,6 +11,8 @@ no pull requests.
 3. Read `_log/PROMPTS.md` (the owner's exact words, newest at the bottom).
 
 
+## ENGINE 4.5 DONE (29 Nov, newest): opt-in `engine45: true` (lanes, contact preflight, springPop + dialogue bob, snaps, 4 comic overlays; see CLAUDE.md "Engine 4.5 defaults"). Episodes 1-4 unchanged (preflight PASS, stills pixel-identical). Ready for Episode 5 Step 1. Episode 4 final 1080p render (run 79) is with the owner: when told it finished, run `node scripts/dual-export.mjs <mp4> reverse-lie-1`, then QA, then the cover. Never poll.
+
 ## EPISODE 4 (reverse-lie-1), FINAL 1080p RENDER REQUESTED (28 Nov, newest): preview 2 approved; PUBLISHING.md written. Next: when the owner says the render finished and uploads the MP4, run `node scripts/dual-export.mjs <mp4> reverse-lie-1` (scored + no-music), then the QA (qa-request.json), then the cover. Never poll.
 ## EPISODE 3 IS FINISHED (owner, 28 Nov): do not go back to it. NEW PERMANENT RULES in CLAUDE.md (Storytelling gate): the Hook & Retention Gate (OPENING QUESTION / PAYOFF in script.md, a blur-in plus SFX, one of four hook types) and the strict 1-to-1 literal action rule ([PROP] and [POSE/ACTION] per beat in shot-list.md, flag missing props in Step 1). Read both before writing any new script.
 

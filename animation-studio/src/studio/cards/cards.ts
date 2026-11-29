@@ -118,7 +118,7 @@ export class Fx {
  *  custom plane (e.g. a swing); yaw defaults to facing the camera */
 export type Place = {
   key: string; draw: (p: Pen) => void; x: number; y: number; z: number;
-  scale?: number; mirror?: boolean; squash?: number; flip?: number; flipC?: number; yaw?: number; roll?: number; size?: [number, number, number]; geo?: THREE.BufferGeometry; castShadow?: boolean;
+  scale?: number; mirror?: boolean; squash?: number; /** Engine 4.5 springPop / dialogue bob: extra [x, y] scale about the soles */ spring?: [number, number]; flip?: number; flipC?: number; yaw?: number; roll?: number; size?: [number, number, number]; geo?: THREE.BufferGeometry; castShadow?: boolean;
 };
 /** an effect card: w x h metres; flat = lying on the ground; soft = see-through; keys containing "|blob|" multiply */
 export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; rot?: number; soft?: boolean; overlay?: boolean };
@@ -174,6 +174,7 @@ export class CardLayer {
       a.mesh.rotation.set(0, yaw, (p.roll ?? 0) + th);
       if (p.squash !== undefined) { const sy = p.squash, sx = 1 / Math.sqrt(sy); a.mesh.scale.set((p.mirror ? -sc : sc) * sx, sc * sy, sc); }   // Engine 4 squash and stretch about the soles (volume kept)
       else a.mesh.scale.set(p.mirror ? -sc : sc, sc, sc);
+      if (p.spring) { a.mesh.scale.x *= p.spring[0]; a.mesh.scale.y *= p.spring[1]; }
       a.mesh.castShadow = p.castShadow ?? castShadows;
       // Engine 4: the room's lights tint the card a little (a card ignores scene lights otherwise); no callback = unchanged
       if (tint) { a.mat.color.setRGB(...tint(p.x, p.y + 1.1 * sc, p.z)); a.tinted = true; } else if (a.tinted) { a.mat.color.setRGB(1, 1, 1); a.tinted = false; }

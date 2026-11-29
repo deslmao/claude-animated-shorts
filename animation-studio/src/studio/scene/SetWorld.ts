@@ -12,12 +12,19 @@ import { PROPS, PropRig } from "../props/registry";
 import { Batch } from "../materials/geo";
 import type { At } from "../props/kit";
 import { handheld } from "../engine4/camera";
+import { LANE4 } from "../engine4/e45";
 
 /** props: story props shown in this shot only (built the first time the shot is drawn) */
 /** shutter: camera motion blur exposure in frames (0.5 = a 180-degree shutter), or a function of the frame (less on
  *  close-ups, full on flights); absent = none */
-export type WorldShot = { id: number; a: number; b: number; set: string; light: LightName; keys: Key[]; dof: (f: number) => { cInf: number; focus?: V3 }; kicks?: [number, number][]; shutter?: number | ((f: number) => number); shutterCap?: (f: number) => number;
+export type WorldShot = { id: number; /** Engine 4.5 lanes */ e45?: boolean; a: number; b: number; set: string; light: LightName; keys: Key[]; dof: (f: number) => { cInf: number; focus?: V3 }; kicks?: [number, number][]; shutter?: number | ((f: number) => number); shutterCap?: (f: number) => number;
   props?: { id: string; variant?: string; at: At; animate?: (tt: number, anchors: Map<string, ActorAnchor>) => { target?: V3; up?: V3; hover?: { lift: number; side: number }; stroke: number; step?: number; track?: { pos: V3; heading: number; dist: number; speed: number; t: number } } }[] };
+/** Engine 4.5 Lane 4: pull a UI / VFX prop 0.35 m toward the camera and draw it over everything (no depth test, high render order), so it never slices through a card or a set */
+const lane4 = (root: THREE.Object3D, cam: THREE.Vector3) => {
+  const dx = cam.x - root.position.x, dz = cam.z - root.position.z, dl = Math.hypot(dx, dz) || 1;
+  root.position.x += (dx / dl) * 0.35; root.position.z += (dz / dl) * 0.35;
+  root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.renderOrder = Math.max(m.renderOrder, 12); const mats = Array.isArray(m.material) ? m.material : [m.material]; for (const q of mats) { if (q && q.depthTest !== false) { q.depthTest = false; q.needsUpdate = true; } } } });
+};
 export type Director = (shot: WorldShot, f: number, cam: CamInfo, built: BuiltSet, out: Stage) => void;
 
 export class SetWorld implements StudioWorld {
@@ -56,13 +63,13 @@ export class SetWorld implements StudioWorld {
   }
   /** this shot's story props: built once, visible only while the shot is drawn. A prop with a rig (registry) that the
    *  storyboard animates (follow / drive) is built as moving parts instead and posed every frame */
-  private rigs = new Map<number, { inst: PropRig; animate: NonNullable<NonNullable<WorldShot["props"]>[number]["animate"]> }[]>();
+  private rigs = new Map<number, { id: string; inst: PropRig; animate: NonNullable<NonNullable<WorldShot["props"]>[number]["animate"]> }[]>();
   private shotProps(s: WorldShot) {
     if (s.props?.length && !this.props.has(s.id)) {
-      const g = new THREE.Group(), b = new Batch(), rigs: { inst: PropRig; animate: NonNullable<NonNullable<WorldShot["props"]>[number]["animate"]> }[] = [];
+      const g = new THREE.Group(), b = new Batch(), rigs: { id: string; inst: PropRig; animate: NonNullable<NonNullable<WorldShot["props"]>[number]["animate"]> }[] = [];
       for (const p of s.props) {
         const e = PROPS[p.id];
-        if (p.animate && e.rig) { const inst = e.rig(p.at, p.variant); g.add(inst.root); rigs.push({ inst, animate: p.animate }); }
+        if (p.animate && e.rig) { const inst = e.rig(p.at, p.variant); g.add(inst.root); rigs.push({ id: p.id, inst, animate: p.animate }); }
         else if (p.variant && e.variants?.[p.variant]) e.variants[p.variant](b, p.at);
         else e.build(b, p.at, e.param ? p.variant : undefined);   // a parameter prop (a display's text) gets its value
       }
@@ -85,7 +92,10 @@ export class SetWorld implements StudioWorld {
     const st: Stage = { places: [], fx: [] };
     this.director(s, f, info, built, st);
     // animated props pose AFTER the actors: they reach for where the hands really are this frame
-    for (const r of this.rigs.get(s.id) ?? []) r.inst.update({ ...r.animate((f - s.a) / 30, st.anchors ?? new Map()), camPos: cam.position });
+    for (const r of this.rigs.get(s.id) ?? []) {
+      r.inst.update({ ...r.animate((f - s.a) / 30, st.anchors ?? new Map()), camPos: cam.position });
+      if (s.e45 && LANE4.has(r.id)) lane4(r.inst.root, cam.position);   // Engine 4.5 Lane 4: UI and VFX stand in front of the cards and are drawn over them
+    }
     this.cards.render(st, cam, L.actorShadow || !!built.e4, built.e4?.tint);
     const d = s.dof(f);
     const exp = typeof s.shutter === "function" ? s.shutter(f) : s.shutter ?? 0;

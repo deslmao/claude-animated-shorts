@@ -14,6 +14,7 @@ import { extra } from "../characters/cast";
 import { ROSTER } from "../characters/roster";
 import { act as actPose, Look, Pose, Expr, anchorsFront, Anchors, Mode } from "../characters/figure";
 import { playAt, ballAt, sizeAt, type BallSeg } from "../engine4/motion";
+import { springPop, bobAt, snapAt } from "../engine4/e45";
 import { idle, nod as nodAt, shake as shakeAt, talk as talkAt, speak as speakAt, layer, faceToward, e4Track, easeSnap } from "../characters/acting";
 import { lookCard, contactShadow, lidAt, cardPoint } from "../cards/person";
 import { fxNear, fxHalo, HALO_KINDS } from "../fx/effects";
@@ -444,7 +445,7 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
     const { a, b } = ranges[k], pre = s.transition === "fade" ? FADE : s.transition === "dissolve" ? DISSOLVE : s.transition === "zoom" || s.transition === "whip" ? ZFADE : 0;
     const p = cameraOf(s, sb.cast, a, b, pre);
     const props = (s.props ?? []).map((q) => { const w = whereOf(s.set, q.at); return { id: q.id, variant: q.variant, at: { x: w[0] + (q.offset?.[0] ?? 0), y: w[1], z: w[2] + (q.offset?.[1] ?? 0), yaw: ((q.yaw ?? 0) * Math.PI) / 180, s: q.scale ?? 1 }, animate: propAnim(s, q) }; });
-    return { id: k + 1, a, b, set: s.set, light: s.light ?? SETS[s.set].lights[0], keys: p.keys, dof: p.dof, kicks: [...(s.kicks ?? []), ...(s.shake ?? [])].map((t) => [a / FPS + (t as number), 1] as [number, number]), ...(props.length ? { props } : {}), ...(sb.motionBlur ? { ...(() => { const sh = shutterOf(s, a, b, sb.motionBlur === true ? 0.5 : sb.motionBlur, ["zoom", "whip"].includes(sb.shots[k + 1]?.transition ?? ""), !!sb.controlledBlur, ["zoom", "whip"].includes(s.transition ?? "")) as ((f: number) => number) & { cap?: (f: number) => number }; return { shutter: sh, ...(sh.cap ? { shutterCap: sh.cap } : {}) }; })() } : {}) };
+    return { id: k + 1, e45: !!sb.engine45, a, b, set: s.set, light: s.light ?? SETS[s.set].lights[0], keys: p.keys, dof: p.dof, kicks: [...(s.kicks ?? []), ...(s.shake ?? [])].map((t) => [a / FPS + (t as number), 1] as [number, number]), ...(props.length ? { props } : {}), ...(sb.motionBlur ? { ...(() => { const sh = shutterOf(s, a, b, sb.motionBlur === true ? 0.5 : sb.motionBlur, ["zoom", "whip"].includes(sb.shots[k + 1]?.transition ?? ""), !!sb.controlledBlur, ["zoom", "whip"].includes(s.transition ?? "")) as ((f: number) => number) & { cap?: (f: number) => number }; return { shutter: sh, ...(sh.cap ? { shutterCap: sh.cap } : {}) }; })() } : {}) };
   });
   // crowds: extras join the shot's actors (after the cameras are planned: cameras frame the named cast only)
   const notes: string[] = [];
@@ -544,7 +545,15 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
           const hk = [...(a.keys ?? [])].filter((k) => k.t <= tq && k.hold !== undefined).sort((x, y) => x.t - y.t).pop();
           if (hk) held = hk.hold ?? undefined;
         }
-        return { base: tr ? { ...base, ...tr.pose } as Pose : base, held, life, talking, nodTilt, shook, tr };
+        let baseOut: Pose = tr ? { ...base, ...tr.pose } as Pose : base;
+        // Engine 4.5: a word-anchored face snap (expression, brows, gaze) overrides the authored face for its hold, and stays while the mouth talks
+        const sn = sb.engine45 ? snapAt(a.snaps, tq) : undefined;
+        if (sn) {
+          if (sn.expr) { baseOut = { ...baseOut, expr: sn.expr }; if (talking.expr && talking.expr !== "smile") talking.expr = `${sn.expr}|${String(talking.expr).split("|").pop()}` as Expr; else delete talking.expr; }
+          if (sn.brow) baseOut = { ...baseOut, brow: sn.brow } as Pose;
+          if (sn.look) baseOut = { ...baseOut, look: sn.look } as Pose;
+        }
+        return { base: baseOut, held, life, talking, nodTilt, shook, tr };
       };
       const { base, held, life, talking } = actingAt(tt);
       // facing: explicit, or toward the nearest other actor
@@ -616,6 +625,13 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
         let flip = 0;
         if (pose.e4 && a.keys?.length) { const tr4 = e4Track(a.keys, tt); card.squash = tr4.squash; flip = tr4.flip; if (flip) { card.flip = flip; card.flipC = crownOf(L) / 2; } }   // Engine 4 squash and stretch, headstand
         if (pl) card.squash = (card.squash ?? 1) * pl.squash;
+        // Engine 4.5 springPop on beat entry, pose changes and punchline words, plus a 2 % dialogue bob (engine4/e45.ts)
+        if (sb.engine45) {
+          const punch = new Set((sb.springWords ?? []).map((x) => x.toLowerCase().replace(/[^a-z0-9']/g, ""))), ev = [0, ...(a.keys ?? []).map((k) => k.t).filter((t) => t > 0), ...(a.beats ?? []).map((b) => b.t ?? 0), ...(a.snaps ?? []).map((x) => x.t ?? 0),
+            ...(a.speech ?? []).filter((w) => punch.has(String(w.w).toLowerCase().replace(/[^a-z0-9']/g, ""))).map((w) => w.t0)];
+          const [sx, sy] = springPop(ev, tt), bob = a.speech?.length ? bobAt(a.speech.map((w) => ({ t0: w.t0, t1: w.t1 })), tt) : a.talk?.length ? bobAt(a.talk.map(([x, y]) => ({ t0: x, t1: y })), tt) : 1;
+          card.spring = [sx, sy * bob];
+        }
         out.places.push(card);
         const an0 = anchorOf(cam, L, p, anchorsFront(L, pose), false, sz);
         out.anchors.set(a.who, flip ? flipAnchor(an0, p, cam.pos, flip, crownOf(L) / 2) : an0);

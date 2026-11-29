@@ -182,3 +182,49 @@ export const pizzaTrayRig = (a: At): PropRig => staticRig(a, (g) => {
   for (const [x, z] of [[0.0, 0.01], [-0.03, -0.02], [0.03, -0.01]]) slice.add(mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.005, 10), std("#b02a2a"), x, 0.013, z));
   slice.rotation.y = Math.PI / 2; g.add(slice); g.add(mesh(new THREE.SphereGeometry(0.034, 10, 8), std("#f4f1ea"), 0.14, 0.03, -0.06).translateY(-0.0)); g.add(mesh(new THREE.BoxGeometry(0.07, 0.04, 0.07), std("#fff3c2"), 0.14, 0.04, 0.07));
 });
+
+// ------------------------------------------------------------------ Engine 4.5 comic overlays (Lane 4)
+//   angerVein   a red 4-arc anger cross that pulses beside the head      sweatDrop   a blue drop (and a smaller one) sliding down the temple
+//   shockLines  radial burst lines round the head (white with a dark edge)  smugSparkle  a gold 4-point glint that twinkles on the cheek
+// Hover them on an actor (`hover: { who, side, lift }`): step 1 pops it in with an easeOutBack, then it idles until the shot ends. 0.45 m across x scale.
+export type ComicKind = "angerVein" | "sweatDrop" | "shockLines" | "smugSparkle";
+const comicTex = (kind: ComicKind) => mkTex("comic" + kind, 256, 256, (g) => {
+  g.clearRect(0, 0, 256, 256); g.lineCap = "round"; g.lineJoin = "round";
+  if (kind === "angerVein") {
+    g.strokeStyle = "#1a1a2e"; g.fillStyle = "#e8252d";
+    for (const [cx, cy, sx, sy] of [[88, 88, 1, 1], [168, 88, -1, 1], [88, 168, 1, -1], [168, 168, -1, -1]] as [number, number, number, number][]) {
+      g.beginPath(); g.moveTo(128 + sx * 6, 128 + sy * 6); g.quadraticCurveTo(cx + sx * -2, 128 + sy * 6, cx + sx * -4, cy + sy * -4); g.quadraticCurveTo(128 + sx * 6, cy + sy * -4, 128 + sx * 6, 128 + sy * 6); g.closePath(); g.lineWidth = 10; g.stroke(); g.fill();
+    }
+  } else if (kind === "sweatDrop") {
+    for (const [x, y, r, a] of [[110, 120, 44, 1], [180, 70, 22, 0.9]] as [number, number, number, number][]) {
+      g.globalAlpha = a; g.beginPath(); g.moveTo(x, y - r * 1.5); g.bezierCurveTo(x + r * 1.1, y - r * 0.2, x + r, y + r, x, y + r); g.bezierCurveTo(x - r, y + r, x - r * 1.1, y - r * 0.2, x, y - r * 1.5); g.closePath();
+      g.fillStyle = "#7fd4ff"; g.strokeStyle = "#1a1a2e"; g.lineWidth = 8; g.fill(); g.stroke(); g.fillStyle = "rgba(255,255,255,0.85)"; g.beginPath(); g.ellipse(x - r * 0.35, y + r * 0.15, r * 0.18, r * 0.34, 0.3, 0, 6.3); g.fill();
+    }
+    g.globalAlpha = 1;
+  } else if (kind === "shockLines") {
+    for (let i = 0; i < 14; i++) { const ang = (i / 14) * Math.PI * 2 + 0.2, r0 = 78 + (i % 2) * 12, r1 = 122 + (i % 3) * 4; g.strokeStyle = "#1a1a2e"; g.lineWidth = 15; g.beginPath(); g.moveTo(128 + Math.cos(ang) * r0, 128 + Math.sin(ang) * r0); g.lineTo(128 + Math.cos(ang) * r1, 128 + Math.sin(ang) * r1); g.stroke(); g.strokeStyle = "#ffffff"; g.lineWidth = 7; g.stroke(); }
+  } else {
+    g.shadowColor = "#ffb400"; g.shadowBlur = 18; g.fillStyle = "#ffd23a"; g.strokeStyle = "#1a1a2e"; g.lineWidth = 7;
+    g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 22 : 100, ang = (i * Math.PI) / 4 - Math.PI / 2; g.lineTo(128 + Math.cos(ang) * r, 128 + Math.sin(ang) * r); } g.closePath(); g.stroke(); g.fill();
+    g.shadowBlur = 0; g.fillStyle = "#fff6c8"; g.beginPath(); g.arc(128, 128, 14, 0, 6.3); g.fill();
+  }
+});
+export const comicOverlayRig = (kind: ComicKind) => (a: At): PropRig => {
+  const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
+  const mat = new THREE.MeshBasicMaterial({ map: comicTex(kind), transparent: true, depthWrite: false, toneMapped: false });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.45), mat); plane.renderOrder = 10; pivot.add(plane);
+  return { root, update: (st) => {
+    const s = st.step ?? 0, t = st.track?.t ?? 0; root.visible = s > 0;
+    if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? 0.05), st.target[2]);
+    faceCam(root, st.camPos);
+    // beside the head on the hover side (the camera's right)
+    { const yaw = root.rotation.y, side = (st.hover?.side ?? 1) * 0.3; root.position.x += Math.cos(yaw) * side; root.position.z += -Math.sin(yaw) * side; }
+    const pop = easeOutBack(Math.min(1, s / 0.5), 2.2);
+    let sc = Math.max(0.001, pop), rot = 0, dy = 0;
+    if (kind === "angerVein") sc *= 1 + 0.12 * Math.max(0, Math.sin(t * 9));
+    else if (kind === "sweatDrop") dy = -0.04 * ((t * 1.4) % 1);
+    else if (kind === "shockLines") sc *= 1 + 0.06 * Math.sin(t * 14);
+    else { rot = Math.sin(t * 4) * 0.25; sc *= 0.9 + 0.2 * Math.abs(Math.sin(t * 5)); }
+    pivot.scale.setScalar(sc); pivot.rotation.z = rot; pivot.position.y = dy;
+  } };
+};

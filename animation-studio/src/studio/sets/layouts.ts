@@ -12,7 +12,7 @@ const fit = (name: string, marks: V3[], o: FitOpts, extra: Partial<View> = {}): 
   ({ name, ...fitShot(marks, o), focus: [marks[0][0], marks[0][1] + 1.55, marks[0][2]], ...extra });
 
 /** ceiling = room height (interior sets): a diagram or prop above the cast must stay below it */
-export type Layout = { spots: Record<string, V3>; views: View[]; ceiling?: number };
+export type Layout = { spots: Record<string, V3>; views: View[]; ceiling?: number; /** Engine 4.5: the standable surface tops (a bench, a desk): the contact preflight checks feet against them */ surfaces?: import("../engine4/e45").Surface[] };
 const bz = -3.2;
 
 const H = { a: [-0.75, 0, 0.35] as V3, b: [0.45, 0, -0.2] as V3 };
