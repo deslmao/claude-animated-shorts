@@ -27,6 +27,19 @@ console.log(`${sb.id}: ${film.total} frames, ${(film.total / FPS).toFixed(2)} s,
 for (const e of r.errors) console.log("  ERROR  ", e);
 for (const w of r.warnings) console.log("  warning", w);
 console.log(`pacing: ${pc.events.length} visual changes at ${pc.events.map((e) => e.toFixed(2)).join(", ")} s; average every ${pc.average.toFixed(2)} s (target 1.5-2.0); longest hold ${pc.longestGap.seconds.toFixed(2)} s (shot ${pc.longestGap.shot}); flat-card holds over 2.5 s: ${pc.flatHolds.length}`);
+// Environment variety (CLAUDE.md "Part 4"): 4-6 distinct locations or lighting states per 2-minute film, a reset of the setting every 15-25 s
+{
+  const runs: { key: string; a: number; b: number }[] = [];
+  for (const sh of film.shots) { const key = `${sh.set}/${sh.light}`, last = runs[runs.length - 1]; if (last && last.key === key) last.b = sh.b; else runs.push({ key, a: sh.a, b: sh.b }); }
+  const distinct = new Set(runs.map((r) => r.key)), sets = new Set(film.shots.map((sh) => sh.set)), secs = film.total / FPS;
+  const longest = runs.reduce((m, r) => ((r.b - r.a) > (m.b - m.a) ? r : m), runs[0]);
+  console.log(`variety: ${sets.size} sets, ${distinct.size} set+light combinations over ${secs.toFixed(0)} s; longest stay ${((longest.b - longest.a) / FPS).toFixed(1)} s in ${longest.key}`);
+  if (sb.cleanLook) {
+    const need = secs >= 90 ? 4 : 3;
+    if (distinct.size < need) console.log(`  warning variety: ${distinct.size} distinct set+light combinations (clean-look episodes need ${need}-6 for this length)`);
+    for (const r of runs) if ((r.b - r.a) / FPS > 25) console.log(`  warning variety: ${((r.b - r.a) / FPS).toFixed(1)} s in a row in ${r.key} (reset the setting every 15-25 s)`);
+  }
+}
 const outShots: Record<number, number> = {}, seen: Record<number, number> = {}; let outside = 0, frozen = 0, shakeFrames = 0, prev: ReturnType<typeof withKick> | null = null;
 const hand = sb.engine === 4;
 for (const s of film.shots) {
