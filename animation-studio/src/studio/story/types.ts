@@ -262,6 +262,12 @@ export type Storyboard = {
   /** the music drops out after this spoken word (a beat of silence before the punchline): the bed fades out in 0.1 s
    *  and stays out until the button chord lands on the last word (Video 04). Default: no drop-out */
   musicDrop?: WordRef;
+  /** Engine 4.5 (opt-in, needs `music: { file }`): a 2-track music switch. The score plays until `at` (a spoken word or seconds), then
+   *  `track` (assets/music/<track>.mp3, e.g. "cry-instrumental") takes over from its start to the end of the film.
+   *  transition "crossfade": the score fades out as the track fades in over `fadeDuration` s (default 1.5);
+   *  "silenceDrop": the score hard-cuts to silence at `at`, the track fades in after `silence` s of dead air (0.5-1.0, default 0.8).
+   *  `gain` trims the new track in dB. Ducking under VO/SFX, the -14 LUFS master and the dual export (scored + no-music) are unchanged. */
+  musicSwitch?: { at: WordRef | number; track: string; transition: "crossfade" | "silenceDrop"; fadeDuration?: number; silence?: number; gain?: number };
   /** automatic sound effects for effects marks, transitions, kicks, jumps, falls and footsteps (default true) */
   autoSfx?: boolean;
   /** camera motion blur on fast moves (flights, whips, zoom-throughs): true = a 180-degree shutter, or the exposure in

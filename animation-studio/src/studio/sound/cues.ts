@@ -23,7 +23,7 @@ export type CueName = SfxName | (string & {});
 /** Episode 3's RPG hits duck the score 8 dB like the viral pack */
 const RPG_MAJOR = ["el_freeze_whoosh", "el_ice_crack", "el_ice_lock", "el_double_freeze", "el_will_pulse", "el_unfreeze_pop", "el_water_splash", "el_shrink_pop", "el_grow_pop", "el_tiny_squeak", "el_charm_hum", "el_charm_crack", "el_charm_shatter", "el_lamp_bump", "el_desk_slam", "el_door_bang", "el_rpg_levelup", "el_ui_pop", "el_bass_drop", "el_shockwave", "el_finger_flick", "el_glitch_cut"];
 export type Cue = { t: number; name: CueName; gain_db?: number; pan?: number; why: string; major?: boolean };
-export type SoundPlan = { file?: { file: string; duck?: number; curve?: [number, number][]; cuts?: { t: number; resume?: number; sub?: boolean; jump?: number; swell?: number }[]; layers?: { file: string; t0: number; t1: number; fade: number; gain: number }[] }; sections: [Mood, number, number][] | null; button_t: number; drop_t?: number; musicGain: number; ambience: (string | null)[]; cues: Cue[]; mood: Mood | null; moodWhy: string;
+export type SoundPlan = { file?: { file: string; duck?: number; curve?: [number, number][]; cuts?: { t: number; resume?: number; sub?: boolean; jump?: number; swell?: number }[]; layers?: { file: string; t0: number; t1: number; fade: number; gain: number; xfade?: boolean; mute?: number }[] }; sections: [Mood, number, number][] | null; button_t: number; drop_t?: number; musicGain: number; ambience: (string | null)[]; cues: Cue[]; mood: Mood | null; moodWhy: string;
   /** Engine 4: spans [t0, t1] where the music ducks depth_db (under dialogue punchlines and major SFX hits) */
   duck?: { spans: [number, number][]; depth_db: number } };
 
@@ -174,7 +174,18 @@ export const soundPlan = (film: Film, sb0: Storyboard): SoundPlan => {
     return w.t0 - 0.02;
   };
   const musicCuts = sb0.music && typeof sb0.music === "object" && "file" in sb0.music && sb0.music.cuts ? sb0.music.cuts.map((c) => ({ t: wordAt(c.at), ...(c.resume !== undefined ? { resume: wordAt(c.resume) } : {}), ...(c.sub ? { sub: true } : {}), ...(c.jump !== undefined ? { jump: c.jump } : {}), ...(c.swell !== undefined ? { swell: c.swell } : {}) })) : [];
-  const layers = sb0.music && typeof sb0.music === "object" && "file" in sb0.music && sb0.music.layers ? sb0.music.layers.map((l) => ({ file: l.file, t0: wordAt(l.from), t1: wordAt(l.to), fade: l.fade ?? 1.2, gain: l.gain ?? 0 })) : [];
+  const layers: { file: string; t0: number; t1: number; fade: number; gain: number; xfade?: boolean; mute?: number }[] = sb0.music && typeof sb0.music === "object" && "file" in sb0.music && sb0.music.layers ? sb0.music.layers.map((l) => ({ file: l.file, t0: wordAt(l.from), t1: wordAt(l.to), fade: l.fade ?? 1.2, gain: l.gain ?? 0 })) : [];
+  // Engine 4.5 musicSwitch: sugar over the existing layer (second track over a span, score muted under it) and hard-cut machinery
+  const sw = sb0.musicSwitch;
+  if (sw) {
+    if (!(sb0.music && typeof sb0.music === "object" && "file" in sb0.music)) throw new Error("musicSwitch needs music: { file }");
+    if (!sb0.engine45) throw new Error("musicSwitch is an Engine 4.5 feature: set engine45: true");
+    const at = wordAt(sw.at), end = film.total / FPS;
+    if (sw.transition === "silenceDrop") {
+      const gap = Math.min(1.0, Math.max(0.5, sw.silence ?? 0.8)), fd = sw.fadeDuration ?? 0.4;
+      layers.push({ file: sw.track, t0: at + gap, t1: end, fade: fd, gain: sw.gain ?? 0, mute: at });
+    } else layers.push({ file: sw.track, t0: at, t1: end, fade: sw.fadeDuration ?? 1.5, gain: sw.gain ?? 0, xfade: true });
+  }
   const subCues: Cue[] = musicCuts.filter((c) => c.sub).map((c) => ({ t: c.t, name: "sub_hit", why: "the score cuts to silence: a low sub-bass hit" }));
   const file = sb0.music && typeof sb0.music === "object" && "file" in sb0.music ? { file: sb0.music.file, ...(musicCuts.length ? { cuts: musicCuts } : {}), ...(layers.length ? { layers } : {}), ...(sb0.music.duck !== undefined ? { duck: sb0.music.duck } : {}), ...(sb0.music.curve ? { curve: sb0.music.curve } : {}) } : undefined;
   return { ...(file ? { file } : {}), sections, button_t: last ? last.t0 : film.total / FPS - 1, ...(dw ? { drop_t: dw.t1 } : {}), musicGain: gain, ambience, cues: [...dedup, ...subCues].sort((a, b) => a.t - b.t), mood, moodWhy: why, ...(duck ? { duck } : {}) };

@@ -166,7 +166,13 @@ def main(plan_path):
             a0, a1 = ns(L["t0"]), min(N, ns(L["t1"])); span = a1 - a0; y = y[:, :span]; fd = ns(L.get("fade", 1.2))
             env = np.ones(span); env[:min(fd, span)] = np.linspace(0, 1, min(fd, span)); fo = ns(0.03); env[max(0, span - fo):] *= np.linspace(1, 0, min(fo, span))[-len(env[max(0, span - fo):]):]
             hole = np.ones(N); hole[a0:a1] = 0.0
-            if a0 >= fd: hole[a0 - fd:a0] = np.linspace(1, 0, fd)
+            if L.get("xfade"):   # a true crossfade (musicSwitch): the score fades out WHILE the new track fades in, both over `fade`
+                hole[a0:a0 + min(fd, a1 - a0)] = np.linspace(1, 0, min(fd, a1 - a0))
+            elif a0 >= fd: hole[a0 - fd:a0] = np.linspace(1, 0, fd)
+            if "mute" in L:   # a silence drop (musicSwitch): the score is dead silent from `mute` (15 ms fade) until the new track enters at t0
+                m0 = ns(L["mute"]); f15 = ns(0.015)
+                hole[m0:a0] = 0.0
+                if m0 >= f15: hole[m0 - f15:m0] = np.minimum(hole[m0 - f15:m0], np.linspace(1, 0, f15))
             if a1 + fd <= N: hole[a1:a1 + fd] = np.linspace(0, 1, fd)
             music *= hole[None, :]
             music[:, a0:a0 + y.shape[1]] += y * env[None, :y.shape[1]] * float(dbg(L.get("gain", 0.0)))

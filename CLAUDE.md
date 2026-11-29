@@ -124,6 +124,13 @@ Opt-in and fully backwards-compatible: a storyboard without `engine45` renders p
 4. **Mid-line micro-expressions.** `ActorSpec.snaps: [{ word, expr, brow, look, hold }]` snaps the face (expression, brows, gaze) on an emphasis word for `hold` seconds (default 0.5), then the authored face returns; the snapped face stays while the mouth talks. Use at least one snap per long line; no character holds one static face for a whole beat.
 5. **Four comic overlays (Lane 4), hovered on an actor** (`hover: { who, side, lift }`, step 1 pops it in with an overshoot): `angerVein` (anger), `sweatDrop` (nerves), `shockLines` (shock), `smugSparkle` (smug). Pair each with the matching snap.
 
+**Engine 4.5 two-track music switching (owner-approved 29 Nov 2026; opt-in, Episodes 1-5 audio unchanged):**
+- **Asset:** `animation-studio/assets/music/cry-instrumental.mp3` ("Cry" instrumental, 4:17, level-matched to `morning-mood`; credits in `assets/music/README.md`). Use it for the emotional Act 2/3 pivot of future episodes; Act 1 stays on the upbeat baseline (`morning-mood`).
+- **Config** (needs `engine45: true` and `music: { file: "morning-mood", ... }`): `musicSwitch: { at: {word, n?} | seconds, track: "cry-instrumental", transition: "crossfade" | "silenceDrop", fadeDuration?, silence?, gain? }`.
+  - `crossfade`: the baseline fades out while the new track fades in over `fadeDuration` s (default 1.5), starting at `at`.
+  - `silenceDrop`: the baseline hard-cuts to dead silence at `at`, stays silent for `silence` s (0.5-1.0, default 0.8), then the new track fades in over `fadeDuration` (default 0.4).
+  - The new track plays from its start to the end of the film; `gain` trims it in dB. Ducking under VO/SFX (8 dB on punchlines), the -14 LUFS master and the dual export (scored + `.nomusic.mp3`) work as before. Code: `story/types.ts` (`musicSwitch`), `sound/cues.ts` (compiles it to a layer), `sound/build.py` (layer `xfade` / `mute`). Without `musicSwitch` nothing changes.
+
 **Audit gates (inspect and cite before changing anything):**
 - **Before Phase 2:** inspect and cite the exact camera controller files in the codebase before modifying the camera
   system.
