@@ -1,6 +1,6 @@
-# `npm run myinstants -- list | check | add <short-name> <file|url>`: manage the MyInstants SFX pack (assets/audio/sfx/myinstants/). `check` runs every clip through the same
+# `npm run myinstants -- list | check | search <words> | get <short-name> <words> | add <short-name> <file|url>`: `search` lists clips on myinstants.com (everything on the site may be downloaded, owner 30 Nov 2026); `get` adds the first search hit; manage the MyInstants SFX pack (assets/audio/sfx/myinstants/). `check` runs every clip through the same
 # normaliser the mixer uses and reports its length, its raw peak and loudness; `add` copies (or downloads) a clip, validates it with ffprobe, and registers it.
-import json, os, shutil, subprocess, sys, urllib.request
+import json, os, re, shutil, subprocess, sys, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import myinstants as MI
 
@@ -22,9 +22,19 @@ elif cmd == "add":
     ext = os.path.splitext(src.split("?")[0])[1].lower() or ".mp3"
     if ext not in (".mp3", ".wav"): sys.exit("only .mp3 and .wav")
     dest = os.path.join(MI.DIR, name + ext); os.makedirs(MI.DIR, exist_ok=True)
-    if src.startswith("http"): urllib.request.urlretrieve(src, dest)
+    if src.startswith("http"): open(dest, "wb").write(urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read())
     else: shutil.copyfile(src, dest)
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", dest], capture_output=True, text=True, check=True).stdout.strip())
     reg = json.load(open(os.path.join(MI.DIR, "registry.json"))); reg["clips"].setdefault(name, {"source": src if src.startswith("http") else "local file", "level": -11, "max": 3.0, "major": False})
     json.dump(reg, open(os.path.join(MI.DIR, "registry.json"), "w"), indent=2); print(f"added mi:{name} ({d:.2f} s)")
-else: sys.exit("usage: list | check | add <short-name> <file|url>")
+elif cmd in ("search", "get"):
+    q = " ".join(sys.argv[3:] if cmd == "get" else sys.argv[2:])
+    req = urllib.request.Request("https://www.myinstants.com/en/search/?name=" + urllib.parse.quote_plus(q), headers={"User-Agent": "Mozilla/5.0"})
+    html = urllib.request.urlopen(req, timeout=30).read().decode("utf8", "replace")
+    hits = list(zip(re.findall(r"onclick=\"play\('(/media/sounds/[^']+)'", html), re.findall(r'class="instant-link[^>]*>([^<]*)', html)))
+    if not hits: sys.exit(f"no clips for '{q}'")
+    if cmd == "search":
+        for path, title in hits[:12]: print(f"{title.strip():40s} https://www.myinstants.com{path}")
+    else:
+        os.execvp(sys.executable, [sys.executable, os.path.abspath(__file__), "add", sys.argv[2], "https://www.myinstants.com" + hits[0][0]])
+else: sys.exit("usage: list | check | search | get | add <short-name> <file|url>")
