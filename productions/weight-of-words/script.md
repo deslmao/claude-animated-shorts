@@ -6,7 +6,7 @@ PAYOFF: The weight on Mom is 340 lbs of other people's mean words (and Leo's one
 
 Hook type: 4 (contradiction / literal question) paired with 2 (visual anomaly: Mom straining at a mug that will not leave the table under a bold `280 lbs` badge). 0.45 s blur-in + a sharp low thud.
 Status: **Step 1 script APPROVED (30 Nov, with the L14 and L23 tweaks). Step 2: VO locked, vignettes baked, storyboard built, 540p preview requested.**
-Length (target): 2:08 (about 330 words, 20 lines; Act 1 0:00-1:05, Act 2 1:05-1:44, Act 3 1:44-2:08).
+Length (locked VO): 1:52.7 (3381 frames; the narration runs at about 2.9 words/s, faster than the 2:08 plan; Act 2 starts at 1:02.7, Cry enters then). Target was 2:08 (about 330 words, 20 lines; Act 1 0:00-1:05, Act 2 1:05-1:44, Act 3 1:44-2:08).
 Engine: `engine: 4`, `engine45: true`, `cleanLook: true`. **Zero villains, no Dex.** Voices: Leo (`leo`, narrator and in-scene), Mom (`animMom`), Tom (`animTom`), Mrs. Lee the baker (`animMrsLee`). The callers on Mom's headset are never heard clearly: a muffled, unintelligible shouting bed (SFX only, no words).
 
 ## Viewer script

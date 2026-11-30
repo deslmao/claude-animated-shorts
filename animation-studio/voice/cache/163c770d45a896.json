@@ -1,0 +1,40 @@
+{
+ "hash": "163c770d45a896",
+ "text": "You... wrote that down?",
+ "voice": "animMom",
+ "lead": 0,
+ "end": 2.043,
+ "dur": 2.089796,
+ "words": [
+  {
+   "w": "You...",
+   "t0": 0,
+   "t1": 0.488
+  },
+  {
+   "w": "wrote",
+   "t0": 0.929,
+   "t1": 1.184
+  },
+  {
+   "w": "that",
+   "t0": 1.219,
+   "t1": 1.37
+  },
+  {
+   "w": "down?",
+   "t0": 1.416,
+   "t1": 2.043
+  }
+ ],
+ "voiceId": "JN1VOrw9yY01dj0v8rhU",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.3,
+  "use_speaker_boost": true,
+  "speed": 1
+ },
+ "created": "2026-11-30T01:05:17.353Z"
+}

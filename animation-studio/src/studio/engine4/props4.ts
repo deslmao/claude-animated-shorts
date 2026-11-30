@@ -244,21 +244,22 @@ export const comicOverlayRig = (kind: ComicKind) => (a: At): PropRig => {
 //   wallClock      a wall clock, variant "2:59>3:00"                    knottedLaces  two sneakers with their laces tied together
 //   sweatyShoe     a gym shoe with stink lines                          burgerPlate   a plate with one burger         answerSheet  a test sheet with `7. B` circled
 //   waterPour      ice-crystal water droplets hanging in the air (step 1) that fall on step 2     rollingBoard  a chalkboard on wheels (variant = the chalk line)   alarmStrobe  a flashing fire-alarm light
-const timerTex = (txt: string, red: boolean) => mkTex("tmr2" + txt + red, 960, 200, (g) => {
-  const main = red ? "#ff3a3a" : "#6fe3ff", glow = red ? "#ff1a1a" : "#2fb4ff";
+const timerTex = (txt: string, red: boolean | "amber") => mkTex("tmr2" + txt + red, 960, 200, (g) => {
+  const main = red === "amber" ? "#ffb347" : red ? "#ff3a3a" : "#6fe3ff", glow = red === "amber" ? "#ff8a00" : red ? "#ff1a1a" : "#2fb4ff";
   g.clearRect(0, 0, 960, 200); g.shadowColor = glow; g.shadowBlur = 26; g.fillStyle = "rgba(6,10,26,0.93)"; g.beginPath(); g.roundRect(18, 24, 924, 152, 30); g.fill(); g.lineWidth = 9; g.strokeStyle = main; g.stroke();
   g.shadowBlur = 16; g.textAlign = "center"; g.textBaseline = "middle"; let fs = 96; g.font = `900 ${fs}px Impact, Arial Black, sans-serif`; while (g.measureText(txt).width > 800 && fs > 40) { fs -= 4; g.font = `900 ${fs}px Impact, Arial Black, sans-serif`; }
   g.fillStyle = "#ffffff"; g.fillText(txt, 480, 102); g.shadowBlur = 0; g.globalAlpha = 0.9; g.fillStyle = main; g.fillText(txt, 480, 102);
 });
 export const freezeTimerRig = (a: At, variant?: string): PropRig => {
   const vals = (variant ?? "F0:10").split(">");
-  const label = (v: string) => (v[0] === "L" ? "LOCKED: " + v.slice(1) : "FREEZE " + v.replace(/^F/, ""));
+  const label = (v: string) => (v[0] === "W" ? v.slice(1) + " LBS" : v[0] === "L" ? "LOCKED: " + v.slice(1) : "FREEZE " + v.replace(/^F/, ""));   // W = a weight badge (Episode 6): "W280" -> "280 LBS", amber
+  const kind = (v: string): boolean | "amber" => (v[0] === "W" ? "amber" : v[0] === "L");
   const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
-  const mat = new THREE.MeshBasicMaterial({ map: timerTex(label(vals[0]), vals[0][0] === "L"), transparent: true, depthWrite: false, toneMapped: false }); mat.color.setScalar(1.3);
+  const mat = new THREE.MeshBasicMaterial({ map: timerTex(label(vals[0]), kind(vals[0])), transparent: true, depthWrite: false, toneMapped: false }); mat.color.setScalar(1.3);
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.1875), mat); plane.renderOrder = 8; pivot.add(plane); let shown = vals[0];
   return { root, update: (st) => {
     const s = st.step ?? 0, t = st.track?.t ?? 0, k = easeSnap(Math.min(1, s)), idx = Math.max(0, Math.min(vals.length - 1, Math.ceil(s - 0.002) - 1)), v = vals[idx], frac = s - Math.floor(s);
-    if (v !== shown) { shown = v; mat.map = timerTex(label(v), v[0] === "L"); mat.needsUpdate = true; }
+    if (v !== shown) { shown = v; mat.map = timerTex(label(v), kind(v)); mat.needsUpdate = true; }
     root.visible = s > 0;
     if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? 0.3), st.target[2]);
     root.lookAt(st.camPos);   // a full billboard, so it reads from a steep high angle too
@@ -397,6 +398,7 @@ export const burgerPlateRig = (a: At): PropRig => staticRig(a, (g) => {
   g.add(mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.035, 20), std("#d8903a"), 0, 0.04, 0)); g.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.02, 20), std("#5a2a14"), 0, 0.068, 0)); g.add(mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.008, 20), std("#f2b632"), 0, 0.082, 0)); g.add(mesh(new THREE.SphereGeometry(0.078, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), std("#d8903a"), 0, 0.086, 0));
 });
 export const answerSheetRig = (a: At, variant?: string): PropRig => staticRig(a, (g) => {
+  if (variant === "notebook") { const tx = mkTex("nbpage", 384, 512, (c) => { c.fillStyle = "#faf4e4"; c.fillRect(0, 0, 384, 512); c.strokeStyle = "#bccde6"; c.lineWidth = 2; for (let y = 60; y < 500; y += 32) { c.beginPath(); c.moveTo(20, y); c.lineTo(364, y); c.stroke(); } c.strokeStyle = "#dc7878"; c.beginPath(); c.moveTo(52, 20); c.lineTo(52, 500); c.stroke(); c.fillStyle = "#1e328c"; c.font = "800 24px Arial, sans-serif"; c.textAlign = "left"; c.fillText("Things Mom did", 64, 40); c.font = "700 17px Arial, sans-serif"; ["Mar 14  skipped dinner so I", "        could have seconds", "Nov 12  walked home freezing", "        so I could have her coat", "Jan 3   fixed my bike chain", "Feb 9   stayed up for my test", "Apr 21  sold her watch, my camp"].forEach((l, i) => c.fillText(l, 60, 88 + i * 32)); }); g.add(mesh(new THREE.PlaneGeometry(0.21, 0.28).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 }), 0, 0.004, 0)); return; }
   const test = variant === "test";   // "test" = Mia's own plain test paper (name line, blank answer lines, a few pencil marks); default = the red-ink answer key on the teacher's desk
   const tex = test ? mkTex("testpaper", 256, 320, (c) => { c.fillStyle = "#fbfaf4"; c.fillRect(0, 0, 256, 320); c.fillStyle = "#1a1a2e"; c.font = "800 24px Arial, sans-serif"; c.textAlign = "left"; c.fillText("TEST", 30, 44); c.strokeStyle = "#9aa0b0"; c.lineWidth = 3; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(34, 98 + i * 40); c.lineTo(220, 98 + i * 40); c.stroke(); } c.fillStyle = "#5a5f70"; c.font = "700 26px Arial, sans-serif"; c.fillText("2. ?", 40, 92); }) : mkTex("answersheet", 256, 320, (c) => { c.fillStyle = "#fbfaf4"; c.fillRect(0, 0, 256, 320); c.fillStyle = "#1a1a2e"; c.font = "800 26px Arial, sans-serif"; c.textAlign = "left"; c.fillText("ANSWER KEY", 30, 44); c.fillStyle = "#d8201e"; c.font = "900 34px Arial Black, Arial, sans-serif"; for (let i = 0; i < 6; i++) { c.fillText(`${i + 2}. ${"ACDBAC"[i]}`, 36, 94 + i * 40); } c.strokeStyle = "#d8302a"; c.lineWidth = 6; c.beginPath(); c.ellipse(80, 94 + 3 * 40 - 10, 34, 24, 0, 0, 6.3); c.stroke(); });
   g.add(mesh(new THREE.PlaneGeometry(0.22, 0.28).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), 0, 0.004, 0));

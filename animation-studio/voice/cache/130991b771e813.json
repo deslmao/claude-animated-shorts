@@ -1,0 +1,75 @@
+{
+ "hash": "130991b771e813",
+ "text": "Some words weigh a ton. The true ones can lift it.",
+ "voice": "leo",
+ "lead": 0,
+ "end": 2.647,
+ "dur": 2.690612,
+ "words": [
+  {
+   "w": "Some",
+   "t0": 0,
+   "t1": 0.279
+  },
+  {
+   "w": "words",
+   "t0": 0.325,
+   "t1": 0.604
+  },
+  {
+   "w": "weigh",
+   "t0": 0.685,
+   "t1": 0.94
+  },
+  {
+   "w": "a",
+   "t0": 0.975,
+   "t1": 1.022
+  },
+  {
+   "w": "ton.",
+   "t0": 1.103,
+   "t1": 1.463
+  },
+  {
+   "w": "The",
+   "t0": 1.498,
+   "t1": 1.602
+  },
+  {
+   "w": "true",
+   "t0": 1.637,
+   "t1": 1.811
+  },
+  {
+   "w": "ones",
+   "t0": 1.846,
+   "t1": 1.974
+  },
+  {
+   "w": "can",
+   "t0": 2.009,
+   "t1": 2.101
+  },
+  {
+   "w": "lift",
+   "t0": 2.148,
+   "t1": 2.334
+  },
+  {
+   "w": "it.",
+   "t0": 2.38,
+   "t1": 2.647
+  }
+ ],
+ "voiceId": "7g0kmMsyK30rO4fU1Sli",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.38,
+  "similarity_boost": 0.75,
+  "style": 0.2,
+  "use_speaker_boost": true,
+  "speed": 1.06
+ },
+ "created": "2026-11-30T01:05:18.776Z"
+}

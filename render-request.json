@@ -1,8 +1,8 @@
 {
-  "composition": "Short-time-freeze-1",
+  "composition": "Short-weight-of-words",
   "chunks": 20,
-  "preview": false,
+  "preview": true,
   "audio": "",
   "publish": false,
-  "note": "Episode 5 (The Time-Freeze Paradox): final 1080p render after the run-82 polish tweaks."
+  "note": "Episode 6 (The Weight of Words): 540p preview 1. Five Blender-baked vignettes, matte cards, MyInstants Act 1, Morning Mood to Cry silence drop."
 }

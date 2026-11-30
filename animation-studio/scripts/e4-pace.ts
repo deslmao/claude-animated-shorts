@@ -15,9 +15,10 @@ import { BEDROOM_ROOM, OFFICE_ROOM } from "../src/studio/engine4/rooms";
 import { HALLWAY_ROOM, GYM_ROOM } from "../src/studio/engine4/school";
 import { CAFE_ROOM, CLASS_ROOM, PRINCIPAL_ROOM, LIBRARY_ROOM } from "../src/studio/engine4/school2";
 const out1 = (r: { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }, p: number[]) => p[0] < r.x0 || p[0] > r.x1 || p[2] < r.z0 || p[2] > r.z1 || p[1] < r.y0 || p[1] > r.y1;
-const ROOMS: Record<string, { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }> = { e4Bedroom: BEDROOM_ROOM, e4Office: OFFICE_ROOM, e4Hallway: HALLWAY_ROOM, e4Gym: GYM_ROOM, e4Cafe: CAFE_ROOM, e4Classroom: CLASS_ROOM, e4Principal: PRINCIPAL_ROOM, e4Library: LIBRARY_ROOM, e4Bakery: BAKERY_ROOM };
+const ROOMS: Record<string, { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }> = { e4Bedroom: BEDROOM_ROOM, e4Office: OFFICE_ROOM, e4Hallway: HALLWAY_ROOM, e4Gym: GYM_ROOM, e4Cafe: CAFE_ROOM, e4Classroom: CLASS_ROOM, e4Principal: PRINCIPAL_ROOM, e4Library: LIBRARY_ROOM, e4Bakery: BAKERY_ROOM, e4Porch: PORCH_ROOM, e4BusStop: BUSSTOP_ROOM, e4CallCenter: CALLCENTER_ROOM, e4Balcony: BALCONY_ROOM };
 import { arenaInside } from "../src/studio/engine4/arena";
 import { BAKERY_ROOM } from "../src/studio/engine4/bakery";
+import { PORCH_ROOM, BUSSTOP_ROOM, CALLCENTER_ROOM, BALCONY_ROOM } from "../src/studio/engine4/bakedSets";
 import { runKeys, withKick, kickAt } from "../src/studio/camera/keys";
 
 const id = process.argv[2], found = STORIES.find((s) => s.id === id);

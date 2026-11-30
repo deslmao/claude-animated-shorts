@@ -267,7 +267,7 @@ export type Storyboard = {
    *  transition "crossfade": the score fades out as the track fades in over `fadeDuration` s (default 1.5);
    *  "silenceDrop": the score hard-cuts to silence at `at`, the track fades in after `silence` s of dead air (0.5-1.0, default 0.8).
    *  `gain` trims the new track in dB. Ducking under VO/SFX, the -14 LUFS master and the dual export (scored + no-music) are unchanged. */
-  musicSwitch?: { at: WordRef | number; track: string; transition: "crossfade" | "silenceDrop"; fadeDuration?: number; silence?: number; gain?: number };
+  musicSwitch?: { at: WordRef | number; /** seconds added to `at` (negative: the cut falls before the word, e.g. -0.7 puts a 0.7 s dead beat before the line that starts the emotional act) */ offset?: number; track: string; transition: "crossfade" | "silenceDrop"; fadeDuration?: number; silence?: number; gain?: number };
   /** automatic sound effects for effects marks, transitions, kicks, jumps, falls and footsteps (default true) */
   autoSfx?: boolean;
   /** camera motion blur on fast moves (flights, whips, zoom-throughs): true = a 180-degree shutter, or the exposure in
