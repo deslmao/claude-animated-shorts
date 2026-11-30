@@ -18,6 +18,7 @@ const out1 = (r: { x0: number; x1: number; z0: number; z1: number; y0: number; y
 const ROOMS: Record<string, { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }> = { e4Bedroom: BEDROOM_ROOM, e4Office: OFFICE_ROOM, e4Hallway: HALLWAY_ROOM, e4Gym: GYM_ROOM, e4Cafe: CAFE_ROOM, e4Classroom: CLASS_ROOM, e4Principal: PRINCIPAL_ROOM, e4Library: LIBRARY_ROOM, e4Bakery: BAKERY_ROOM, e4Porch: PORCH_ROOM, e4BusStop: BUSSTOP_ROOM, e4CallCenter: CALLCENTER_ROOM, e4Balcony: BALCONY_ROOM };
 import { arenaInside } from "../src/studio/engine4/arena";
 import { BAKERY_ROOM } from "../src/studio/engine4/bakery";
+import { cleanLookGuards } from "../src/studio/engine4/guards";
 import { PORCH_ROOM, BUSSTOP_ROOM, CALLCENTER_ROOM, BALCONY_ROOM } from "../src/studio/engine4/bakedSets";
 import { runKeys, withKick, kickAt } from "../src/studio/camera/keys";
 
@@ -29,6 +30,7 @@ console.log(`${sb.id}: ${film.total} frames, ${(film.total / FPS).toFixed(2)} s,
 for (const e of r.errors) console.log("  ERROR  ", e);
 for (const w of r.warnings) console.log("  warning", w);
 console.log(`pacing: ${pc.events.length} visual changes at ${pc.events.map((e) => e.toFixed(2)).join(", ")} s; average every ${pc.average.toFixed(2)} s (target 1.5-2.0); longest hold ${pc.longestGap.seconds.toFixed(2)} s (shot ${pc.longestGap.shot}); flat-card holds over 2.5 s: ${pc.flatHolds.length}`);
+if (sb.cleanLook) { const g = cleanLookGuards(sb, film as never); console.log(`clean-look guards: ${g.length ? g.length + " FAIL" : "all pass"}`); for (const m of g) console.log("  FAIL  ", m); }
 // Environment variety (CLAUDE.md "Part 4"): 4-6 distinct locations or lighting states per 2-minute film, a reset of the setting every 15-25 s
 {
   const runs: { key: string; a: number; b: number }[] = [];

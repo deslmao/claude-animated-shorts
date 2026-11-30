@@ -101,6 +101,10 @@ export type ActorSpec = {
   play?: import("../engine4/motion").PlayMove[];
   /** Engine 4.5: word-anchored mid-line face snaps ({ word, expr, brow, look, hold }); the snapped face stays while the mouth talks */
   snaps?: import("../engine4/e45").ExprSnap[];
+  /** Engine 4.5 clean look: a 0.18 s squash and stretch on a reaction or weight jump, at each time / word (`impactPop`) */
+  impactPop?: import("../engine4/motion").When2[];
+  /** Engine 4.5 clean look: the body sinks gradually to `to` (0..1.2) over `dur` s with a strain tremble when heavy (`weightSlump`). A weight badge (freezeTimer variant W<n>) on this actor drives both automatically */
+  weightSlump?: import("../engine4/e45").SlumpKey[];
   /** Engine 4.5: the actor is deliberately off its surface (frozen mid-air): true = the whole shot, or [{ from, to }] shot seconds; the contact check skips it and its contact shadow is pinned to the surface top below */
   airborne?: boolean | { from?: number; to?: number }[];
   /** Engine 4.5: frozen in time (true = the whole shot, or [{ from, to }] shot seconds): no idle sway, no blink, no springPop, no dialogue bob */
@@ -231,7 +235,7 @@ export type Storyboard = {
   /** Engine 4 viral captions: shot indices whose captions sit in the upper third (27 %) because a head is on the floor in frame; every other shot keeps 72 % */
   captionHigh?: number[];
   /** Engine 4 opt-in intro: the first `dur` seconds of the world un-blur from `px` pixels of blur to sharp (easeOutQuad); captions and UI stay crisp */
-  blurIn?: { dur: number; px: number };
+  blurIn?: { dur: number; px: number } | false;   // Engine 4.5 cleanLook: on by default ({ dur 0.45, px 12 } and a low thud at 0:00); `false` switches the opening signature off
   /** Engine 4 opt-in act-shift cuts: on the n-th time `word` is spoken, a 3-frame white flash with an RGB split on the picture (the captions stay crisp) */
   glitch?: { word: string; n?: number }[];
   captionStyle?: "short" | "viral";

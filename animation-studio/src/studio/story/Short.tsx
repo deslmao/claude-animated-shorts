@@ -24,7 +24,7 @@ export const makeShort = (sb: Storyboard, narr?: Narration) => {
   const groups = sb.captionStyle === "viral" ? raw.map((g) => (upside(g.f0) ? { ...g, y: 0.27 } : g)) : placeCaptions(film, raw);   // the viral style sits at one fixed height in the mobile safe zone
   const titles: TitleCard[] = sb.shots.flatMap((s, k) => (s.title && film.shots[k] ? [{ f0: film.shots[k].a, f1: film.shots[k].b, ...s.title }] : []));
   const makeWorld = () => new SetWorld(film.shots, film.director, { clearShots: true, stable: (sb.engine ?? 1) >= 2 });
-  const bi = sb.blurIn;
+  const bi = sb.blurIn === false ? undefined : sb.blurIn ?? (sb.cleanLook ? { dur: 0.45, px: 12 } : undefined);   // the 0:00 opening signature: every clean-look episode un-blurs over 0.45 s (and thuds, see sound/cues.ts)
   // Engine 4 act-shift glitch cuts: 3 frames (the word's frame minus one, then two more) of a white flash and an RGB split on the picture
   const words = film.timing.lines.flatMap((l) => l.words), nz = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
   const glitches = (sb.glitch ?? []).map((g) => { const k = nz(g.word), ex = words.filter((x) => nz(x.w) === k), pre = words.filter((x) => nz(x.w).startsWith(k)), hit = ((ex.length >= (g.n ?? 1) ? ex : pre))[(g.n ?? 1) - 1]; return hit ? Math.max(0, Math.round(hit.t0 * 30) - 1) : -10; });

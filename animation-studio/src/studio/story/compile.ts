@@ -14,7 +14,7 @@ import { extra } from "../characters/cast";
 import { ROSTER } from "../characters/roster";
 import { act as actPose, Look, Pose, Expr, anchorsFront, Anchors, Mode } from "../characters/figure";
 import { playAt, ballAt, sizeAt, type BallSeg } from "../engine4/motion";
-import { springPop, bobAt, snapAt, inRanges, surfaceTop } from "../engine4/e45";
+import { springPop, bobAt, snapAt, inRanges, surfaceTop, breathing, syllableBob, impactPop, slumpAt, type SlumpKey } from "../engine4/e45";
 import { idle, nod as nodAt, shake as shakeAt, talk as talkAt, speak as speakAt, layer, faceToward, e4Track, easeSnap } from "../characters/acting";
 import { lookCard, contactShadow, lidAt, cardPoint } from "../cards/person";
 import { fxNear, fxHalo, HALO_KINDS } from "../fx/effects";
@@ -516,6 +516,14 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
     }));
     for (const a of s.actors) {
       const L = lookOf(sb.cast[a.who]), seed = seedOf(a.who), p = posOf.get(a.who)!, sz = sizeAt(a.size, tt);
+      // Engine 4.5 clean look: always-on life. A weight badge (freezeTimer variant W<n>) hovering on this actor drives the weightSlump (the body sinks with the load, trembling when heavy) and an impactPop at every change
+      const cl = !!sb.cleanLook, autoSlump: SlumpKey[] = [], autoPops: number[] = [];
+      if (cl) for (const q of s.props ?? []) {
+        if (q.id !== "freezeTimer" || !String(q.variant ?? "").startsWith("W") || q.hover?.who !== a.who) continue;
+        const vals = String(q.variant).split(">").map((v) => Number(v.replace(/^W/, "")));
+        (q.steps ?? []).forEach((st, i) => { const w = vals[Math.min(i, vals.length - 1)], t = (st as { t?: number }).t ?? 0; autoSlump.push({ t, to: Math.min(1.2, (w / 340) * 1.1), dur: 0.9 }); if (i > 0 && t > 0) autoPops.push(t); });
+      }
+      const wkeys: SlumpKey[] | undefined = cl ? [...(a.weightSlump ?? []), ...autoSlump] : undefined, popEv = cl ? [...(a.impactPop ?? []).map((x) => x.t ?? 0), ...autoPops] : [];
       // the acting at shot time tq (pure): base act + beats, held item, idle life, talking, nods / shakes, reach, drive,
       // body motion. Used for now and, for gesture easing, for the frames just before
       const actingAt = (tq: number) => {
@@ -554,6 +562,7 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
           if (sn.brow) baseOut = { ...baseOut, brow: sn.brow } as Pose;
           if (sn.look) baseOut = { ...baseOut, look: sn.look } as Pose;
         }
+        if (cl && !stilled) { const ws = slumpAt(wkeys, tq); if (ws.slump > 0.01) baseOut = { ...baseOut, headTilt: (baseOut.headTilt ?? 0) - 5 * ws.slump, shrug: (baseOut.shrug ?? 0) - 1.3 * ws.slump, tilt: (baseOut.tilt ?? 0) + 1.4 * ws.strain * Math.sin(tqa * 42) } as Pose; }   // weightSlump + the strain tremble
         return { base: baseOut, held, life, talking, nodTilt, shook, tr };
       };
       const { base, held, life, talking } = actingAt(tt);
@@ -630,7 +639,11 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
         if (sb.engine45 && !inRanges(a.frozen, tt)) {
           const punch = new Set((sb.springWords ?? []).map((x) => x.toLowerCase().replace(/[^a-z0-9']/g, ""))), ev = [0, ...(a.keys ?? []).map((k) => k.t).filter((t) => t > 0), ...(a.beats ?? []).map((b) => b.t ?? 0), ...(a.snaps ?? []).map((x) => x.t ?? 0),
             ...(a.speech ?? []).filter((w) => punch.has(String(w.w).toLowerCase().replace(/[^a-z0-9']/g, ""))).map((w) => w.t0)];
-          const [sx, sy] = springPop(ev, tt), bob = a.speech?.length ? bobAt(a.speech.map((w) => ({ t0: w.t0, t1: w.t1 })), tt) : a.talk?.length ? bobAt(a.talk.map(([x, y]) => ({ t0: x, t1: y })), tt) : 1;
+          let [sx, sy] = springPop(ev, tt); let bob = a.speech?.length ? bobAt(a.speech.map((w) => ({ t0: w.t0, t1: w.t1 })), tt) : a.talk?.length ? bobAt(a.talk.map(([x, y]) => ({ t0: x, t1: y })), tt) : 1;
+          if (cl) {   // always-on life: breathing, the syllable-rhythm talking bounce, impactPop, the weight sinking the body
+            if (a.speech?.length) bob = syllableBob(a.speech.map((w) => ({ t0: w.t0, t1: w.t1, w: String(w.w) })), tt);
+            const [ix, iy] = impactPop(popEv, tt); sx *= ix; sy *= iy * breathing(tt, seed); card.squash = (card.squash ?? 1) * (1 - 0.06 * slumpAt(wkeys, tt).slump);
+          }
           card.spring = [sx, sy * bob];
         }
         out.places.push(card);

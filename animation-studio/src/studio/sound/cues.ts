@@ -163,6 +163,8 @@ export const soundPlan = (film: Film, sb0: Storyboard): SoundPlan => {
   // Engine 4 grounded rule: an intimate film (every set a room) never plays stadium / crowd / gasp / scream sounds, whatever asked for them
   if (sb.engine === 4 && sb.crowdSfx !== true) for (let i = cues.length - 1; i >= 0; i--) if (!isGrounded(cues[i].name)) cues.splice(i, 1);
   // the same sound twice within 120 ms is one sound
+  // the 0:00 opening signature (Engine 4.5 cleanLook, every episode): a sharp low thud under the 0.45 s un-blur unless the storyboard already has a hit at the very start or switches it off (blurIn: false)
+  if (sb0.cleanLook && sb0.blurIn !== false && !cues.some((c) => c.t < 0.35 && /hit|boom|thud|sub|slam/.test(String(c.name)))) cues.push({ t: 0, name: "el_hit_sub", gain_db: -1, major: true, why: "0:00 opening signature: a low thud under the un-blur" });
   cues.sort((a, b) => a.t - b.t);
   const dedup = cues.filter((c, k) => !cues.slice(0, k).some((d) => d.name === c.name && Math.abs(d.t - c.t) < 0.12));
   // a music drop-out before the punchline: from the end of the named word (n-th occurrence in the whole narration)

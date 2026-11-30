@@ -114,6 +114,10 @@ export const validate = (sb0: Storyboard, narr?: Narration): Report => {
     for (const q of s.props ?? []) {
       const e = PROPS[q.id];
       if (!e) { errors.push(`${at}: unknown prop "${q.id}" (search the library: npm run assets -- search <words>)`); continue; }
+      if (sb.cleanLook) {   // clean-look episodes: no shockLines (bars over the eyes), and every comic overlay hangs beside the head (never over the face)
+        if (q.id === "shockLines") errors.push(`${at}: shockLines is banned in clean-look episodes (it stamps bars over the eyes); use a face snap and a camera cut instead`);
+        if (["angerVein", "sweatDrop", "smugSparkle", "dripping"].includes(q.id) && q.hover?.part !== "head") errors.push(`${at}: comic overlay "${q.id}" must hover with part "head" so it sits beside the head and never over the face`);
+      }
       if (q.hover) { if (!s.actors.some((x) => x.who === q.hover!.who)) errors.push(`${at}: prop "${q.id}" hovers over "${q.hover.who}", who is not in the shot`); if (q.variant && e.param && !e.param.ok(q.variant)) errors.push(`${at}: prop "${q.id}": "${q.variant}" is not a valid ${e.param.desc}`); continue; }   // Engine 4: a hover prop floats over an actor; it has no footprint to check
       if (q.variant && e.param && !e.param.ok(q.variant)) errors.push(`${at}: prop "${q.id}": "${q.variant}" is not a valid ${e.param.desc}`);
       if (q.variant && !e.param && !e.variants?.[q.variant]) errors.push(`${at}: prop "${q.id}" has no variant "${q.variant}" (variants: ${Object.keys(e.variants ?? {}).join(", ") || "none"})`);

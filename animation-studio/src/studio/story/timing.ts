@@ -159,6 +159,8 @@ export const resolve = (sb0: Storyboard, narr?: Narration): Timing => {
       for (const m of act.play ?? []) { when(m, `${act.who}'s ${m.kind}`); if (m.dt) m.t = (m.t ?? 0) + m.dt; }
       for (const m of act.snaps ?? []) { when(m, `${act.who}'s face snap`); if (m.dt) m.t = (m.t ?? 0) + m.dt; }
       for (const m of act.size ?? []) { when(m, `${act.who}'s size change`); if (m.dt) m.t = (m.t ?? 0) + m.dt; }
+      for (const m of act.impactPop ?? []) { when(m, `${act.who}'s impact pop`); if (m.dt) m.t = (m.t ?? 0) + m.dt; }
+      for (const m of act.weightSlump ?? []) { when(m as never, `${act.who}'s weight slump`); if (m.dt) m.t = (m.t ?? 0) + m.dt; }
         for (const kk of (act as { keys?: { t: number; word?: string; n?: number }[] }).keys ?? []) when(kk, `${act.who}'s key pose`);
         const mine = here.filter((p) => p.who === act.who).flatMap((p) => p.words.map((w) => ({ w: w.w, t0: w.t0 - a, t1: w.t1 - a })));
         if (mine.length) (act as { speech?: Word[] }).speech = mine;

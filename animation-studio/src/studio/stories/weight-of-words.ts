@@ -95,7 +95,7 @@ const SEGS: Seg[][] = [
       props: [wb("tom", "W0>W10>W20>W30", [{ word: "roasting" }, { word: "jokes." }, { word: "Three", n: 2 }, { word: "laughs." }], 0.5, 1.2)] }],
   /* 4 Tom: it's just hair */ [
     { sc: "bus", amb: "elb_court_rain", light: "interior", cuts: [[null, view("bus", "tom", 10, 2.0, 55, undefined, { creep: 0.06 })], ["just", A([0.9, 1.3, 1.6], [0.15, 1.3, 0.0], 45, { creep: 0.05 })]],
-      actors: [ac("bus", "tom", ["shock", "pained", 0.8], { keepFace: true, snaps: [{ word: "Okay,", expr: "shock", hold: 0.6 }] })], props: [wb("tom", "W30", SHOW, 0.5, 1.2), ov("shockLines", "tom", 1, 0.0, [{ word: "Okay," }])] }],
+      actors: [ac("bus", "tom", ["shock", "pained", 0.8], { keepFace: true, snaps: [{ word: "Okay,", expr: "shock", hold: 0.6 }] })], props: [wb("tom", "W30", SHOW, 0.5, 1.2)] }],
   /* 5 Plus thirty: Tom sinks into the puddle */ [
     { sc: "bus", amb: "elb_court_rain", light: "interior", until: { word: "sank" }, cuts: [[null, A([0.5, 1.25, 1.4], [0.15, 1.5, 0.0], 50, { creep: 0.05 })], ["thirty", view("bus", "tom", -25, 2.2, 45, undefined, { creep: 0.05 })]],
       actors: [ac("bus", "tom", ["pained", "sad", 0.6], { keepFace: true, slump: 0.4 })], props: [wb("tom", "W30", SHOW, 0.5, 1.2)], shake: [{ word: "Plus" }] as never },
