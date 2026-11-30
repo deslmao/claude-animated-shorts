@@ -13,6 +13,8 @@ no pull requests.
 
 ## EPISODE 5 (time-freeze-1), PREVIEW 1 REQUESTED (29 Nov, newest): script locked (144.0 s), voices generated (never regenerate), sets/props/engine 4.5 additions built, preflight PASS, 540p preview requested (render-request.json); waiting for the owner to upload the preview (never poll). Then corrections, final 1080p render, dual export (scripts/dual-export.mjs), QA, PUBLISHING.md (not written), cover. Episode 4 final render (run 79) is with the owner: when told it finished, `node scripts/dual-export.mjs <mp4> reverse-lie-1`, QA, cover.
 
+## EPISODE 6 CORRECTION PASS DONE (30 Nov, newest): guards pass (0 framing failures), new lines voiced, soundtrack rebuilt (125 s), flashbacks + call-centre waves + chair/headset added, 540p preview requested. Next: owner inspects the preview, one correction pass, then the final render. Never poll.
+
 ## PENGURUCKUS ENGINE STANDARD IN (30 Nov, newest): cleanLook episodes get the 0:00 signature, always-on life, shockLines ban and three framing guards automatically. Episode 6 currently FAILS the guards (see `npm run e4-pace -- weight-of-words`): next step is its correction pass (badge scale/lift, camera distances, foreground blockers), then a new preview. Never poll.
 
 ## EPISODE 6 STEP 2 BUILT (30 Nov, newest): VO locked (112.7 s), five baked vignettes, storyboard `stories/weight-of-words.ts`, MyInstants pack, preflight PASS, 540p preview requested. Next: owner inspects the preview (frame by frame), one correction pass, then the final render. Never poll.

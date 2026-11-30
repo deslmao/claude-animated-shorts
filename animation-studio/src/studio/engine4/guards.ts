@@ -14,7 +14,7 @@ type V3 = [number, number, number];
 const ROOM_OF: Record<string, { x0: number; x1: number; z0: number; z1: number }> = { e4Porch: PORCH_ROOM, e4BusStop: BUSSTOP_ROOM, e4CallCenter: CALLCENTER_ROOM, e4Balcony: BALCONY_ROOM, e4Bakery: BAKERY_ROOM };
 const ASPECT = 9 / 16, SAFE_X = 0.96, SAFE_TOP = 0.94, SAFE_BOTTOM = -0.9;
 const KID = /^(leo|tom|kid|sam|tia|mia|dex)/i;
-const crownOf = (who: string, cast: string) => (KID.test(who) || KID.test(cast) ? 1.3 : 1.65);
+const crownOf = (who: string, cast: string) => (KID.test(who) || KID.test(cast) ? 1.3 : 1.8);   // measured on rendered stills: an adult card's crown (bun included) is about 1.8 m
 const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const norm = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
@@ -33,7 +33,7 @@ export const cleanLookGuards = (sb: Storyboard, film: { shots: { a: number; b: n
     const room = ROOM_OF[s.set];
     for (let f = fs.a; f < fs.b; f += 5) {
       const tt = (f - fs.a) / FPS, c = runKeys(fs.keys, f) as unknown as Cam, b = basis(c);
-      const actors = s.actors.map((a) => { const p = actorPos(s.set, a, tt), h = crownOf(a.who, String(sb.cast[a.who] ?? "")); return { who: a.who, p, h, head: [p[0], p[1] + h, p[2]] as V3, mid: [p[0], p[1] + h * 0.55, p[2]] as V3 }; });
+      const actors = s.actors.map((a) => { const p = actorPos(s.set, a, tt), h = (a as { mode?: string }).mode === "sit" ? 1.15 : crownOf(a.who, String(sb.cast[a.who] ?? "")); return { who: a.who, p, h, head: [p[0], p[1] + h, p[2]] as V3, mid: [p[0], p[1] + h * 0.55, p[2]] as V3 }; });
       // 2a. camera against a character
       for (const a of actors) { const d = Math.hypot(...sub(c.pos, a.mid)); if (d < 0.9) flag("clear", `the camera is ${d.toFixed(2)} m from ${a.who}'s torso (a blind zoom into the body; keep at least 0.9 m)`); }
       // 2b. camera against / staring into a wall
@@ -54,7 +54,7 @@ export const cleanLookGuards = (sb: Storyboard, film: { shots: { a: number; b: n
         const t0 = Math.min(...((q.steps ?? []) as { t?: number }[]).map((x) => x.t ?? 0), 0);
         if (tt < t0) continue;
         const who = actors.find((a) => a.who === q.hover!.who); if (!who) continue;
-        const sc = (q.scale ?? 1), centre: V3 = [who.p[0], who.p[1] + who.h + (q.hover.lift ?? 0.3), who.p[2]], pr = project(c, b, centre);
+        const sc = (q.scale ?? 1), c0: V3 = [who.p[0], who.p[1] + who.h + (q.hover.lift ?? 0.3), who.p[2]], tc = norm(sub(c.pos, c0)), centre: V3 = [c0[0] + tc[0] * 0.35, c0[1] + tc[1] * 0.35, c0[2] + tc[2] * 0.35] /* Lane 4 pulls it 0.35 m toward the camera */, pr = project(c, b, centre);
         if (!pr) { flag("badge", `${q.hover.who}'s badge is behind the camera`); continue; }
         const hw = (0.45 * sc) / (pr.z * b.tanH * ASPECT), hh = (0.094 * sc) / (pr.z * b.tanH);
         if (Math.abs(pr.x) + hw > SAFE_X || pr.y + hh > SAFE_TOP || pr.y - hh < SAFE_BOTTOM) flag("badge", `${q.hover.who}'s badge (${q.variant}) clips the safe frame (centre ${pr.x.toFixed(2)}, ${pr.y.toFixed(2)}, half size ${hw.toFixed(2)} x ${hh.toFixed(2)})`);

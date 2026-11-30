@@ -315,6 +315,12 @@ export const tagSignRig = (a: At): PropRig => {
   return { root, update: (st) => { const s = st.step ?? 0, t = st.track?.t ?? 0; root.visible = s > 0; if (st.target) root.position.set(st.target[0], st.target[1] + (st.hover?.lift ?? -1.4), st.target[2]); faceCam(root, st.camPos); { const yaw = root.rotation.y, side = (st.hover?.side ?? 1) * 0.25; root.position.x += Math.cos(yaw) * side; root.position.z += -Math.sin(yaw) * side; } plane.rotation.z = 0.25 * Math.sin(t * 2.2); plane.scale.setScalar(Math.max(0.001, easeSnap(Math.min(1, s)))); } };
 };
 export const freezeTintRig = (a: At, variant?: string): PropRig => {
+  if (variant === "memory") {   // Episode 6 flashback grade: a warm sepia wash with a soft dark vignette, full frame, in front of the lens
+    const root = new THREE.Group(); root.visible = false;
+    const tex = mkTex("memveil1", 256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 60, 128, 128, 182); gr.addColorStop(0, "rgba(214,160,92,0.10)"); gr.addColorStop(0.55, "rgba(120,78,40,0.26)"); gr.addColorStop(1, "rgba(24,14,8,0.78)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, depthTest: false, toneMapped: false }), plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); plane.renderOrder = 5; root.add(plane);
+    return { root, update: (st) => { const s = st.step ?? 0; root.visible = s > 0; mat.opacity = Math.min(1, s / 0.25); } };
+  }
   const cols = (variant ?? "blue").split(">").map((c) => (c === "purple" ? "#7a3dff" : c === "white" ? "#ffffff" : "#3a86ff")), alpha = (c: string) => (c === "#ffffff" ? 0.0 : 0.3);
   void a; const root = new THREE.Group(); root.visible = false;
   const mat = new THREE.MeshBasicMaterial({ color: cols[0], transparent: true, opacity: 0, depthWrite: false, depthTest: false, toneMapped: false }), plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); plane.renderOrder = 5; root.add(plane);
@@ -382,6 +388,46 @@ export const drippingRig = (a: At): PropRig => {
     if (st.target) root.position.set(st.target[0], st.target[1], st.target[2]);
     const yaw = Math.atan2(st.camPos.x - root.position.x, st.camPos.z - root.position.z), rx = Math.cos(yaw), rz = -Math.sin(yaw), R = st.hover?.r ?? 0.2;
     drops.forEach((d, i) => { const u = (t * 0.9 + i * 0.37) % 1, off = (((i * 5) % 9) / 8 - 0.5) * 2.1 * R; d.position.set(rx * off, 0.5 * R - u * (0.85 + (i % 3) * 0.15), rz * off); d.visible = true; });
+  } };
+};
+/** Episode 6: a call-centre headset worn on the head (hover on the head with part "head"): a charcoal headband over the crown, an ear cup on each side and a thin mic boom to the cheek; step 1 puts it on */
+export const headsetWornRig = (a: At): PropRig => {
+  const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
+  const tex = mkTex("headsetworn1", 256, 256, (g) => {
+    g.clearRect(0, 0, 256, 256); g.lineCap = "round"; g.lineJoin = "round";
+    const band = (w: number, c: string) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(128, 132, 92, Math.PI * 1.04, Math.PI * 1.96); g.stroke(); };
+    band(22, "#15151c"); band(12, "#3a3d4c");
+    for (const sx of [-1, 1]) { g.fillStyle = "#15151c"; g.beginPath(); g.roundRect(128 + sx * 96 - 15, 112, 30, 52, 11); g.fill(); g.fillStyle = "#4a4e60"; g.beginPath(); g.roundRect(128 + sx * 96 - 9, 120, 18, 36, 7); g.fill(); }
+    g.strokeStyle = "#15151c"; g.lineWidth = 6; g.beginPath(); g.moveTo(128 + 96, 160); g.quadraticCurveTo(128 + 98, 206, 128 + 52, 214); g.stroke(); g.fillStyle = "#15151c"; g.beginPath(); g.ellipse(128 + 48, 214, 11, 8, 0, 0, 6.3); g.fill(); g.fillStyle = "#d8302a"; g.beginPath(); g.arc(128 + 48, 214, 3.4, 0, 6.3); g.fill();
+  });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })); plane.renderOrder = 6; pivot.add(plane);
+  return { root, update: (st) => {
+    const s = st.step ?? 0; root.visible = s > 0; if (st.target) root.position.set(st.target[0], st.target[1], st.target[2]);
+    faceCam(root, st.camPos); const R = st.hover?.r ?? 0.2, k = (R / 0.2) * 0.9 * easeSnap(Math.min(1, s)), fx = st.camPos.x - root.position.x, fz = st.camPos.z - root.position.z, fl = Math.hypot(fx, fz) || 1;
+    root.position.x += (fx / fl) * 0.07; root.position.z += (fz / fl) * 0.07; pivot.scale.setScalar(Math.max(0.001, k));
+  } };
+};
+/** Episode 6: jagged red sound-wave pulses bursting out of a headset earcup (hover on the head with part "head"; each step is one shout: the burst scales out and fades) */
+export const soundWavesRig = (a: At): PropRig => {
+  const root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
+  const tex = mkTex("soundwaves1", 256, 256, (g) => {
+    g.clearRect(0, 0, 256, 256); g.lineCap = "round"; g.lineJoin = "round";
+    for (const [r, w] of [[52, 14], [88, 12], [122, 10]] as [number, number][]) {
+      for (const [col, lw] of [["#1a0508", w + 8], ["#e0262c", w]] as [string, number][]) {
+        g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
+        for (let i = 0; i <= 14; i++) { const ang = -0.9 + (1.8 * i) / 14, rr = r + (i % 2 ? 9 : -9); const x = 30 + Math.cos(ang) * rr, y = 128 + Math.sin(ang) * rr; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+        g.stroke();
+      }
+    }
+  });
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }), plane = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), mat); plane.renderOrder = 10; pivot.add(plane);
+  return { root, update: (st) => {
+    const s = st.step ?? 0, frac = s - Math.floor(s + 1e-6); root.visible = s > 0.02 && frac > 1e-3;   // a burst only while a shout step is gliding in
+    if (st.target) root.position.set(st.target[0], st.target[1], st.target[2]);
+    faceCam(root, st.camPos);
+    const r = st.hover?.r ?? 0.2, yaw = root.rotation.y, side = st.hover?.side ?? 1, e = r * 0.95, rx = Math.cos(yaw), rz = -Math.sin(yaw);
+    root.position.x += rx * side * e; root.position.z += rz * side * e; root.position.y -= 0.02;
+    pivot.scale.set(Math.max(0.001, 0.55 + 0.7 * frac) * (side < 0 ? -1 : 1), Math.max(0.001, 0.55 + 0.7 * frac), 1); mat.opacity = Math.max(0, 1 - 0.7 * frac);
   } };
 };
 /** the tied laces: a red bow-knot between a pair of shoes, drawn at the shoes (hover with a lift of about minus the crown height) */

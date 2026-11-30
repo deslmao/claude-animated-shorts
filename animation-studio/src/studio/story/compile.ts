@@ -523,7 +523,7 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
         const vals = String(q.variant).split(">").map((v) => Number(v.replace(/^W/, "")));
         (q.steps ?? []).forEach((st, i) => { const w = vals[Math.min(i, vals.length - 1)], t = (st as { t?: number }).t ?? 0; autoSlump.push({ t, to: Math.min(1.2, (w / 340) * 1.1), dur: 0.9 }); if (i > 0 && t > 0) autoPops.push(t); });
       }
-      const wkeys: SlumpKey[] | undefined = cl ? [...(a.weightSlump ?? []), ...autoSlump] : undefined, popEv = cl ? [...(a.impactPop ?? []).map((x) => x.t ?? 0), ...autoPops] : [];
+      const wkeys: SlumpKey[] | undefined = cl ? [...autoSlump, ...(a.weightSlump ?? [])] : undefined, popEv = cl ? [...(a.impactPop ?? []).map((x) => x.t ?? 0), ...autoPops] : [];
       // the acting at shot time tq (pure): base act + beats, held item, idle life, talking, nods / shakes, reach, drive,
       // body motion. Used for now and, for gesture easing, for the frames just before
       const actingAt = (tq: number) => {

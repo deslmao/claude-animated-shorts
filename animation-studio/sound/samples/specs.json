@@ -745,6 +745,24 @@
    "s": 1.0,
    "level": -10,
    "p": "Glass ice crystals tinkling and settling, delicate, no music"
+  },
+  "el_caller_shout1": {
+   "s": 1.9,
+   "level": -9,
+   "stereo": false,
+   "p": "An angry caller shouting 'I want a refund, right now!' muffled and tinny through a call-centre headset"
+  },
+  "el_caller_shout2": {
+   "s": 3.5,
+   "level": -9,
+   "stereo": false,
+   "p": "An angry caller yelling 'This is unacceptable, put me through to your manager!' muffled and tinny through a headset"
+  },
+  "el_caller_shout3": {
+   "s": 2.0,
+   "level": -9,
+   "stereo": false,
+   "p": "An enraged caller yelling 'Are you even listening to me?!' muffled and tinny through a headset"
   }
  },
  "bed": {

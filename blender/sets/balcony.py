@@ -28,7 +28,7 @@ box("planter", (-1.1, 1.08, Z0 + 0.0), (0.9, 0.2, 0.22), "pot", 0.01)
 for k in range(9): ball(f"fl{k}", (-1.45 + k * 0.1, 1.28 + (k % 2) * 0.06, Z0 + 0.0 + (k % 3 - 1) * 0.04), 0.07, "leaf" if k % 3 == 0 else ("flower" if k % 3 == 1 else "flower2"), (1, 1.1, 1), 10)
 # two folding chairs and a small round table with a chipped mug (a quiet echo of the porch)
 seg("tabletop", (0.9, 0.62, -0.5), (0.9, 0.64, -0.5), 0.3, 0.3, "table", 28); seg("tablepost", (0.9, 0.0, -0.5), (0.9, 0.62, -0.5), 0.02, 0.02, "iron", 8); seg("tablebase", (0.9, 0.0, -0.5), (0.9, 0.03, -0.5), 0.17, 0.15, "iron", 20)
-seg("cup", (0.95, 0.645, -0.5), (0.95, 0.745, -0.5), 0.045, 0.048, "mugb", 22); box("cupchip", (0.95, 0.742, -0.455), (0.024, 0.02, 0.012), "chip", 0.002)
+seg("cup", (1.13, 0.645, -0.62), (1.13, 0.745, -0.62), 0.045, 0.048, "mugb", 22); box("cupchip", (1.13, 0.742, -0.575), (0.024, 0.02, 0.012), "chip", 0.002)   # off to the table edge so the notebook flat-lay (0.9, -0.5) is clear
 def chair(nm, x, z, ry):
     box(nm + "seat", (x, 0.42, z), (0.42, 0.03, 0.42), "chair", 0.006, roty=ry); box(nm + "back", (x - math.sin(ry) * 0.2, 0.7, z - math.cos(ry) * 0.2), (0.42, 0.45, 0.03), "chair", 0.006, roty=ry)
     for i, (dx, dz) in enumerate(((-0.18, -0.18), (0.18, -0.18), (-0.18, 0.18), (0.18, 0.18))): box(f"{nm}l{i}", (x + dx, 0.2, z + dz), (0.03, 0.4, 0.03), "iron", 0.003)

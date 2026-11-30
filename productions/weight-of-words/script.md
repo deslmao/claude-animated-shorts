@@ -5,6 +5,8 @@ OPENING QUESTION: In a world where every mean word said to you adds ten pounds, 
 PAYOFF: The weight on Mom is 340 lbs of other people's mean words (and Leo's one snap). Only a kind word she truly believes removes ten pounds, so Leo proves it: his pocket notebook holds 34 dated, true things she did for him. She believes every one, the badge counts down 340 to 0, and the chipped mug lifts like it weighs nothing.
 
 Hook type: 4 (contradiction / literal question) paired with 2 (visual anomaly: Mom straining at a mug that will not leave the table under a bold `280 lbs` badge). 0.45 s blur-in + a sharp low thud.
+Status (30 Nov, owner upgrade, 125 s): L13b/L13c added (Leo/Mom exchange before the silence drop), L14 now "Three hundred pounds. Twenty of it... was mine.", the call-centre shouts tick 310/320/330 with red sound waves out of the headset earcup and Mom says "I understand, sir. Thank you for calling." (330 -> 340), L23 cuts from the notebook flat-lay into two flashbacks (the dim table, the rainy bus stop), and Leo apologises ("I'm sorry for calling you slow, Mom... you're the best mom I could ever ask for.") after "You... wrote that down?".
+
 Status: **Step 1 script APPROVED (30 Nov, with the L14 and L23 tweaks). Step 2: VO locked, vignettes baked, storyboard built, 540p preview requested.**
 Length (locked VO): 1:52.7 (3381 frames; the narration runs at about 2.9 words/s, faster than the 2:08 plan; Act 2 starts at 1:02.7, Cry enters then). Target was 2:08 (about 330 words, 20 lines; Act 1 0:00-1:05, Act 2 1:05-1:44, Act 3 1:44-2:08).
 Engine: `engine: 4`, `engine45: true`, `cleanLook: true`. **Zero villains, no Dex.** Voices: Leo (`leo`, narrator and in-scene), Mom (`animMom`), Tom (`animTom`), Mrs. Lee the baker (`animMrsLee`). The callers on Mom's headset are never heard clearly: a muffled, unintelligible shouting bed (SFX only, no words).
@@ -25,7 +27,9 @@ Engine: `engine: 4`, `engine45: true`, `cleanLook: true`. **Zero villains, no De
 | 11 | Narrator (Leo) | The scale didn't move. Fake kindness weighs nothing. I wrote that in my notebook, like everything else. | 0:51.0 | Bakery (notebook planted) |
 | 12 | Narrator (Leo) | Then I ran late, and Mom was standing there, so slowly. I snapped. | 0:57.5 | Porch |
 | 13 | Leo | Why are you always so slow? | 1:01.0 | Porch |
-| 14 | Narrator (Leo) | Two hundred ninety pounds. Ten pounds. From me. | 1:03.0 | Porch (badge ticks) |
+| 13b | Mom (animMom) | I'm sorry, honey... I'm trying my best. | 0:57.5 | Porch (badge W290) |
+| 13c | Leo | Just shut up, Mom. | 1:00.5 | Porch (badge ticks 290 -> 300, low thud; Leo walks away) |
+| 14 | Narrator (Leo) | Three hundred pounds. Twenty of it... was mine. | 1:03.0 | Porch (badge W300) |
 | *music: 0.7 s of dead silence, then Cry* | | | 1:05.0 | |
 | 15 | Narrator (Leo) | That night she didn't come home. So I took her dinner to her second job. | 1:05.7 | Late-Night Call Center |
 | 16 | Narrator (Leo) | A call center. One cubicle, one headset, and a stranger shouting in her ear. | 1:11.5 | Call center (through the glass partition) |

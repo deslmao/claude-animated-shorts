@@ -48,6 +48,10 @@ tell it. `npm run short` fails without it. The owner approves `productions/<id>/
 - **Step 1 check:** the top of `script.md` states `OPENING QUESTION:` and `PAYOFF:` in words, and every beat is checked to build
   toward answering that exact question, before any audio is locked.
 
+### Flashback rule (owner, 30 Nov 2026, permanent, every new episode)
+- Whenever a character recalls a specific past memory (a dated diary entry, "remember when..."), **cut to a brief visual flashback** of that memory (1.5-3 s, a soft sepia wash with a vignette: `freezeTint` variant `memory`) instead of holding on a close-up of the speaker's mouth. The narration keeps playing over it; a readable `flatLay` of the written source may lead into the flashback. Never park the camera on a talking mouth while the words describe something that can be shown.
+- Reuse a baked vignette for the flashback when the memory belongs there (a rainy bus stop for a night in the rain); no new set is needed for a 2 s memory.
+
 ### Strict 1-to-1 literal action rule (owner, 28 Nov 2026, permanent, every new episode)
 - **No generic placeholders.** Every VO line that mentions a physical action, prop or posture must show that exact action and
   prop on screen. Never substitute a generic hallway-standing or walking shot.

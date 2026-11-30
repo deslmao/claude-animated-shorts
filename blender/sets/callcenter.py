@@ -33,7 +33,7 @@ arc("hsband", [(CX + 0.62, 0.78, CZ - 0.12), (CX + 0.62, 0.94, CZ - 0.12), (CX +
 box("slips", (CX - 0.7, 0.763, CZ - 0.2), (0.42, 0.012, 0.32), "slips", 0.001, roty=math.radians(-8))            # the red complaint slips (flat-lay, readable)
 seg("lampbase", (CX + 0.85, 0.76, CZ - 0.5), (CX + 0.85, 0.79, CZ - 0.5), 0.07, 0.07, "metal", 16); seg("lampneck", (CX + 0.85, 0.79, CZ - 0.5), (CX + 0.78, 1.05, CZ - 0.5), 0.01, 0.01, "metal", 8); seg("lampsh", (CX + 0.78, 1.0, CZ - 0.5), (CX + 0.7, 1.08, CZ - 0.5), 0.1, 0.05, "lampshade", 20); ball("lampb", (CX + 0.74, 1.04, CZ - 0.5), 0.03, "lampbulb", n=12)
 seg("mug", (CX + 0.35, 0.76, CZ - 0.2), (CX + 0.35, 0.85, CZ - 0.2), 0.04, 0.042, "mugc", 20)
-box("chseat", (CX + 0.05, 0.47, CZ + 0.45), (0.5, 0.07, 0.5), "chair", 0.02); box("chback", (CX + 0.05, 0.85, CZ + 0.7), (0.48, 0.55, 0.06), "chair", 0.02); seg("chpost", (CX + 0.05, 0.1, CZ + 0.45), (CX + 0.05, 0.44, CZ + 0.45), 0.03, 0.03, "metal", 8)
+box("chseat", (CX + 0.05, 0.47, CZ + 0.45), (0.5, 0.07, 0.5), "chair", 0.02); box("chback", (CX + 0.05, 0.85, CZ + 0.2), (0.48, 0.55, 0.06), "chair", 0.02); seg("chpost", (CX + 0.05, 0.1, CZ + 0.45), (CX + 0.05, 0.44, CZ + 0.45), 0.03, 0.03, "metal", 8)
 for k in range(5): a = k * 1.2566; seg(f"chleg{k}", (CX + 0.05, 0.08, CZ + 0.45), (CX + 0.05 + 0.26 * math.cos(a), 0.03, CZ + 0.45 + 0.26 * math.sin(a)), 0.02, 0.015, "metal", 6)
 box("clock", (X1 - 0.07, 2.2, 0.2), (0.02, 0.3, 0.3), "clock", 0.001)
 # more cubicles beyond (dark, for depth), a water cooler, a plant
