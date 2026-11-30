@@ -13,6 +13,8 @@ no pull requests.
 
 ## EPISODE 5 (time-freeze-1), PREVIEW 1 REQUESTED (29 Nov, newest): script locked (144.0 s), voices generated (never regenerate), sets/props/engine 4.5 additions built, preflight PASS, 540p preview requested (render-request.json); waiting for the owner to upload the preview (never poll). Then corrections, final 1080p render, dual export (scripts/dual-export.mjs), QA, PUBLISHING.md (not written), cover. Episode 4 final render (run 79) is with the owner: when told it finished, `node scripts/dual-export.mjs <mp4> reverse-lie-1`, QA, cover.
 
+## EPISODE 6 PHASE 1 SCRIPT WRITTEN (30 Nov, newest): `productions/weight-of-words/script.md` awaits the owner's approval; then Step 2 (the other 4 vignettes, voices, storyboard). No audio or render yet.
+
 ## EPISODE 6 VIGNETTE 1 BUILT (29 Nov, newest): Corner Bakery Counter baked in Blender (`blender/sets/bakery_counter.py`, set `e4Bakery`, still in `productions/weight-of-words/vignettes/`). Waiting for the owner to confirm the realism before the other 4 vignettes and the final script. New rule: no recycled sets, Blender-baked only (CLAUDE.md). No audio or render requested.
 
 ## ENGINE 4.5 CLEAN LOOK READY (29 Nov, newest): every new episode from Episode 6 sets `cleanLook: true` (+ `engine45: true`); shot helpers `engine4/shots.ts`; rules in CLAUDE.md. Ep1-5 unchanged. No render requested for it.
