@@ -241,7 +241,7 @@ const transitionClear = (sb: Storyboard, i: number, a: number, b: number): [numb
  *  Problems become errors (warnings for the foreground size); returned entries start with "!" for the framing table */
 /** gestures whose hand IS the action (a crop at the side of the frame hides what the character is doing) */
 export const SNAP = 0.22;
-const ACTION_GESTURES = ["tickle", "tickleSelf", "operate", "point", "pointUp", "wave", "raiseHand", "cheer", "thumbsUp", "stop", "hold", "facepalm", "scratchHead", "coverMouth", "offer", "write", "grab", "block"];
+const ACTION_GESTURES = ["tickle", "tickleSelf", "operate", "point", "pointUp", "wave", "raiseHand", "cheer", "thumbsUp", "stop", "hold", "facepalm", "scratchHead", "coverMouth", "offer", "write", "grab", "block", "warn", "greet", "shockArmsOut", "handoff", "holdProp"];
 /** gestures that reach a `reach` target: the hand must actually get there */
 const REACHING = ["tickle", "offer", "write", "grab", "block"];
 const staging = (film: ReturnType<typeof compile>, sb: Storyboard, i: number, a: number, b: number, subjAt: (f: number) => { who: string[]; detail: boolean }, over: string | undefined, errors: string[], warnings: string[]) => {

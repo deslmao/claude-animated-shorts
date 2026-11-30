@@ -48,6 +48,35 @@ tell it. `npm run short` fails without it. The owner approves `productions/<id>/
 - **Step 1 check:** the top of `script.md` states `OPENING QUESTION:` and `PAYOFF:` in words, and every beat is checked to build
   toward answering that exact question, before any audio is locked.
 
+### High-density SFX architecture (owner, 30 Nov 2026, permanent, every new episode from Episode 7; reference: PenguRuckus's "Candy Line" and our own Episode 1, which were far louder than Episodes 4-6)
+- **Target density: one SFX every 2-3 seconds** (about 45-60+ across a 2-minute Short). `npm run preflight` and `npm run e4-pace` print `sfx:` / `sfx density:` for every clean-look episode and **warn** below 35 cues (scaled down for shorter films) or when any gap between cues is longer than 4 s. The only exempt gap is the intentional dead-silence window of a `silenceDrop` music switch. (`engine4/density.ts`; the cue sheet `audio/Short-<id>.cues.md` is the proof.)
+- **Layer a micro-SFX on every visual beat:**
+  - `0:00`: the blur-in whoosh-thud (automatic, `el_hit_sub`).
+  - A crisp **`pop`** whenever a prop, badge, text note or character enters the frame (for example a `pop` at 0:03).
+  - A **`whoosh`** on every fast camera cut, transition and moving object (for example a `whoosh` at 0:12).
+  - A **magic / rule-trigger SFX** every time the world rule activates (a statue forms, time freezes, the weight ticks up).
+  - **Literal prop foley** on every physical action: crunch, footsteps, paper rustle, door click, thud, splash, coin jingle, sniff.
+- **Clue callback SFX.** Give each key mystery clue ONE signature sound (a cash-register *ka-ching*, a glint *sparkle ding*, a metal *stamp*, a *splash*) and use the **exact same cue name** when the clue is planted in Act 1 and when it pays off in Act 3, so the ear connects the dots before the eye does. List each clue's sound in `script.md` next to its plant and payoff beats.
+- **MyInstants policy.** Pull freely from `myinstants.com` (vine boom, goofy cartoon running, cartoon slip, record scratch and so on, via `npm run myinstants -- add`) to pack comedic energy into **Act 1 (`0:00-0:35`)** and any funny beat. In serious or eerie Act 2/3 moments switch to 100 % literal foley, dramatic stings and the clue callbacks, so the tension never breaks (the sound planner already refuses any `mi:` cue after a `silenceDrop`).
+
+### How we explain things on screen (owner, 30 Nov 2026, permanent, every new episode from Episode 7)
+Never pause to lecture the viewer. Every rule and every clue follows **Cause -> Concrete Prop -> Payoff**.
+- **1:1 literal visual sync on every beat.** Never park the camera on a standing character while the VO explains something; cut straight to the literal subject. "Trees are lollipops" = a low-angle shot of a giant lollipop. "Thin orange slices" = an extreme close-up of sliced carrots on a plate. "The king hadn't come yet" = a shot of the empty throne (it sets up the twist visually). "All the same height" = a low-angle shot straight down a row of identical statues.
+- **Background framing tells the story.** Keep the world's threat, rule or key landmark visible **in the background** (gingerbread statues framed right outside the window during a quiet indoor scene), so the stakes are always on screen.
+- **Hard colour coding.** Give every location, or each side of a conflict, an unmistakable palette (pink and pastel against green and wood) so the viewer knows where they are in a 0.5 s cut without a title card. `CLEAN_KITS` carries one palette per set.
+- **Hide Chekhov's guns as normal chores.** Plant 2-3 mystery clues casually inside the Act 1 daily routine and cut to a **readable flat-lay of the proof** (a hand-drawn note, a dated notebook page, a sign) instead of narrating the information.
+- **2-second callback flashback at the climax.** The instant the protagonist solves the mystery, flash back for 1.5-2 s to the exact Act 1 clue shot (the same framing, with the clue's signature SFX), so the viewer's brain connects the dots immediately. This is the Flashback rule below applied to the solve.
+
+### Arm and hand poses (owner, 30 Nov 2026, permanent; character rig `characters/figure.ts`, `Gesture`)
+Characters rarely stand empty-handed with the arms glued to their sides. Use these six reusable poses on the key beats (`preflight` and `e4-pace` warn when more than half of the actor-shots are empty-handed; test clip `poses-test`):
+1. **`point` / `present`:** one arm extended straight toward a prop, clue or threat, OR (`raiseHand`, `pointUp`) one arm raised high holding a key object (the king pointing at the statue while he lies; Olive raising the red gumdrop and shouting "Stop, it's just food!"). One raised or extended arm directs the viewer's eye.
+2. **`holdProp`:** both hands grip the prop in front of the chest (a mug, a tool, a note, a cart handle), so props never float near a character. Set `hold: "<item>"` too.
+3. **`warn`:** one arm straight up, shaking, during a warning or plea (sick Dad raising one arm from the bed: "Never get it wet").
+4. **`greet`** (or `wave`): one arm in a high slow wave, for example through a window: friendliness with no dialogue.
+5. **`shockArmsOut`:** both arms thrown wide and up, trembling, in a fall, a jump-scare or a sudden shock.
+6. **`handoff`:** one arm stretched across the counter, palm up (with `hold: "<item>"` the item travels with the hand), for a trade, a payment or a give-and-take; give the other character the same pose to meet it.
+A seated actor keeps the seated arms: stand the character up for a gesture (Episode 6: Mom stands to raise the mug).
+
 ### Flashback rule (owner, 30 Nov 2026, permanent, every new episode)
 - Whenever a character recalls a specific past memory (a dated diary entry, "remember when..."), **cut to a brief visual flashback** of that memory (1.5-3 s, a soft sepia wash with a vignette: `freezeTint` variant `memory`) instead of holding on a close-up of the speaker's mouth. The narration keeps playing over it; a readable `flatLay` of the written source may lead into the flashback. Never park the camera on a talking mouth while the words describe something that can be shown.
 - Reuse a baked vignette for the flashback when the memory belongs there (a rainy bus stop for a night in the rain); no new set is needed for a 2 s memory.

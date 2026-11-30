@@ -16,6 +16,7 @@ import { validate } from "../src/studio/story/validate";
 import { compile } from "../src/studio/story/compile";
 import { cameraClearance } from "../src/studio/story/clearance";
 import { cleanLookGuards } from "../src/studio/engine4/guards";
+import { sfxDensity, poseVariety } from "../src/studio/engine4/density";
 import { soundtrackFingerprint, SoundtrackInfo, SOUNDTRACK_ENGINE } from "../src/studio/story/fingerprint";
 
 const proc = globalThis as unknown as { process: { argv: string[]; exit(n: number): never } };
@@ -52,6 +53,7 @@ if (fs.existsSync(AUDIO)) {
   else if (!Number.isFinite(d)) notes.push("ffprobe not available: audio length checked via the fingerprint file only");
 }
 for (const w of r.warnings) notes.push(`warning: ${w}`);
+if (sb.cleanLook) { const d = sfxDensity(film as never, sb); notes.push(`sfx: ${d.count} cues in ${d.seconds.toFixed(0)} s (one every ${d.every.toFixed(1)} s)`); for (const w of [...d.warnings, ...poseVariety(sb).warnings]) notes.push(`warning: ${w}`); }   // Engine 4.5 high-density SFX and acting-pose checks (warnings)
 console.log(`preflight ${comp}: ${problems.length ? "FAIL" : "PASS"}  (${film.total} frames = ${secs.toFixed(2)} s, ${sb.shots.length} shots, ${tm.lines.length} narration lines)`);
 for (const p of problems) console.log(`  FAIL  ${p}`);
 for (const n of notes) console.log(`  note  ${n}`);
