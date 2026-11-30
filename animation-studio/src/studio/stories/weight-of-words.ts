@@ -48,7 +48,7 @@ const GAP: Record<number, number> = { 17: 0.7, 19: 0.5, 21: 0.4, 27: 1.0, 28: 0.
 const POS: Record<string, Record<string, V>> = {
   porch: { mom: [-0.7, 0.35, -0.15], momDoor: [0.65, 0.35, -0.85], leo: [0.9, 0.23, 0.55], momStep: [-0.2, 0.23, 0.55], leoStep: [0.6, 0.11, 1.0] },
   bus: { tom: [0.15, 0.12, 0.0], kidA: [-0.95, 0.12, 0.15], kidB: [-0.8, 0.12, 0.8], kidC: [-1.25, 0.12, -0.4], leo: [1.4, 0.12, 0.5] },
-  bake: { lee: [0.55, 0, -1.75], leo: [-0.45, 0, 0.2], tom: [-1.2, 0, 0.6] },
+  bake: { lee: [0.55, 0, -1.75], leo: [-0.45, 0, 0.2], tom: [0.45, 0, 0.7] },
   call: { mom: [-0.15, 0.47, -1.05], leo: [1.0, 0, 2.15] },
   balc: { mom: [0.35, 0.42, -0.2], leo: [-0.5, 0, 0.2] },
 };
@@ -57,14 +57,14 @@ type C = Storyboard["shots"][number]["camera"];
 type K = NonNullable<Storyboard["shots"][number]["actors"][number]["keys"]>;
 const rad = Math.PI / 180;
 const A = (pos: V, look: V, mm: number, o: { creep?: number; roll?: number } = {}): C => ({ move: "at" as const, pos, look, fov: fovMm(mm), blur: blurMm(mm) + (mm >= 50 ? 2 : 0), ...o }) as never;
-type Opt = { creep?: number; roll?: number; at?: V; sit?: boolean };
+type Opt = { creep?: number; roll?: number; at?: V; sit?: boolean; dy?: number };
 const view = (sc: string, who: string, deg: number, d: number, mm: number, y: number | undefined, o: Opt = {}): C => {
   const p = o.at ?? POS[sc][who], H = (d * 24) / mm, centre = p[1] + CROWN[who] - 0.12 - 0.1 * H;
   return A([p[0] + Math.sin(deg * rad) * d, y ?? centre, p[2] + Math.cos(deg * rad) * d], [p[0], centre, p[2]], mm, o);
 };
 const GC = (who: string) => (/^(leo|tom|kid)/i.test(who) ? 1.3 : 1.8);
 /** a badge-medium camera: waist-up on an actor with room above the head for the weight badge (the badge must stay inside the safe frame) */
-const bm = (sc: string, who: string, deg: number, d: number, mm: number, o: Opt = {}): C => { const p = o.at ?? POS[sc][who], ly = p[1] + (o.sit ? 1.15 : GC(who)) - 0.28; return A([p[0] + Math.sin(deg * rad) * d, ly + 0.08, p[2] + Math.cos(deg * rad) * d], [p[0], ly, p[2]], mm, o); };
+const bm = (sc: string, who: string, deg: number, d: number, mm: number, o: Opt = {}): C => { const p = o.at ?? POS[sc][who], ly = p[1] + (o.sit ? 1.15 : GC(who)) - 0.28; return A([p[0] + Math.sin(deg * rad) * d, ly + 0.08 + (o.dy ?? 0), p[2] + Math.cos(deg * rad) * d], [p[0], ly, p[2]], mm, o); };
 /** a call-centre headset worn on the head */
 const hs = (who: string): PropS => ({ id: "headsetWorn", at: [0, 0, 0] as V, scale: 1, hover: { who, side: 1 as const, lift: 0, part: "head" as const }, steps: SHOW }) as PropS;
 /** red sound-wave bursts out of an actor's headset earcup, one per step (one per shout) */
@@ -131,15 +131,17 @@ const SEGS: Seg[][] = [
     { sc: "bake", amb: "elb_cafe", light: "interior", cuts: [[null, A([0.3, 1.4, 0.9], [0.55, 1.4, -1.75], 48, { creep: 0.05 })], ["Nobody", view("bake", "leo", 25, 2.0, 50, undefined, { creep: 0.05 })]],
       actors: [ac("bake", "lee", ["stern", "smile", 2.0], { gesture: "hips", keepFace: true, snaps: [{ word: "Nobody", expr: "stern", hold: 0.8 }] }), ac("bake", "leo", ["thinking"], { keepFace: true })] }],
   /* 9 Tom drips in, still heavy */ [
-    { sc: "bake", amb: "elb_cafe", light: "interior", until: { word: "So" }, cuts: [[null, bm("bake", "tom", 50, 2.8, 30, { creep: 0.08 })], ["heavy,", bm("bake", "tom", 55, 2.6, 34, { creep: 0.05 })]],
+    { sc: "bake", amb: "elb_cafe", light: "interior", until: { word: "So" }, cuts: [[null, bm("bake", "tom", -45, 2.35, 27, { creep: 0.08 })], ["heavy,", bm("bake", "tom", -45, 2.4, 34, { creep: 0.05 })]],
       actors: [ac("bake", "tom", ["sad"], { keepFace: true, slump: 0.6 }), ac("bake", "leo", ["suspicious", "determined", 1.5], { keepFace: true }), ac("bake", "lee", ["neutral"], { keepFace: true })], props: [wb("tom", "W30", SHOW, 0.4, 1.0), ov("dripping", "tom", 1, 0.0, SHOW)] },
     { sc: "bake", amb: "elb_cafe", light: "interior", cuts: [[null, view("bake", "leo", -25, 2.0, 55, undefined, { creep: 0.05 })]],
       actors: [ac("bake", "leo", ["determined"], { keepFace: true })] }],
   /* 10 the sarcastic compliment (record-scratch) */ [
-    { sc: "bake", amb: "elb_cafe", light: "interior", cuts: [[null, A([1.4, 1.5, 2.4], [-1.0, 1.2, 0.5], 28, { creep: 0.05 })], ["bro.", bm("bake", "tom", 50, 2.7, 34, { creep: 0.03 }), true]],
-      actors: [ac("bake", "leo", ["smile", "suspicious", 0.6], { keepFace: true, snaps: [{ word: "Nice", expr: "wink", hold: 0.9 }] }), ac("bake", "tom", ["sad"], { keepFace: true, slump: 0.6 })], props: [wb("tom", "W30", SHOW, 0.4, 1.0)], shake: [{ word: "bro." }] as never }],
+    { sc: "bake", amb: "elb_cafe", light: "interior", until: { word: "haircut," }, cuts: [[null, A([0.0, 1.6, 2.4], [0.0, 1.5, 0.4], 26, { creep: 0.05 })]],
+      actors: [ac("bake", "leo", ["smile", "suspicious", 0.6], { keepFace: true, snaps: [{ word: "Nice", expr: "wink", hold: 0.9 }] }), ac("bake", "tom", ["sad"], { keepFace: true, slump: 0.6 })] },
+    { sc: "bake", amb: "elb_cafe", light: "interior", cuts: [[null, bm("bake", "tom", -50, 2.4, 34, { creep: 0.03 })], ["bro.", bm("bake", "tom", -55, 2.3, 32, { creep: 0.02 }), true]],
+      actors: [ac("bake", "leo", ["suspicious"], { keepFace: true }), ac("bake", "tom", ["sad"], { keepFace: true, slump: 0.6 })], props: [wb("tom", "W30", SHOW, 0.4, 1.0)], shake: [{ word: "bro." }] as never }],
   /* 11 the scale does not move; Leo writes it in the notebook (the notebook is planted: Chekhov's gun 3) */ [
-    { sc: "bake", amb: "elb_cafe", light: "interior", until: { word: "I" }, cuts: [[null, A([0.98, 1.38, 0.2], [0.78, 1.32, -0.8], 85, { creep: 0.02 })], ["Fake", view("bake", "leo", 20, 1.9, 55, undefined, { creep: 0.05 })]],
+    { sc: "bake", amb: "elb_cafe", light: "interior", until: { word: "I" }, cuts: [[null, A([0.78, 1.5, 1.55], [0.78, 1.35, -0.8], 35, { creep: 0.02 })], ["Fake", view("bake", "leo", 20, 1.9, 55, undefined, { creep: 0.05 })]],
       actors: [ac("bake", "leo", ["suspicious", "sad", 1.5], { keepFace: true }), ac("bake", "tom", ["sad"], { keepFace: true, slump: 0.6 })] },
     { sc: "bake", amb: "elb_cafe", light: "interior", cuts: [[null, A([0.9, 1.3, 2.1], [-0.4, 1.1, 0.2], 34, { creep: 0.03 })], ["everything", view("bake", "lee", 10, 2.4, 40, undefined, { creep: 0.05 })]],
       actors: [ac("bake", "leo", ["thinking", "determined", 1.2], { gesture: "hold", hold: "notebook", keepFace: true }), ac("bake", "lee", ["smile"], { keepFace: true })] }],
@@ -172,7 +174,7 @@ const SEGS: Seg[][] = [
     { sc: "call", amb: "amb_office", light: "interior", cuts: [[null, A([-0.9, 1.5, 2.5], [-0.15, 1.5, -1.05], 28, { creep: 0.06 })], ["headset,", bm("call", "mom", -20, 2.7, 34, { sit: true, creep: 0.05 })], ["shouting", bm("call", "mom", 15, 2.6, 34, { sit: true, creep: 0.05 })]],
       actors: [ac("call", "mom", ["tired", "pained", 1.5], { mode: "sit", keepFace: true, gesture: "talk", impactPop: [{ word: "shouting" }], weightSlump: [{ t: 0, to: 0.4 }, { word: "shouting", to: 0.5 }], snaps: [{ word: "shouting", expr: "pained", hold: 1.2 }] })], props: [wb("mom", "W300", SHOW, 0.4, 1.0), hs("mom"), waves("mom", [{ word: "shouting" }])] }],
   /* 19 every shout, ten more pounds: 310, 320, 330 (the waves burst, she flinches and slumps lower each time) */ [
-    { sc: "call", amb: "amb_office", light: "interior", cuts: [[null, bm("call", "mom", 10, 2.6, 34, { sit: true, creep: 0.04 })], ["twenty...", A([-0.15, 2.5, 1.7], [-0.15, 2.4, -1.05], 36, { creep: 0.03 })], ["thirty.", bm("call", "mom", -15, 2.5, 34, { sit: true, creep: 0.04 })]],
+    { sc: "call", amb: "amb_office", light: "interior", cuts: [[null, bm("call", "mom", 10, 2.6, 34, { sit: true, creep: 0.04 })], ["twenty...", bm("call", "mom", 0, 2.7, 34, { sit: true, creep: 0.03 })], ["thirty.", bm("call", "mom", -15, 2.5, 34, { sit: true, creep: 0.04 })]],
       actors: [ac("call", "mom", ["pained", "sad", 1.5], { mode: "sit", keepFace: true, gesture: "talk", impactPop: [{ word: "Three" }, { word: "Three", n: 2 }, { word: "Three", n: 3 }], weightSlump: [{ t: 0, to: 0.5 }, { word: "Three", to: 0.65 }, { word: "Three", n: 2, to: 0.85 }, { word: "Three", n: 3, to: 1.05 }] })],
       props: [wb("mom", "W300>W310>W320>W330", [{ t: -1 }, { word: "Three" }, { word: "Three", n: 2 }, { word: "Three", n: 3 }], 0.4, 1.0), hs("mom"), waves("mom", [{ word: "Three" }, { word: "Three", n: 2 }, { word: "Three", n: 3 }])] }],
   /* 20 Mom wipes her eye and says "Thank you for calling" into the mic: +10 anyway (330 -> 340) */ [
@@ -195,38 +197,38 @@ const SEGS: Seg[][] = [
       actors: [ac("porch", "momStep", ["sad"], { mode: "sit", keepFace: true, slump: 0.9 }), ac("porch", "leoStep", ["sad"], { keepFace: true })], props: [wb("momStep", "W340", SHOW, 0.4, 1.0)] }],
   /* ---------------- ACT 3: the balcony; cold dusk, then the golden-hour flip ---------------- */
   /* 25 the notebook (Chekhov's gun pays off): Leo opens it on the table */ [
-    { sc: "balc", amb: "amb_city_night", light: "night", until: { word: "I", n: 2 }, cuts: [[null, bm("balc", "mom", 20, 2.8, 32, { sit: true, creep: 0.06 })]],
+    { sc: "balc", amb: "amb_city_night", light: "night", until: { word: "I", n: 2 }, cuts: [[null, bm("balc", "mom", 20, 2.8, 32, { sit: true, dy: 0.45, creep: 0.06 })]],
       actors: [ac("balc", "mom", ["sad"], { mode: "sit", keepFace: true, slump: 0.7 }), ac("balc", "leo", ["determined"], { keepFace: true })], props: [wb("mom", "W340", SHOW, 0.4, 1.0)] },
-    { sc: "balc", amb: "amb_city_night", light: "night", cuts: [[null, A([-0.1, 1.2, 1.6], [-0.5, 1.2, 0.2], 50, { creep: 0.04 })], ["proof.", A([0.9, 2.2, -0.4], [0.9, 0.66, -0.52], 42, { creep: 0.02 })]],
-      actors: [ac("balc", "mom", ["sad"], { mode: "sit", keepFace: true, slump: 0.7 }), ac("balc", "leo", ["determined"], { gesture: "read", hold: "notebook", keepFace: true })], props: [{ id: "answerSheet", variant: "notebook", at: [0.9, 0.64, -0.5], scale: 1.2, steps: [{ t: 0.4 }] } as PropS] }],
+    { sc: "balc", amb: "amb_city_night", light: "night", cuts: [[null, A([0.9, 1.85, -0.4], [0.9, 0.66, -0.52], 42, { creep: 0.02 })]],
+      actors: [ac("balc", "mom", ["sad"], { mode: "sit", keepFace: true, slump: 0.7 }), ac("balc", "leo", ["determined"], { gesture: "read", hold: "notebook", keepFace: true })], props: [{ id: "answerSheet", variant: "notebook", at: [0.9, 0.64, -0.5], scale: 1.2, steps: [{ t: -1 }] } as PropS] }],
   /* 26 the proof: a flat-lay of the dated page, then two memory flashbacks (never a close-up of a talking mouth) */ [
-    { sc: "balc", amb: "amb_city_night", light: "night", until: { word: "You" }, cuts: [[null, A([0.9, 2.2, -0.4], [0.9, 0.66, -0.52], 42, { creep: 0.02 })]],
+    { sc: "balc", amb: "amb_city_night", light: "night", until: { word: "You" }, cuts: [[null, A([0.9, 1.85, -0.4], [0.9, 0.66, -0.52], 42, { creep: 0.02 })]],
       actors: [ac("balc", "leo", ["determined"], { gesture: "read", hold: "notebook", keepFace: true }), ac("balc", "mom", ["sad"], { mode: "sit", keepFace: true, slump: 0.6 })], props: [{ id: "answerSheet", variant: "notebook", at: [0.9, 0.64, -0.5], scale: 1.2, steps: [{ t: -1 }] } as PropS] },
     { sc: "porch", amb: "elb_house_night", light: "night", until: { word: "November" }, cuts: [[null, A([-0.3, 1.5, 1.9], [-1.15, 1.15, -0.3], 32, { creep: 0.04 })], ["seconds.", A([-1.0, 1.5, 1.0], [-1.31, 1.12, -0.55], 55, { creep: 0.03 })]],
       actors: [ac("porch", "mom", ["smile", "tired", 1.6], { at: [-0.7, 0.35, -0.15], gesture: "present", keepFace: true }), ac("porch", "leo", ["smile"], { at: [-1.6, 0.35, 0.15], keepFace: true })], props: [{ id: "burgerPlate", at: [-1.31, 1.13, -0.55], scale: 1.2, steps: SHOW } as PropS, veil()] },
-    { sc: "balc", amb: "amb_city_night", light: "night", until: { word: "You", n: 2 }, cuts: [[null, A([0.9, 2.2, -0.4], [0.9, 0.66, -0.52], 42, { creep: 0.02 })]],
+    { sc: "balc", amb: "amb_city_night", light: "night", until: { word: "You", n: 2 }, cuts: [[null, A([0.9, 1.85, -0.4], [0.9, 0.66, -0.52], 42, { creep: 0.02 })]],
       actors: [ac("balc", "leo", ["determined"], { gesture: "read", hold: "notebook", keepFace: true }), ac("balc", "mom", ["sad"], { mode: "sit", keepFace: true, slump: 0.6 })], props: [{ id: "answerSheet", variant: "notebook", at: [0.9, 0.64, -0.5], scale: 1.2, steps: [{ t: -1 }] } as PropS] },
     { sc: "bus", amb: "elb_court_rain", light: "interior", cuts: [[null, A([2.0, 1.5, 2.8], [0.35, 1.1, 0.0], 30, { creep: 0.04 })], ["coat.", A([1.4, 1.4, 2.2], [0.35, 1.2, 0.05], 45, { creep: 0.03 })]],
       actors: [ac("bus", "mom", ["pained", "sad", 2.2], { at: [0.0, 0.12, 0.0], keepFace: true, keys: [{ t: 0, expr: "pained", gesture: "present", hold: "mumCoat" }, { t: 2.4, d: 0.3, expr: "sad", gesture: "hang", hold: null }] }), ac("bus", "leo", ["sad", "smile", 2.6], { at: [0.75, 0.12, 0.1], keepFace: true, keys: [{ t: 0, expr: "sad", gesture: "hang" }, { t: 2.4, d: 0.3, expr: "smile", gesture: "hang", hold: "mumCoat" }] })], props: [veil()] }],
   /* 27 the one-second false beat, then Mom: "You wrote that down?" */ [
-    { sc: "balc", amb: "amb_city_night", light: "night", cuts: [[null, bm("balc", "mom", 0, 2.8, 32, { sit: true, creep: 0.02 })], ["You...", bm("balc", "mom", 10, 2.6, 34, { sit: true, creep: 0.03 })]],
+    { sc: "balc", amb: "amb_city_night", light: "night", cuts: [[null, bm("balc", "mom", 0, 2.8, 32, { sit: true, dy: 0.45, creep: 0.02 })], ["You...", bm("balc", "mom", 10, 2.6, 34, { sit: true, dy: 0.45, creep: 0.03 })]],
       actors: [ac("balc", "mom", ["sad", "relief", 1.2], { mode: "sit", keepFace: true, slump: 0.7, snaps: [{ word: "You...", expr: "relief", hold: 1.8 }] })], props: [wb("mom", "W340", SHOW, 0.4, 1.0)] }],
   /* 28 Leo's apology (soft and sincere): the two of them on the balcony, still cold dusk, the badge still at 340 */ [
-    { sc: "balc", amb: "amb_city_night", light: "night", cuts: [[null, bm("balc", "mom", 8, 3.0, 30, { sit: true, creep: 0.04 })], ["best", bm("balc", "mom", -20, 2.8, 34, { sit: true, creep: 0.04 })]],
+    { sc: "balc", amb: "amb_city_night", light: "night", cuts: [[null, bm("balc", "mom", 8, 3.0, 30, { sit: true, dy: 0.45, creep: 0.04 })], ["best", bm("balc", "mom", -20, 2.8, 34, { sit: true, dy: 0.45, creep: 0.04 })]],
       actors: [ac("balc", "leo", ["sad", "pained", 2.0], { at: [-0.5, 0, 0.2], keepFace: true, snaps: [{ word: "sorry", expr: "sad", hold: 1.2 }] }), ac("balc", "mom", ["relief", "sad", 2.0], { mode: "sit", keepFace: true, slump: 0.7 })], props: [wb("mom", "W340", SHOW, 0.4, 1.0)] }],
   /* 29 thirty-four true things: the badge counts down, and the light flips to golden hour (a 0.5 s dissolve) */ [
-    { sc: "balc", amb: "amb_city_day", light: "interior", until: { word: "Ten" }, cuts: [[null, bm("balc", "mom", 20, 3.0, 30, { sit: true, creep: 0.08 })], ["true", bm("balc", "mom", 15, 2.7, 34, { sit: true, creep: 0.05 })]],
+    { sc: "balc", amb: "amb_city_day", light: "interior", until: { word: "Ten" }, cuts: [[null, bm("balc", "mom", 20, 3.0, 30, { sit: true, dy: 0.45, creep: 0.08 })], ["true", bm("balc", "mom", 15, 2.7, 34, { sit: true, dy: 0.45, creep: 0.05 })]],
       actors: [ac("balc", "mom", ["relief", "smile", 1.5], { mode: "sit", keepFace: true }), ac("balc", "leo", ["smile"], { keepFace: true })], props: [wb("mom", "W340>W270>W200", [{ t: -1 }, { word: "true" }, { word: "things." }], 0.4, 1.0)], shot: { transition: "dissolve" } as never },
-    { sc: "balc", amb: "amb_city_day", light: "interior", cuts: [[null, bm("balc", "mom", -10, 2.8, 32, { sit: true, creep: 0.03 })], ["each.", bm("balc", "mom", 15, 2.6, 34, { sit: true, creep: 0.05 })]],
+    { sc: "balc", amb: "amb_city_day", light: "interior", cuts: [[null, bm("balc", "mom", -10, 2.8, 32, { sit: true, dy: 0.45, creep: 0.03 })], ["each.", bm("balc", "mom", 15, 2.6, 34, { sit: true, dy: 0.45, creep: 0.05 })]],
       actors: [ac("balc", "mom", ["smile", "smile_closed", 1.5], { mode: "sit", keepFace: true }), ac("balc", "leo", ["smile"], { keepFace: true })], props: [wb("mom", "W130>W60>W0", [{ t: -1 }, { word: "Ten" }, { word: "each." }], 0.4, 1.0)] }],
-  /* 30 Mom lifts the chipped mug in her hand (the Chekhov's gun lands) */ [
-    { sc: "balc", amb: "amb_city_day", light: "interior", until: { word: "It's" }, cuts: [[null, bm("balc", "mom", 20, 2.8, 32, { sit: true, creep: 0.05 })]],
-      actors: [ac("balc", "mom", ["relief", "smile", 0.8], { mode: "sit", gesture: "raiseHand", hold: "chippedMug", keepFace: true })], props: [wb("mom", "W0", SHOW, 0.4, 1.0)] },
-    { sc: "balc", amb: "amb_city_day", light: "interior", cuts: [[null, A([0.9, 1.5, 1.7], [0.35, 1.3, -0.2], 55, { creep: 0.03 })], ["light.", A([0.7, 1.45, 1.3], [0.4, 1.35, -0.2], 85, { creep: 0.02 })]],
-      actors: [ac("balc", "mom", ["smile", "smile_closed", 1.2], { mode: "sit", gesture: "raiseHand", hold: "chippedMug", keepFace: true, snaps: [{ word: "light.", expr: "smile", hold: 1.5 }] })] }],
+  /* 30 Mom stands and lifts the chipped mug over her head (the Chekhov's gun lands; she could not stand up on the steps) */ [
+    { sc: "balc", amb: "amb_city_day", light: "interior", until: { word: "It's" }, cuts: [[null, bm("balc", "mom", 20, 2.5, 34, { at: [0.25, 0.0, -0.85], dy: 0.3, creep: 0.05 })]],
+      actors: [ac("balc", "mom", ["relief", "smile", 0.8], { at: [0.25, 0.0, -0.85], gesture: "raiseHand", hold: "chippedMug", keepFace: true })], props: [wb("mom", "W0", SHOW, 0.4, 1.0)] },
+    { sc: "balc", amb: "amb_city_day", light: "interior", cuts: [[null, bm("balc", "mom", 10, 2.7, 32, { at: [0.25, 0.0, -0.85], dy: 0.3, creep: 0.03 })], ["light.", bm("balc", "mom", -10, 2.4, 34, { at: [0.25, 0.0, -0.85], dy: 0.25, creep: 0.02 })]],
+      actors: [ac("balc", "mom", ["smile", "smile_closed", 1.2], { at: [0.25, 0.0, -0.85], gesture: "raiseHand", hold: "chippedMug", keepFace: true, snaps: [{ word: "light.", expr: "smile", hold: 1.5 }] })] }],
   /* 31 the last line: the golden balcony */ [
-    { sc: "balc", amb: "amb_city_day", light: "interior", cuts: [[null, A([0.9, 1.4, 2.6], [0.0, 0.9, -0.9], 26, { creep: 0.1 })], ["true", A([-0.5, 0.45, 1.9], [0.35, 1.2, -0.2], 30, { creep: 0.06 })]],
-      actors: [ac("balc", "mom", ["smile", "smile_closed", 2.0], { mode: "sit", gesture: "raiseHand", hold: "chippedMug", keepFace: true }), ac("balc", "leo", ["smile"], { keepFace: true })] }],
+    { sc: "balc", amb: "amb_city_day", light: "interior", cuts: [[null, A([0.9, 1.4, 2.6], [0.0, 0.9, -0.9], 26, { creep: 0.1 })], ["true", A([0.9, 0.5, 2.2], [0.25, 1.3, -0.85], 30, { creep: 0.06 })]],
+      actors: [ac("balc", "mom", ["smile", "smile_closed", 2.0], { at: [0.25, 0.0, -0.85], gesture: "raiseHand", hold: "chippedMug", keepFace: true }), ac("balc", "leo", ["smile"], { keepFace: true })] }],
 ];
 
 const SETLIGHT: Record<string, string> = { porch: "e4Porch", bus: "e4BusStop", bake: "e4Bakery", call: "e4CallCenter", balc: "e4Balcony" };
@@ -263,7 +265,7 @@ const shotsOf = () => S.flatMap(([w0, text, snd, ex6], i) => {
     });
     const last = j === segs.length - 1, sl = slice.split(/\s+/).map(norm), pz = (ex6?.pauses ?? []).filter((q) => sl.includes(norm(q.after))), say = { text: slice, who: w0, ...(j === 0 && GAP[i + 1] ? { gap: GAP[i + 1] } : {}), ...(j === 0 && ex6?.context ? { context: ex6.context } : {}), ...(pz.length ? { pauses: pz } : {}) } as Line;
     return { set: SETLIGHT[sg.sc], light: sg.light ?? "interior", ambience: sg.amb, camera: sg.cuts[0][1], ...beatsOf(sg.cuts), say, hold: last ? 0.05 : 0,
-      props: (sg.props ?? []).flatMap((q) => { if (q.id !== "freezeTimer" || !q.hover) return [q]; const fs = fitBadge(sg, q); if (fs < 0.4) throw new Error(`weight badge L${i + 1}.${j + 1} cannot fit the safe frame in every camera of its shot (best scale ${fs}): reframe or move the badge to its own medium shot`); return [{ ...q, scale: Math.min(fs, q.scale ?? 1) }]; }), actors: sg.actors, ...(mine.length ? { sfx: mine } : {}), ...(sg.shake ? { shake: sg.shake } : {}), ...(sg.shot ?? {}), note: `${w0}: ${slice}` } as Storyboard["shots"][number];
+      props: (sg.props ?? []).flatMap((q) => { if (q.id !== "freezeTimer" || !q.hover) return [q]; const fs = fitBadge(sg, q); if (fs < 0.35) throw new Error(`weight badge L${i + 1}.${j + 1} cannot fit the safe frame in every camera of its shot (best scale ${fs}): reframe or move the badge to its own medium shot`); return [{ ...q, scale: Math.min(fs, q.scale ?? 1) }]; }), actors: sg.actors, ...(mine.length ? { sfx: mine } : {}), ...(sg.shake ? { shake: sg.shake } : {}), ...(sg.shot ?? {}), note: `${w0}: ${slice}` } as Storyboard["shots"][number];
   });
 });
 

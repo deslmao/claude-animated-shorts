@@ -23,39 +23,39 @@ Voice -13.2 LUFS; music -10.0 LU and ambience -19.93 LU relative to the voice.
 |  27.02 s |  811 | sfx el_mug_down: word "found" |
 |  29.88 s |  896 | sfx mi:pop: storyboard cue, shot 10 |
 |  34.99 s | 1050 | sfx el_counter_tick: storyboard cue, shot 11 |
-|  44.10 s | 1323 | sfx mi:record-scratch: storyboard cue, shot 15 |
-|  49.47 s | 1484 | sfx el_pen_scratch: storyboard cue, shot 17 |
+|  44.10 s | 1323 | sfx mi:record-scratch: storyboard cue, shot 16 |
+|  49.47 s | 1484 | sfx el_pen_scratch: storyboard cue, shot 18 |
 |  51.27 s | 1538 | ambience: elb_dawn_garden |
-|  52.14 s | 1564 | sfx step_floor: leo runs, shot 18 |
-|  52.83 s | 1585 | sfx step_floor: leo runs, shot 18 |
-|  55.45 s | 1663 | sfx el_hit_boom: storyboard cue, shot 19 |
-|  57.49 s | 1725 | sfx el_hit_boom: storyboard cue, shot 20 |
-|  61.24 s | 1837 | sfx el_hit_sub: storyboard cue, shot 22 |
-|  63.21 s | 1896 | sfx el_counter_tick: storyboard cue, shot 23 |
+|  52.14 s | 1564 | sfx step_floor: leo runs, shot 19 |
+|  52.83 s | 1585 | sfx step_floor: leo runs, shot 19 |
+|  55.45 s | 1663 | sfx el_hit_boom: storyboard cue, shot 20 |
+|  57.49 s | 1725 | sfx el_hit_boom: storyboard cue, shot 21 |
+|  61.24 s | 1837 | sfx el_hit_sub: storyboard cue, shot 23 |
+|  63.21 s | 1896 | sfx el_counter_tick: storyboard cue, shot 24 |
 |  65.40 s | 1962 | ambience: elb_house_night |
 |  67.13 s | 2014 | ambience: amb_office |
-|  73.09 s | 2193 | sfx el_caller_shout1: storyboard cue, shot 26 |
-|  76.24 s | 2287 | sfx el_caller_shout2: storyboard cue, shot 27 |
-|  77.92 s | 2338 | sfx el_caller_shout3: storyboard cue, shot 27 |
-|  79.54 s | 2386 | sfx el_caller_shout1: storyboard cue, shot 27 |
-|  84.43 s | 2533 | sfx el_pen_scratch: storyboard cue, shot 29 |
-|  89.28 s | 2679 | sfx el_counter_tick: storyboard cue, shot 30 |
+|  73.09 s | 2193 | sfx el_caller_shout1: storyboard cue, shot 27 |
+|  76.24 s | 2287 | sfx el_caller_shout2: storyboard cue, shot 28 |
+|  77.92 s | 2338 | sfx el_caller_shout3: storyboard cue, shot 28 |
+|  79.54 s | 2386 | sfx el_caller_shout1: storyboard cue, shot 28 |
+|  84.43 s | 2533 | sfx el_pen_scratch: storyboard cue, shot 30 |
+|  89.28 s | 2679 | sfx el_counter_tick: storyboard cue, shot 31 |
 |  89.77 s | 2693 | ambience: elb_house_night |
 |  96.60 s | 2898 | ambience: amb_city_night |
-|  98.42 s | 2953 | sfx el_pen_scratch: storyboard cue, shot 35 |
+|  98.42 s | 2953 | sfx el_pen_scratch: storyboard cue, shot 36 |
 |  99.05 s | 2971 | sfx paper_rustle: word "read" |
-|  99.90 s | 2997 | sfx el_pen_scratch: storyboard cue, shot 36 |
+|  99.90 s | 2997 | sfx el_pen_scratch: storyboard cue, shot 37 |
 | 100.93 s | 3028 | ambience: elb_house_night |
 | 103.27 s | 3098 | ambience: amb_city_night |
-| 103.27 s | 3098 | sfx el_pen_scratch: storyboard cue, shot 38 |
+| 103.27 s | 3098 | sfx el_pen_scratch: storyboard cue, shot 39 |
 | 104.43 s | 3133 | ambience: elb_court_rain |
 | 104.70 s | 3141 | sfx step_hard: word "walked" |
 | 107.83 s | 3235 | ambience: amb_city_night |
 | 115.90 s | 3477 | ambience: amb_city_day |
-| 115.90 s | 3477 | sfx el_counter_tick: storyboard cue, shot 42 |
-| 116.72 s | 3502 | sfx el_counter_tick: storyboard cue, shot 42 |
-| 117.11 s | 3513 | sfx el_counter_tick: storyboard cue, shot 42 |
-| 117.67 s | 3530 | sfx el_counter_tick: storyboard cue, shot 43 |
-| 117.97 s | 3539 | sfx el_counter_tick: storyboard cue, shot 43 |
-| 118.34 s | 3550 | sfx twinkle: storyboard cue, shot 43 |
-| 121.20 s | 3636 | sfx twinkle: storyboard cue, shot 45 |
+| 115.90 s | 3477 | sfx el_counter_tick: storyboard cue, shot 43 |
+| 116.72 s | 3502 | sfx el_counter_tick: storyboard cue, shot 43 |
+| 117.11 s | 3513 | sfx el_counter_tick: storyboard cue, shot 43 |
+| 117.67 s | 3530 | sfx el_counter_tick: storyboard cue, shot 44 |
+| 117.97 s | 3539 | sfx el_counter_tick: storyboard cue, shot 44 |
+| 118.34 s | 3550 | sfx twinkle: storyboard cue, shot 44 |
+| 121.20 s | 3636 | sfx twinkle: storyboard cue, shot 46 |
