@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dsp import SR, ns, rng, st, pan, place, integrated, momentary_max, true_peak, dbg, write_wav, fades  # noqa: E402
 from library import SFX, AMBIENCE  # noqa: E402
 from samples import SAMPLE_LEVEL, STEREO, SCORE_DIR, decode as decode_sample  # noqa: E402
+import myinstants as MI  # noqa: E402
 import music as M  # noqa: E402
 
 VOICE_REL = 0.0
@@ -227,22 +228,24 @@ def main(plan_path):
     # ---------------- effects
     sfx = np.zeros((2, N))
     for i, c in enumerate(P["cues"]):
-        cf = custom_file(c["name"])
-        if c["name"] == "sub_hit" and cf is None:   # a low sub-bass hit: a sine dropping 62 -> 38 Hz, a fast attack and a 0.9 s decay
+        cf = custom_file(c["name"]); mi = c["name"].startswith(MI.PREFIX)
+        if mi:   # a MyInstants clip (Engine 4.5): trimmed, faded, peak-normalised by sound/myinstants.py, then levelled under the voice below
+            x = MI.prepare(c["name"][len(MI.PREFIX):]); cf = "mi"
+        elif c["name"] == "sub_hit" and cf is None:   # a low sub-bass hit: a sine dropping 62 -> 38 Hz, a fast attack and a 0.9 s decay
             tt = np.arange(int(0.9 * SR)) / SR; fr = 38 + 24 * np.exp(-tt * 6.0)
             x = np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-tt * 4.2) * (1 - np.exp(-tt * 250))
         elif cf is None and c["name"] not in SFX:
             raise SystemExit(f"unknown sound effect {c['name']} (not in the catalogue and no assets/sfx/{c['name']}.mp3|wav)")
         else:
-            x = decode(cf) if cf else np.asarray(SFX[c["name"]](rng(seed * 1009 + i)), float)
+            if not mi: x = decode(cf) if cf else np.asarray(SFX[c["name"]](rng(seed * 1009 + i)), float)
             if cf and c["name"] in VIRAL_MAX:   # trim a long pack file and fade it out (a bell tail or a 10 s typing clip must not run on)
                 x = x[:int(VIRAL_MAX[c["name"]] * SR)].copy(); fo = min(len(x), int(0.12 * SR)); x[-fo:] *= np.linspace(1, 0, fo)
-        wide = c["name"] in STEREO and x.ndim == 2   # a stereo sample (riser, boom) stays wide and unpanned
+        wide = (c["name"] in STEREO or mi) and x.ndim == 2   # a stereo sample (riser, boom) stays wide and unpanned
         x = x if x.ndim == 1 or wide else x.mean(0)
         x = fades(x, 0.001, 0.01)
         mm = momentary_max(x)
         if np.isfinite(mm):
-            x = x * dbg(Lv + ((VIRAL_REL.get(c["name"], CUSTOM_REL.get(c["name"], SFX_DEFAULT))) if cf else SFX_REL.get(c["name"], SAMPLE_LEVEL.get(c["name"], SFX_DEFAULT))) + c.get("gain_db", 0.0) - mm)
+            x = x * dbg(Lv + (MI.info(c["name"][len(MI.PREFIX):])["level"] if mi else (VIRAL_REL.get(c["name"], CUSTOM_REL.get(c["name"], SFX_DEFAULT))) if cf else SFX_REL.get(c["name"], SAMPLE_LEVEL.get(c["name"], SFX_DEFAULT))) + c.get("gain_db", 0.0) - mm)
         place(sfx, x if wide else pan(x, float(np.clip(c.get("pan", 0.0), -0.8, 0.8))), max(0.0, c["t"]))
         cues.append((c["t"], f"sfx {c['name']}: {c.get('why', '')}"))
     # ---------------- mix + master

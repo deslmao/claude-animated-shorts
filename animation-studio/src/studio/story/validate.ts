@@ -1,6 +1,7 @@
 // Storyboard validator (stage 1E, narration in stage 2): catches mistakes before any render time or voice credits are
 // spent, and checks vertical framing. It checks the narration-timed storyboard (story/timing.ts).
 // errors = the film would be wrong (unknown names, collisions, a subject's head out of frame); warnings = worth a look.
+import { isMi, miKnown, MI_NAMES, MI_PREFIX } from "../sound/myinstants";
 import { surfaceTop } from "../engine4/e45";
 import { paceOf } from "../engine4/pacing";
 import * as THREE from "three";
@@ -144,7 +145,8 @@ export const validate = (sb0: Storyboard, narr?: Narration): Report => {
       if (w[1] < 0.3 && hasFloorMap(s.set) && !clearAt(s.set, x, z, Math.min(r, 0.6) * 0.8)) warnings.push(`${at}: prop "${q.id}" overlaps something already in the set at [${x.toFixed(1)}, ${z.toFixed(1)}]`);
     }
     for (const x of s.sfx ?? []) {
-      if (!(x.name in SFX) && !String(x.name).startsWith("viral_")) errors.push(`${at}: unknown sound effect "${x.name}" (see src/studio/sound/catalog.ts)`);
+      if (isMi(x.name)) { if (!miKnown(x.name)) errors.push(`${at}: unknown MyInstants clip "${x.name}" (registered: ${MI_NAMES.map((n) => MI_PREFIX + n).join(", ")}; add one with npm run myinstants -- add <short-name> <file|url>)`); }
+      else if (!(x.name in SFX) && !String(x.name).startsWith("viral_")) errors.push(`${at}: unknown sound effect "${x.name}" (see src/studio/sound/catalog.ts)`);
       if (x.on && !seen.has(x.on)) errors.push(`${at}: sound "${x.name}" is placed on "${x.on}" who is not in the shot`);
     }
     for (const fx of s.fx ?? []) {

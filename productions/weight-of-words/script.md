@@ -5,7 +5,7 @@ OPENING QUESTION: In a world where every mean word said to you adds ten pounds, 
 PAYOFF: The weight on Mom is 340 lbs of other people's mean words (and Leo's one snap). Only a kind word she truly believes removes ten pounds, so Leo proves it: his pocket notebook holds 34 dated, true things she did for him. She believes every one, the badge counts down 340 to 0, and the chipped mug lifts like it weighs nothing.
 
 Hook type: 4 (contradiction / literal question) paired with 2 (visual anomaly: Mom straining at a mug that will not leave the table under a bold `280 lbs` badge). 0.45 s blur-in + a sharp low thud.
-Status: **Step 1 (Phase 1 script) for the owner to approve. No audio, no storyboard, no render yet.**
+Status: **Step 1 script APPROVED (30 Nov, with the L14 and L23 tweaks). Step 2: VO locked, vignettes baked, storyboard built, 540p preview requested.**
 Length (target): 2:08 (about 330 words, 20 lines; Act 1 0:00-1:05, Act 2 1:05-1:44, Act 3 1:44-2:08).
 Engine: `engine: 4`, `engine45: true`, `cleanLook: true`. **Zero villains, no Dex.** Voices: Leo (`leo`, narrator and in-scene), Mom (`animMom`), Tom (`animTom`), Mrs. Lee the baker (`animMrsLee`). The callers on Mom's headset are never heard clearly: a muffled, unintelligible shouting bed (SFX only, no words).
 
@@ -25,7 +25,7 @@ Engine: `engine: 4`, `engine45: true`, `cleanLook: true`. **Zero villains, no De
 | 11 | Narrator (Leo) | The scale didn't move. Fake kindness weighs nothing. I wrote that in my notebook, like everything else. | 0:51.0 | Bakery (notebook planted) |
 | 12 | Narrator (Leo) | Then I ran late, and Mom was standing there, so slowly. I snapped. | 0:57.5 | Porch |
 | 13 | Leo | Why are you always so slow? | 1:01.0 | Porch |
-| 14 | Narrator (Leo) | Two hundred ninety pounds. One word of mine. | 1:03.0 | Porch (badge ticks) |
+| 14 | Narrator (Leo) | Two hundred ninety pounds. Ten pounds. From me. | 1:03.0 | Porch (badge ticks) |
 | *music: 0.7 s of dead silence, then Cry* | | | 1:05.0 | |
 | 15 | Narrator (Leo) | That night she didn't come home. So I took her dinner to her second job. | 1:05.7 | Late-Night Call Center |
 | 16 | Narrator (Leo) | A call center. One cubicle, one headset, and a stranger shouting in her ear. | 1:11.5 | Call center (through the glass partition) |
@@ -35,19 +35,19 @@ Engine: `engine: 4`, `engine45: true`, `cleanLook: true`. **Zero villains, no De
 | 20 | Leo | You're the best mom! | 1:33.0 | Porch |
 | 21 | Narrator (Leo) | Nothing happened. She didn't believe it anymore. | 1:35.0 | Porch |
 | 22 | Narrator (Leo) | So I stopped telling her. I opened my notebook and read her the proof. | 1:44.0 | Apartment Balcony, cold dusk |
-| 23 | Leo | March fourteenth. You skipped dinner so I could have seconds. | 1:49.5 | Balcony (notebook flat-lay) |
+| 23 | Leo | March fourteenth. You skipped dinner so I could have seconds. November twelfth. You walked home freezing so I could have your coat. | 1:49.0 | Balcony (notebook flat-lay, two entries) |
 | 24 | Mom | You... wrote that down? | 1:55.0 | Balcony (1 s false beat at 340 first) |
 | 25 | Narrator (Leo) | Thirty-four true things. Ten pounds each. She believed every one. | 1:58.0 | Balcony, golden hour |
 | 26 | Mom | Huh. It's light. | 2:03.5 | Balcony |
 | 27 | Narrator (Leo) | Some words weigh a ton. The true ones can lift it. | 2:05.0 | Balcony |
 
-(27 lines, about 330 spoken words. The `(est.)` starts are the Step 1 plan; the locked audio will set the real times.)
+(27 lines, about 345 spoken words. The 30 Nov approval changed L14 and L23. The `(est.)` starts are the Step 1 plan; the locked audio will set the real times.)
 
 ## Clarity block (facts the viewer is told, and the words that tell them)
 - The rule: "every mean word said to you adds ten pounds" (L1); "a little badge floats over your head to keep count" (L2).
 - Mom is heavy and why that is strange: "why can't my mom, the kindest person I know, lift her coffee mug?" (L1).
 - Kind words take weight off: "A kind word takes ten pounds off, dear. Watch the scale." (L7), but only if believed: "Nobody lifts a lie." (L8), shown by the failed "Nice haircut, bro" (L10-L11).
-- Leo adds to the weight: L13-L14 (290).
+- Leo adds to the weight: L13-L14 (290: "Ten pounds. From me.").
 - Why Mom is 340: the headset shouting, ten pounds a shout (L16-L17).
 - Why "You're the best mom!" fails: "She didn't believe it anymore." (L21).
 - The fix: "read her the proof" (L22); the arithmetic: 34 true things x 10 lbs = 340 (L25).
@@ -83,7 +83,7 @@ The bakery run (0:30-0:57) is 27 s, so the storyboard cuts away once (an insert 
 - **Act 1 (0:00-1:05): Morning Mood** with the MyInstants-style cartoon SFX: `cartoon-slip` and `vine-boom` on Tom's sink (L4-L5), `record-scratch` on the failed compliment (L10), small ticks on every badge change.
 - **Act 2 (1:05-1:44): `musicSwitch: { at: 65, track: "cry-instrumental", transition: "silenceDrop", silence: 0.7 }`.** Zero goofy SFX in Act 2: only the muffled call-center bed, the headset beeps, rain at the window, the weight ticks, paper rustle.
 - **Act 3 (1:44-2:08): Cry** swells to its peak at 1:58 with the lighting flip; the 1 s false beat at 1:54 ducks everything to near silence; the mug lift gets one soft, warm chime.
-- SFX still to source (not in the library yet): `cartoon-slip`, `vine-boom`, `record-scratch` (owner uploads from MyInstants, or Step 2 uses the closest library samples).
+- **MyInstants pack** (`animation-studio/assets/audio/sfx/myinstants/`, cue names `mi:vine-boom`, `mi:cartoon-slip`, `mi:record-scratch`, plus `mi:pop` and `mi:gasp`): the real MyInstants versions, downloaded and registered on 30 Nov 2026. L4/L5: `mi:cartoon-slip` + `mi:vine-boom`; L10: `mi:record-scratch`.
 
 ## Visual rules for the storyboard (Step 2)
 - Hook, 0:00: bird's-eye (`aerial`) of the porch for 1.5 s, then `lowAngle` and a `prop_extreme_cu` on the stuck mug; a bold oversized `280 lbs` badge (a stat is never tiny text).

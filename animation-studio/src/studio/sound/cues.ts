@@ -7,6 +7,7 @@
 //             walk / run (surface by set); a tickled actor's laugh -> giggle; a stagger -> stumble; a driven machine ->
 //             servo per stroke + feather swish per brush; a crowd raising hands -> "aye!"; a "write" beat -> quill;
 //             coins handed over or picked up -> coins; explicit `sfx` cues. Each is panned to where its actor is on screen.
+import { isMi, miMajor, miKnown } from "./myinstants";
 import * as THREE from "three";
 import { runKeys } from "../camera/keys";
 import { actorPos, FPS } from "../story/compile";
@@ -153,7 +154,7 @@ export const soundPlan = (film: Film, sb0: Storyboard): SoundPlan => {
   let duck: SoundPlan["duck"];
   if (sb.engine === 4) {
     if (sb.wordSfx !== false) for (const c of wordCues(film.timing.lines.flatMap((l) => l.words), 1.2, sb.wordSfxMap)) cues.push({ t: c.t, name: c.name, gain_db: c.gain_db, major: c.major, why: `${c.why}` });
-    for (const c of cues) if (String(c.name).startsWith("viral_") || RPG_MAJOR.includes(String(c.name))) c.major = true;   // the owner's viral pack hits duck the music like any major hit
+    for (const c of cues) if (String(c.name).startsWith("viral_") || RPG_MAJOR.includes(String(c.name)) || (isMi(String(c.name)) && miMajor(String(c.name)))) c.major = true;   // the owner's viral pack hits duck the music like any major hit
     const spans: [number, number][] = [];
     for (const l of film.timing.lines) if (l.punch && l.words.length) spans.push([l.words[0].t0 - 0.05, l.words[l.words.length - 1].t1 + 0.2]);
     for (const c of cues) if (c.major) spans.push([c.t - 0.05, c.t + 0.7]);
@@ -186,6 +187,9 @@ export const soundPlan = (film: Film, sb0: Storyboard): SoundPlan => {
       layers.push({ file: sw.track, t0: at + gap, t1: end, fade: fd, gain: sw.gain ?? 0, mute: at });
     } else layers.push({ file: sw.track, t0: at, t1: end, fade: sw.fadeDuration ?? 1.5, gain: sw.gain ?? 0, xfade: true });
   }
+  // MyInstants clips (Engine 4.5): names must be registered, and after a silenceDrop into the emotional track no goofy clip may play (CLAUDE.md, permanent rule)
+  for (const c of cues) if (isMi(String(c.name)) && !miKnown(String(c.name))) throw new Error(`unknown MyInstants clip "${c.name}"`);
+  if (sw && sw.transition === "silenceDrop") { const lateMi = cues.filter((c) => isMi(String(c.name)) && c.t >= wordAt(sw.at)); if (lateMi.length) throw new Error(`MyInstants clips after the silenceDrop (${lateMi.map((c) => `${c.name} @ ${c.t.toFixed(1)} s`).join(", ")}): Act 2/3 emotional beats play no goofy SFX`); }
   const subCues: Cue[] = musicCuts.filter((c) => c.sub).map((c) => ({ t: c.t, name: "sub_hit", why: "the score cuts to silence: a low sub-bass hit" }));
   const file = sb0.music && typeof sb0.music === "object" && "file" in sb0.music ? { file: sb0.music.file, ...(musicCuts.length ? { cuts: musicCuts } : {}), ...(layers.length ? { layers } : {}), ...(sb0.music.duck !== undefined ? { duck: sb0.music.duck } : {}), ...(sb0.music.curve ? { curve: sb0.music.curve } : {}) } : undefined;
   return { ...(file ? { file } : {}), sections, button_t: last ? last.t0 : film.total / FPS - 1, ...(dw ? { drop_t: dw.t1 } : {}), musicGain: gain, ambience, cues: [...dedup, ...subCues].sort((a, b) => a.t - b.t), mood, moodWhy: why, ...(duck ? { duck } : {}) };
