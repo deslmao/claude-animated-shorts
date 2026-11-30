@@ -562,7 +562,7 @@ export const compile = (sb0: Storyboard, narr?: Narration) => {
           if (sn.brow) baseOut = { ...baseOut, brow: sn.brow } as Pose;
           if (sn.look) baseOut = { ...baseOut, look: sn.look } as Pose;
         }
-        if (cl && !stilled) { const ws = slumpAt(wkeys, tq); if (ws.slump > 0.01) baseOut = { ...baseOut, headTilt: (baseOut.headTilt ?? 0) - 5 * ws.slump, shrug: (baseOut.shrug ?? 0) - 1.3 * ws.slump, tilt: (baseOut.tilt ?? 0) + 1.4 * ws.strain * Math.sin(tqa * 42) } as Pose; }   // weightSlump + the strain tremble
+        if (cl && !stilled) { const ws = slumpAt(wkeys, tq); if (ws.slump > 0.01) baseOut = { ...baseOut, headTilt: (baseOut.headTilt ?? 0) - 5 * ws.slump, shrug: (baseOut.shrug ?? 0) - 1.3 * ws.slump } as Pose; }   // weightSlump (the strain tremble was removed 30 Nov 2026: the owner found the characters were constantly shaking)
         return { base: baseOut, held, life, talking, nodTilt, shook, tr };
       };
       const { base, held, life, talking } = actingAt(tt);

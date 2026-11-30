@@ -6,7 +6,7 @@ from mathutils import Vector, Matrix
 
 args = sys.argv[sys.argv.index("--") + 1:]
 OUT = args[0]; STAGES = set(args[1].split(",")); LM = int(args[2]) if len(args) > 2 else 1024; SAMPLES = int(args[3]) if len(args) > 3 else 128
-HERE = os.path.dirname(os.path.abspath(__file__)); ASSETS = os.path.join(HERE, "assets", "kitchen"); BAK = os.path.join(HERE, "assets", "bakery"); EP6 = os.path.join(HERE, "assets", "ep6"); os.makedirs(OUT, exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__)); ASSETS = os.path.join(HERE, "assets", "kitchen"); BAK = os.path.join(HERE, "assets", "bakery"); EP6 = os.path.join(HERE, "assets", "ep6"); EP7 = os.path.join(HERE, "assets", "ep7"); os.makedirs(OUT, exist_ok=True)
 MAN = {**json.load(open(os.path.join(ASSETS, "manifest.json"))), **json.load(open(os.path.join(EP6, "manifest.json")))}
 random.seed(5)
 
@@ -66,13 +66,21 @@ def _finish(name, bm, mat, bevel=0.0, seg=2, smooth=True):
     for p in me.polygons: p.use_smooth = smooth
     return ob
 
-def box(name, c, s, mat, bevel=0.0, roty=0.0, rotz=0.0):
+def box(name, c, s, mat, bevel=0.0, roty=0.0, rotz=0.0, rotx=0.0):
     """an axis box: centre c, size s (three coords); roty turns it about the vertical, rotz about the depth axis (a tilted plate)"""
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts: v.co = Vector((v.co.x * s[0], v.co.y * s[2], v.co.z * s[1]))
     if roty: bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0), matrix=Matrix.Rotation(roty, 3, "Z"))
     if rotz: bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0), matrix=Matrix.Rotation(rotz, 3, "Y"))
+    if rotx: bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0), matrix=Matrix.Rotation(rotx, 3, "X"))   # a plate tilted about the three-x axis (an awning, a ramp)
     bmesh.ops.translate(bm, verts=bm.verts[:], vec=P(*c))
+    return _finish(name, bm, mat, bevel)
+
+def prism(name, pts, z0, z1, mat, bevel=0.0):
+    """a polygon in the three x-y plane (pts = [(x, y), ...]) extruded from depth z0 to z1 (a gable end, a pediment)"""
+    bm = bmesh.new(); f0 = [bm.verts.new(P(x, y, z0)) for x, y in pts]; f1 = [bm.verts.new(P(x, y, z1)) for x, y in pts]
+    bm.faces.new(f0); bm.faces.new(f1[::-1])
+    for i in range(len(pts)): bm.faces.new((f0[i], f0[(i + 1) % len(pts)], f1[(i + 1) % len(pts)], f1[i]))
     return _finish(name, bm, mat, bevel)
 
 def seg(name, a, b, r0, r1, mat, n=14, caps=True, bevel=0.0):

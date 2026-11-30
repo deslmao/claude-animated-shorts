@@ -263,6 +263,8 @@ export type Storyboard = {
    *  written to this film's timings, from 0 s; duck = the dip under words in dB, default -3; curve = [seconds, dB]
    *  points, linear between: the score's silences and swells), or false for none. Default: chosen from the story's acting */
   music?: Mood | { mood: Mood; gain?: number } | { file: string; gain?: number; duck?: number; curve?: [number, number][]; cuts?: MusicCut[]; layers?: MusicLayer[] } | false;
+  /** Engine 4.5 (Episode 7 onward): no meme / cartoon MyInstants clip may play after this many seconds (the planner throws); foley-like clips (`goofy: false` in the pack registry) are allowed */
+  memeSfxUntil?: number;
   /** the music drops out after this spoken word (a beat of silence before the punchline): the bed fades out in 0.1 s
    *  and stays out until the button chord lands on the last word (Video 04). Default: no drop-out */
   musicDrop?: WordRef;

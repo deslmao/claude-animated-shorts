@@ -1,0 +1,40 @@
+{
+ "hash": "007c2fb05b3f11",
+ "text": "The whole town heard.",
+ "voice": "leoAlt",
+ "lead": 0,
+ "end": 1.207,
+ "dur": 1.253878,
+ "words": [
+  {
+   "w": "The",
+   "t0": 0,
+   "t1": 0.163
+  },
+  {
+   "w": "whole",
+   "t0": 0.232,
+   "t1": 0.499
+  },
+  {
+   "w": "town",
+   "t0": 0.534,
+   "t1": 0.801
+  },
+  {
+   "w": "heard.",
+   "t0": 0.859,
+   "t1": 1.207
+  }
+ ],
+ "voiceId": "7g0kmMsyK30rO4fU1Sli",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.38,
+  "similarity_boost": 0.75,
+  "style": 0.2,
+  "use_speaker_boost": true,
+  "speed": 1.06
+ },
+ "created": "2026-11-30T09:22:35.022Z"
+}

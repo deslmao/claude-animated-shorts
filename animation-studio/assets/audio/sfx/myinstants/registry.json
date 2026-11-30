@@ -6,41 +6,383 @@
       "title": "VINE BOOM SOUND",
       "level": -8,
       "max": 1.3,
-      "major": true
+      "major": true,
+      "goofy": true
     },
     "cartoon-slip": {
       "source": "https://www.myinstants.com/media/sounds/cartoonslip.mp3",
       "title": "Cartoon Slip",
       "level": -9,
       "max": 1.0,
-      "major": false
+      "major": false,
+      "goofy": true
     },
     "record-scratch": {
       "source": "https://www.myinstants.com/media/sounds/record-scratch.mp3",
       "title": "Record Scratch",
       "level": -8,
       "max": 1.0,
-      "major": true
+      "major": true,
+      "goofy": true
     },
     "pop": {
       "source": "https://www.myinstants.com/media/sounds/pop_7e9Is8L.mp3",
       "title": "Pop SFX",
       "level": -11,
       "max": 0.5,
-      "major": false
+      "major": false,
+      "goofy": true
     },
     "gasp": {
       "source": "https://www.myinstants.com/media/sounds/gasp_SJHmiqB.mp3",
       "title": "crowd gasp",
       "level": -11,
       "max": 1.2,
-      "major": false
+      "major": false,
+      "goofy": true
     },
     "cartoon-run": {
       "source": "https://www.myinstants.com/media/sounds/take-off_2YqCEjc.mp3",
       "level": -11,
+      "max": 2.0,
+      "major": false,
+      "goofy": true
+    },
+    "goofy-ding": {
+      "source": "https://www.myinstants.com/media/sounds/ding-sound-effect_2.mp3",
+      "level": -11,
+      "max": 1.0,
+      "major": false,
+      "goofy": true
+    },
+    "bruh": {
+      "source": "https://www.myinstants.com/media/sounds/bruh-sound-effect_WstdzdM.mp3",
+      "level": -11,
+      "max": 0.9,
+      "major": false,
+      "goofy": true
+    },
+    "sad-trombone": {
+      "source": "https://www.myinstants.com/media/sounds/sadtrombone.swf.mp3",
+      "level": -11,
       "max": 3.0,
-      "major": false
+      "major": false,
+      "goofy": true
+    },
+    "wilhelm-scream": {
+      "source": "https://www.myinstants.com/media/sounds/wilhelmscream.mp3",
+      "level": -11,
+      "max": 1.1,
+      "major": true,
+      "goofy": true
+    },
+    "airhorn": {
+      "source": "https://www.myinstants.com/media/sounds/mlg-airhorn.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": true,
+      "goofy": true
+    },
+    "cartoon-boing": {
+      "source": "https://www.myinstants.com/media/sounds/cartoon-boing_7vRWDlc.mp3",
+      "level": -11,
+      "max": 1.0,
+      "major": false,
+      "goofy": true
+    },
+    "record-rewind": {
+      "source": "https://www.myinstants.com/media/sounds/record-rewind.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": true
+    },
+    "sitcom-laugh": {
+      "source": "https://www.myinstants.com/media/sounds/sitcom-laughing-1.mp3",
+      "level": -11,
+      "max": 2.5,
+      "major": false,
+      "goofy": true
+    },
+    "oh-no": {
+      "source": "https://www.myinstants.com/media/sounds/oh-no-no-no-no-laugh.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": true
+    },
+    "anime-wow": {
+      "source": "https://www.myinstants.com/media/sounds/anime-wow-sound-effect.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": true
+    },
+    "cartoon-bonk": {
+      "source": "https://www.myinstants.com/media/sounds/bonk_7zPAD7C.mp3",
+      "level": -11,
+      "max": 0.5,
+      "major": false,
+      "goofy": true
+    },
+    "slide-whistle": {
+      "source": "https://www.myinstants.com/media/sounds/cartoon-slide.mp3",
+      "level": -11,
+      "max": 1.2,
+      "major": false,
+      "goofy": true
+    },
+    "cartoon-punch": {
+      "source": "https://www.myinstants.com/media/sounds/improved-bonk-sound.mp3",
+      "level": -11,
+      "max": 0.8,
+      "major": false,
+      "goofy": true
+    },
+    "cartoon-fall": {
+      "source": "https://www.myinstants.com/media/sounds/cartoon-falling.mp3",
+      "level": -11,
+      "max": 1.0,
+      "major": false,
+      "goofy": true
+    },
+    "cartoon-sneak": {
+      "source": "https://www.myinstants.com/media/sounds/cartoon-tiptoeing.mp3",
+      "level": -11,
+      "max": 2.0,
+      "major": false,
+      "goofy": true
+    },
+    "cartoon-scream": {
+      "source": "https://www.myinstants.com/media/sounds/man-screaming-aaaah.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": true
+    },
+    "dun-dun-dun": {
+      "source": "https://www.myinstants.com/media/sounds/dun-dun-dun-sound-effect-brass_8nFBccR.mp3",
+      "level": -11,
+      "max": 2.5,
+      "major": true,
+      "goofy": true
+    },
+    "sparkle": {
+      "source": "https://www.myinstants.com/media/sounds/sparkle-sound-effect_C4qLWA0.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": false
+    },
+    "magic-wand": {
+      "source": "https://www.myinstants.com/media/sounds/magic-wand-ping.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": false
+    },
+    "ka-ching": {
+      "source": "https://www.myinstants.com/media/sounds/s1_c5-online-audio-converter.mp3",
+      "level": -11,
+      "max": 1.3,
+      "major": false,
+      "goofy": false
+    },
+    "coin-jingle": {
+      "source": "https://www.myinstants.com/media/sounds/coinsondesk.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": false
+    },
+    "door-knock": {
+      "source": "https://www.myinstants.com/media/sounds/crazy-realistic-knocking-sound-troll-twitch-streamers_small.mp3",
+      "level": -11,
+      "max": 1.2,
+      "major": false,
+      "goofy": false
+    },
+    "door-creak": {
+      "source": "https://www.myinstants.com/media/sounds/door-creaks-open-footsteps.mp3",
+      "level": -11,
+      "max": 1.6,
+      "major": false,
+      "goofy": false
+    },
+    "relay-click": {
+      "source": "https://www.myinstants.com/media/sounds/shinese-gong.mp3",
+      "level": -11,
+      "max": 0.8,
+      "major": false,
+      "goofy": false
+    },
+    "electric-zap": {
+      "source": "https://www.myinstants.com/media/sounds/electro-wiz-2.mp3",
+      "level": -11,
+      "max": 1.0,
+      "major": true,
+      "goofy": false
+    },
+    "whoosh": {
+      "source": "https://www.myinstants.com/media/sounds/whoosh-wind.mp3",
+      "level": -11,
+      "max": 0.7,
+      "major": false,
+      "goofy": false
+    },
+    "swoosh": {
+      "source": "https://www.myinstants.com/media/sounds/swoosh-sound-effects.mp3",
+      "level": -11,
+      "max": 0.4,
+      "major": false,
+      "goofy": false
+    },
+    "alarm-buzz": {
+      "source": "https://www.myinstants.com/media/sounds/samsung-bass-boosted-alarm.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": true,
+      "goofy": false
+    },
+    "crowd-cheer": {
+      "source": "https://www.myinstants.com/media/sounds/crowd-cheering-applause.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false,
+      "goofy": false
+    },
+    "crowd-boo": {
+      "source": "https://www.myinstants.com/media/sounds/crowd-boo.mp3",
+      "level": -11,
+      "max": 2.0,
+      "major": false,
+      "goofy": false
+    },
+    "applause": {
+      "source": "https://www.myinstants.com/media/sounds/crowd-cheering-applause.mp3",
+      "level": -11,
+      "max": 2.5,
+      "major": false,
+      "goofy": false
+    },
+    "truck-horn": {
+      "source": "https://www.myinstants.com/media/sounds/bi-tonal-truck-trumpet.mp3",
+      "level": -11,
+      "max": 1.4,
+      "major": true,
+      "goofy": false
+    },
+    "mic-feedback": {
+      "source": "https://www.myinstants.com/media/sounds/fressound-baby-crying.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": true,
+      "goofy": false
+    },
+    "glass-scrape": {
+      "source": "https://www.myinstants.com/media/sounds/glass-breaking-scratch.mp3",
+      "level": -11,
+      "max": 1.6,
+      "major": false,
+      "goofy": false
+    },
+    "splat": {
+      "source": "https://www.myinstants.com/media/sounds/ralsei-splat.mp3",
+      "level": -11,
+      "max": 0.8,
+      "major": false,
+      "goofy": false
+    },
+    "heavy-thud": {
+      "source": "https://www.myinstants.com/media/sounds/heavy-thump-storybook-weaver-deluxe.mp3",
+      "level": -11,
+      "max": 1.0,
+      "major": true,
+      "goofy": false
+    },
+    "cartoon-eating": {
+      "source": "https://www.myinstants.com/media/sounds/typewriter-corn-eating.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": true
+    },
+    "doorbell": {
+      "source": "https://www.myinstants.com/media/sounds/ring-doorbell-sound.mp3",
+      "level": -11,
+      "max": 1.2,
+      "major": false,
+      "goofy": false
+    },
+    "camera-flash": {
+      "source": "https://www.myinstants.com/media/sounds/camera_zLdd1zp.mp3",
+      "level": -11,
+      "max": 0.9,
+      "major": false,
+      "goofy": false
+    },
+    "low-bass-hit": {
+      "source": "https://www.myinstants.com/media/sounds/bruh-sound-effect_WstdzdM.mp3",
+      "level": -11,
+      "max": 0.9,
+      "major": true,
+      "goofy": false
+    },
+    "riser": {
+      "source": "https://www.myinstants.com/media/sounds/popular-riser-metallic-sound-effect.mp3",
+      "level": -11,
+      "max": 2.8,
+      "major": false,
+      "goofy": false
+    },
+    "ding-dong": {
+      "source": "https://www.myinstants.com/media/sounds/airplane-ding-dong.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": false
+    },
+    "party-horn": {
+      "source": "https://www.myinstants.com/media/sounds/partyblower.mp3",
+      "level": -11,
+      "max": 1.2,
+      "major": false,
+      "goofy": true
+    },
+    "spring-boing": {
+      "source": "https://www.myinstants.com/media/sounds/cartoon-boing_7vRWDlc.mp3",
+      "level": -11,
+      "max": 1.0,
+      "major": false,
+      "goofy": true
+    },
+    "cartoon-bell": {
+      "source": "https://www.myinstants.com/media/sounds/single-sleigh-bell-ring.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": true
+    },
+    "sneeze": {
+      "source": "https://www.myinstants.com/media/sounds/sneeze-boom.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": true
+    },
+    "footsteps-run": {
+      "source": "https://www.myinstants.com/media/sounds/running-footsteps-sound-effect-hd.mp3",
+      "level": -11,
+      "max": 1.5,
+      "major": false,
+      "goofy": false
+    },
+    "buzz-click": {
+      "source": "https://www.myinstants.com/media/sounds/shinese-gong.mp3",
+      "level": -11,
+      "max": 0.8,
+      "major": false,
+      "goofy": false
     }
   }
 }

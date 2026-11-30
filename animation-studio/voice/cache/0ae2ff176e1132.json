@@ -1,0 +1,50 @@
+{
+ "hash": "0ae2ff176e1132",
+ "text": "And his own roof blazed red.",
+ "voice": "leo",
+ "lead": 0,
+ "end": 2.09,
+ "dur": 2.115918,
+ "words": [
+  {
+   "w": "And",
+   "t0": 0,
+   "t1": 0.163
+  },
+  {
+   "w": "his",
+   "t0": 0.221,
+   "t1": 0.36
+  },
+  {
+   "w": "own",
+   "t0": 0.441,
+   "t1": 0.639
+  },
+  {
+   "w": "roof",
+   "t0": 0.708,
+   "t1": 0.929
+  },
+  {
+   "w": "blazed",
+   "t0": 1.033,
+   "t1": 1.567
+  },
+  {
+   "w": "red.",
+   "t0": 1.66,
+   "t1": 2.09
+  }
+ ],
+ "voiceId": "7g0kmMsyK30rO4fU1Sli",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.38,
+  "similarity_boost": 0.75,
+  "style": 0.2,
+  "use_speaker_boost": true,
+  "speed": 1.06
+ },
+ "created": "2026-11-30T09:22:34.632Z"
+}

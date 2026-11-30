@@ -4,9 +4,11 @@
 import registry from "../../../assets/audio/sfx/myinstants/registry.json";
 
 export const MI_PREFIX = "mi:";
-type Clip = { level?: number; max?: number; major?: boolean; title?: string; source?: string };
+type Clip = { level?: number; max?: number; major?: boolean; goofy?: boolean; title?: string; source?: string };
 const CLIPS = (registry as { clips: Record<string, Clip> }).clips;
 export const MI_NAMES = Object.keys(CLIPS);
 export const isMi = (name: string) => String(name).startsWith(MI_PREFIX);
 export const miKnown = (name: string) => isMi(name) && name.slice(MI_PREFIX.length) in CLIPS;
 export const miMajor = (name: string) => !!CLIPS[name.slice(MI_PREFIX.length)]?.major;
+/** a meme / cartoon clip (default true); foley-like clips (a cash register, a relay click, a whoosh) are `goofy: false` in registry.json and may play in serious acts */
+export const miGoofy = (name: string) => CLIPS[name.slice(MI_PREFIX.length)]?.goofy !== false;

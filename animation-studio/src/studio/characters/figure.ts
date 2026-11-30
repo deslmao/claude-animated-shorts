@@ -486,8 +486,8 @@ const hat3 = (p: Pen, L: Look, H: Blob, cx: number, hc: number, light: number, f
 export type Gesture = "hang" | "wave" | "point" | "pointUp" | "shrug" | "facepalm" | "chin" | "thumbsUp" | "crossArms" | "hips" | "raiseHand"
   | "cheer" | "talk" | "scratchHead" | "coverMouth" | "present" | "fists" | "clap" | "belly" | "stop" | "pump" | "spread" | "hold"
   | "tickleSelf" | "tickle" | "operate" | "read" | "offer" | "write" | "grab" | "block"
-  /** Engine 4.5 reusable acting poses (owner, 30 Nov 2026): warn = one arm straight up, shaking (a warning / plea); greet = one arm in a high slow wave;
-   *  shockArmsOut = both arms thrown wide and up, trembling (a fall, a jump-scare); handoff = one arm stretched across, palm up (a trade, a payment);
+  /** Engine 4.5 reusable acting poses (owner, 30 Nov 2026): warn = one arm straight up (a warning / plea); greet = one arm in a high slow wave;
+   *  shockArmsOut = both arms thrown wide and up (a fall, a jump-scare); handoff = one arm stretched across, palm up (a trade, a payment);
    *  holdProp = both hands grip the prop in front of the chest (a mug, a tool, a note, a cart handle) */
   | "warn" | "greet" | "shockArmsOut" | "handoff" | "holdProp"
   /** eat (Video 04): the held item raised to the mouth, drawn over the face (a bite) */
@@ -625,9 +625,9 @@ export const rigFront = (L: Look, pose: Pose) => {
     case "fists": for (const s of [-1, 1]) { const S = S1(s); add(s, [S[0] + s * 0.3 * HH, S[1] + 0.36 * HH], [tcx + s * 0.95 * T.a, chin + 0.6 * HH], 1, "fist"); } break;
     case "clap": { const c = 1 - Math.abs(Math.sin(t * 7)); for (const s of [-1, 1]) add(s, [tcx + s * 1.08 * T.a, chin + 0.48 * HH], [tcx + s * (3 + 14 * (1 - c)) * u, chin + 0.36 * HH], 1, "open"); break; }
     case "belly": for (const s of [-1, 1]) add(s, [tcx + s * 1.1 * T.a, chin + 0.5 * HH], [tcx + s * 0.35 * T.a, torsoBot - 0.3 * HH], 1, "open"); break;
-    case "warn": one((s) => { const S = S1(s), w = Math.sin(t * 13); add(s, [S[0] + s * 0.3 * HH, S[1] - 0.42 * HH], [S[0] + s * (0.34 * HH + 2.5 * u * w), S[1] - 0.98 * HH], 0, "open"); }); break;   // one arm straight up, shaking: a warning or a plea
+    case "warn": one((s) => { const S = S1(s); add(s, [S[0] + s * 0.3 * HH, S[1] - 0.42 * HH], [S[0] + s * 0.34 * HH, S[1] - 0.98 * HH], 0, "open"); }); break;   // one arm straight up: a warning or a plea
     case "greet": one((s) => { const S = S1(s), w = Math.sin(t * 6); add(s, [S[0] + s * 0.36 * HH, S[1] - 0.28 * HH], [S[0] + s * (0.34 * HH + 16 * u * w), S[1] - 0.92 * HH], 0, "open"); }); break;   // a high, slow wave
-    case "shockArmsOut": { const j = Math.sin(t * 22) * 1.5 * u; for (const s of [-1, 1]) { const S = S1(s); add(s, [S[0] + s * 0.5 * HH, S[1] - 0.3 * HH], [S[0] + s * 0.98 * HH + j * s, S[1] - 0.62 * HH], 0, "open"); } break; }   // both arms thrown wide and up, trembling
+    case "shockArmsOut": { for (const s of [-1, 1]) { const S = S1(s); add(s, [S[0] + s * 0.5 * HH, S[1] - 0.3 * HH], [S[0] + s * 0.98 * HH, S[1] - 0.62 * HH], 0, "open"); } break; }   // both arms thrown wide and up
     case "handoff": one((s) => { const S = S1(s); add(s, [S[0] + s * 0.5 * HH, S[1] + 0.22 * HH], [S[0] + s * 1.02 * HH, S[1] + 0.2 * HH], 0, "palm"); }); break;   // one arm stretched across the counter, palm up: a trade, a payment
     case "holdProp": for (const s of [-1, 1]) { const S = S1(s); add(s, [S[0] + s * 0.3 * HH, S[1] + 0.5 * HH], [tcx + s * 0.22 * T.a, chin + 0.52 * HH], 1, "fist"); } break;   // both hands grip the prop in front of the chest
     case "hold": one((s) => { const S = S1(s); add(s, [S[0] + s * 0.3 * HH, S[1] + 0.44 * HH], [S[0] + s * 0.14 * HH, S[1] + 0.26 * HH], 1, "fist"); }); break; // item shown in front of the chest
