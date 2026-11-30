@@ -432,18 +432,28 @@ export const soundWavesRig = (a: At): PropRig => {
 };
 /** Episode 7: the roof lanterns' glowing bulbs (the baked sets hold only the glass housing). Variant = the states joined with ">": cyan | red | flash (the plain white flashlight under the scraped paint) | paint (opaque cyan paint on the glass) | off;
  *  every step switches to the next state with a pop. `a` = the centre of the glass globe. The cyan and the red are unmistakable (a big additive halo) so a 0.5 s cut reads. */
-const LANT: Record<string, string> = { cyan: "#00e5ff", red: "#ff2a2a", flash: "#ffffff", paint: "#00b3cc", off: "#2a2d34" };
+const LANT: Record<string, string> = { cyan: "#00e5ff", red: "#ff2a2a", flash: "#ffffff", paint: "#00b3cc", scrape: "#ffffff", off: "#2a2d34" };
 export const roofLanternRig = (a: At, variant?: string): PropRig => {
   const states = (variant ?? "cyan").split(">"), root = new THREE.Group(), pivot = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.add(pivot); root.visible = false;
   const core = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), new THREE.MeshBasicMaterial({ color: LANT.cyan, toneMapped: false })), paintShell = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.108, 0.34, 20), new THREE.MeshStandardMaterial({ color: LANT.paint, roughness: 0.5 }));
-  const flash = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.2, 14), new THREE.MeshBasicMaterial({ color: "#f4f4f0", toneMapped: false })), halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: mkTex("lanthalo", 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.3, "rgba(255,255,255,0.45)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
-  halo.renderOrder = 7; pivot.add(core, paintShell, flash, halo);
+  const flash = new THREE.Group(), halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: mkTex("lanthalo", 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.3, "rgba(255,255,255,0.45)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  halo.renderOrder = 7;
+  // a cheap flashlight (readable at a glance): dark steel body, a wider head, a lit lens, a red switch
+  { const body = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.03, 0.22, 16), new THREE.MeshStandardMaterial({ color: "#3a3d45", roughness: 0.45, metalness: 0.3 })), head = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.036, 0.06, 18), new THREE.MeshStandardMaterial({ color: "#6a6e78", roughness: 0.4, metalness: 0.3 })), lens = new THREE.Mesh(new THREE.CircleGeometry(0.045, 18), new THREE.MeshBasicMaterial({ color: "#fff1b8", toneMapped: false })), sw = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.03, 0.01), new THREE.MeshStandardMaterial({ color: "#d8302a", roughness: 0.5 }));
+    head.position.y = 0.13; lens.position.y = 0.161; lens.rotation.x = -Math.PI / 2; sw.position.set(0, 0.0, 0.034); flash.add(body, head, lens, sw); flash.visible = false; }
+  pivot.add(core, paintShell, flash, halo);
+  // the scrape: a paint shell that peels away around the globe while cyan flakes fall (a short glide on the step into the "scrape" state)
+  const peel = new THREE.Mesh(new THREE.CylinderGeometry(0.109, 0.109, 0.34, 20, 1, true, 0, Math.PI * 2), new THREE.MeshStandardMaterial({ color: LANT.paint, roughness: 0.5, side: THREE.DoubleSide })); peel.visible = false; pivot.add(peel);
+  const flakes = Array.from({ length: 14 }, (_, k) => { const f = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.004), new THREE.MeshBasicMaterial({ color: LANT.cyan, toneMapped: false })); f.visible = false; pivot.add(f); return { f, a: k * 0.9 + 0.3, r: 0.1 + (k % 4) * 0.012, d: 0.35 + (k % 5) * 0.12 }; });
   return { root, update: (st) => {
     const s = st.step ?? 0, idx = Math.max(0, Math.min(states.length - 1, Math.ceil(s - 0.002) - 1)), v = states[idx], frac = s - Math.floor(s + 1e-6), bump = idx > 0 && frac > 1e-3 ? Math.sin(Math.PI * frac) * 0.35 : 0;
     root.visible = s > 0; if (st.target) root.position.set(st.target[0], st.target[1], st.target[2]);
     const col = new THREE.Color(LANT[v] ?? LANT.cyan); (core.material as THREE.MeshBasicMaterial).color.copy(col); (halo.material as THREE.MeshBasicMaterial).color.copy(col);
-    core.visible = v !== "paint" && v !== "flash" && v !== "off"; paintShell.visible = v === "paint"; flash.visible = v === "flash";
-    const big = v === "off" ? 0 : v === "paint" ? 0.55 : v === "flash" ? 0.5 : 1.0, hs = (0.8 * big + 0.01) * (1 + bump); halo.scale.set(hs, hs, 1); faceCam(root, st.camPos);
+    core.visible = v !== "paint" && v !== "flash" && v !== "off" && v !== "scrape"; paintShell.visible = v === "paint"; flash.visible = v === "flash" || v === "scrape";
+    // scrape: while the step glides (frac 0..1) the paint peels around the globe (a growing gap) and flakes fall; settled (frac 0) = fully scraped
+    const sc = v === "scrape" ? (frac > 1e-3 ? frac : 1) : 0; peel.visible = v === "scrape" && sc < 1; if (peel.visible) { const g = peel.geometry as THREE.CylinderGeometry; void g; peel.rotation.y = sc * 6; peel.scale.set(1, 1, 1); peel.material.opacity = 1; (peel.material as THREE.MeshStandardMaterial).transparent = true; (peel.material as THREE.MeshStandardMaterial).opacity = 1 - sc; }
+    flakes.forEach(({ f, a, r, d }) => { f.visible = v === "scrape" && sc > 0 && sc < 1; if (f.visible) { const u = Math.min(1, sc / d); f.position.set(Math.cos(a) * r, 0.15 - u * 0.5, Math.sin(a) * r); f.rotation.set(u * 6, u * 4 + a, 0); } });
+    const big = v === "off" ? 0 : v === "paint" ? 0.55 : v === "flash" || v === "scrape" ? 0.22 : 1.0, hs = (0.8 * big + 0.01) * (1 + bump); halo.scale.set(hs, hs, 1); faceCam(root, st.camPos);
     pivot.scale.setScalar(1 + bump * 0.4);
   } };
 };
@@ -455,6 +465,34 @@ export const streetPropRig = (a: At, variant?: string): PropRig => staticRig(a, 
     bits.forEach(([x, z, c], k) => { const m = mesh(new THREE.BoxGeometry(0.12 + (k % 3) * 0.06, 0.03, 0.1 + (k % 2) * 0.05), std(c, { roughness: 0.5, metalness: 0.2 }), x, 0.015, z); m.rotation.y = k * 0.9; g.add(m); }); const lv = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 8), std("#2a2d34"), 0.1, 0.03, 0.0); lv.rotation.z = Math.PI / 2; lv.rotation.y = 0.5; g.add(lv); return; }
   g.add(mesh(new THREE.BoxGeometry(0.22, 0.07, 0.1), std("#a8452e", { roughness: 0.95 }), 0, 0.035, 0)); g.add(mesh(new THREE.BoxGeometry(0.06, 0.03, 0.1), std("#d9c9b0", { roughness: 0.9 }), 0.1, 0.07, 0));
 });
+/** Episode 7: a burst of orange sparks (an impact): variant "n" = how many; each step fires one burst that flies out and falls over 0.9 s; `at` = the impact point */
+export const sparkBurstRig = (a: At): PropRig => {
+  const root = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.visible = false;
+  const bits = Array.from({ length: 28 }, (_, k) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.02), new THREE.MeshBasicMaterial({ color: k % 3 === 0 ? "#fff3b0" : "#ff9a30", toneMapped: false })); root.add(m); const th = (k * 2.399) % (Math.PI * 2), ph = 0.3 + ((k * 0.37) % 1) * 1.1; return { m, vx: Math.cos(th) * Math.cos(ph) * 1.5, vy: Math.sin(ph) * 1.7, vz: Math.sin(th) * Math.cos(ph) * 1.2 }; });
+  return { root, update: (st) => {
+    const s0 = st.step ?? 0, n = Math.floor(s0 + 1e-6), frac = s0 - n, u = n >= 1 && frac < 1e-3 ? 1 : frac, tt = u * 0.9; root.visible = s0 > 0.01 && u < 1;
+    if (st.target) root.position.set(st.target[0], st.target[1], st.target[2]);
+    bits.forEach(({ m, vx, vy, vz }) => { m.position.set(vx * tt, vy * tt - 4.0 * tt * tt, vz * tt); m.scale.setScalar(Math.max(0.01, 1 - u)); });
+  } };
+};
+/** Episode 7: the switchboard being smashed. `at` = the impact point on the panel (the panel faces +z). Each step adds damage: step 1 a crack and a dent, 2 bent and snapped toggles, 3 a hanging wire, a hole and flying bits at rest. */
+export const panelSmashRig = (a: At): PropRig => {
+  const root = new THREE.Group(); root.position.set(a.x, a.y ?? 0, a.z); root.scale.setScalar(a.s ?? 1); root.visible = false;
+  const dark = std("#14161c", { roughness: 0.6 }), steel = std("#4f6a64", { roughness: 0.45, metalness: 0.3 }), brass = std("#d1a94a", { roughness: 0.35, metalness: 0.5 });
+  const groups: THREE.Group[] = [new THREE.Group(), new THREE.Group(), new THREE.Group()]; groups.forEach((g) => { g.visible = false; root.add(g); });
+  // step 1: a dent (a dark disc) and cracks radiating from the impact
+  groups[0].add(mesh(new THREE.CircleGeometry(0.14, 20), dark, 0, 0, 0.0)); for (let k = 0; k < 7; k++) { const L = 0.3 + (k % 3) * 0.12, c = mesh(new THREE.BoxGeometry(L, 0.012, 0.004), dark, Math.cos(k * 0.9) * L * 0.5, Math.sin(k * 0.9) * L * 0.5, 0.004); c.rotation.z = k * 0.9; groups[0].add(c); }
+  // step 2: toggles knocked crooked, one snapped clean off (hanging by the plate), brass plates cracked
+  const bend: [number, number, number][] = [[-0.32, 0.12, 0.9], [0.3, 0.18, -0.7], [-0.18, -0.2, 1.3], [0.2, -0.22, -1.1], [0.0, 0.34, 0.5], [-0.36, -0.06, -0.8]];
+  bend.forEach(([x, y, r], k) => { const lv = mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.22, 8), std("#2a2d34", { roughness: 0.4, metalness: 0.5 }), x, y, 0.1); lv.rotation.z = r; groups[1].add(lv); const kb = mesh(new THREE.SphereGeometry(0.03, 8, 6), brass, x + Math.sin(r) * -0.11, y + Math.cos(r) * 0.11, 0.1); groups[1].add(kb); if (k % 2) groups[1].add(mesh(new THREE.BoxGeometry(0.16, 0.1, 0.02), std("#9a7d32", { roughness: 0.5, metalness: 0.4 }), x, y - 0.03, 0.03)); });
+  // step 3: a gaping hole with sparking wires hanging out, and a steel panel hanging by one corner
+  groups[2].add(mesh(new THREE.CircleGeometry(0.2, 22), std("#050608", { roughness: 1 }), 0, 0, 0.008)); const flap = mesh(new THREE.BoxGeometry(0.36, 0.26, 0.015), steel, 0.12, 0.2, 0.06); flap.rotation.z = -0.5; groups[2].add(flap);
+  for (let k = 0; k < 4; k++) { const w = mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.4, 6), std(k % 2 ? "#d8302a" : "#e8e0c0", { roughness: 0.6 }), (k - 1.5) * 0.07, -0.22, 0.05); w.rotation.z = (k - 1.5) * 0.12; groups[2].add(w); }
+  return { root, update: (st) => {
+    const s0 = st.step ?? 0, n = Math.floor(s0 + 1e-6), frac = s0 - n; root.visible = s0 > 0.01; if (st.target) root.position.set(st.target[0], st.target[1], st.target[2]);
+    groups.forEach((g, i) => { g.visible = s0 > i + 0.02; }); const pop = frac > 1e-3 ? 1 + Math.sin(Math.PI * frac) * 0.12 : 1; root.scale.setScalar((a.s ?? 1) * pop);
+  } };
+};
 /** Episode 7: a boxy green garbage truck facing +z (the camera side), with a trumpet horn on the cab roof; `at` = the middle of its footprint on the road */
 export const garbageTruckRig = (a: At): PropRig => staticRig(a, (g) => {
   g.add(mesh(new THREE.BoxGeometry(1.5, 1.5, 1.7), std("#4fae6e", { roughness: 0.6, emissive: "#3f9a5c", emissiveIntensity: 0.45 }), 0, 1.0, -0.4)); g.add(mesh(new THREE.BoxGeometry(1.5, 1.1, 0.9), std("#3f9a5c", { roughness: 0.6, emissive: "#2f8a4c", emissiveIntensity: 0.45 }), 0, 0.85, 0.95));   // the bin box and the cab

@@ -1,7 +1,7 @@
 # Episode 7: "The Mood-Ring Roofs" (viewer script)
 
-Status: Step 2 built (30 Nov 2026): VO generated (115.1 s), five baked vignettes, storyboard `stories/ep07-mood-ring-roofs.ts`, soundtrack (88 SFX cues), preflight PASS; 540p preview requested.
-Format: 1080x1920, Engine 4.5 clean look. Length 1:55 (the owner's brief was about 2:05: the supplied VO ran about 3 minutes at natural speed, so it was condensed; every beat and every clue is kept).
+Status (1 Dec 2026): polish pass after the 540p preview: sarcastic VO regenerated (134.8 s), action beats built, soundtrack (137 cues), preflight PASS; final 1080p requested.
+Format: 1080x1920, Engine 4.5 clean look. Length 2:15 (134.8 s). The owner's polish pass added a clarity rewrite, the Mayor's balcony line, the post-clue question and a slower sarcastic delivery, so it runs 20 s over the first cut and about 15 s over the 120 s guide.
 
 **OPENING QUESTION:** Why did the Mayor's roof lantern stay bright blue (cyan) while he screamed in my dad's face?
 **PAYOFF:** The lanterns never read anyone's mood: the Mayor flips them himself from a basement switchboard to hit a $6,000 Friday quota. Leo flips every roof back to cyan and wires a red bulb to the Mayor's own microphone, so the whole town hears him confess.
@@ -13,19 +13,41 @@ Format: 1080x1920, Engine 4.5 clean look. Length 1:55 (the owner's brief was abo
 ## Lighting arc
 Sunny storybook (Act 1, `light: day`) -> overcast and night blue (Act 2, `light: night`; the rooftop, the cellar and the balcony run cold) -> warm golden hour (the payoff, `light: interior`).
 
-## The narration (Leo; the Mayor speaks one line)
+## First-Watch Clarity check (1 Dec 2026): lines rewritten, and why
+- "Everyone here walks on eggshells" (idiom) -> "So nobody here is allowed to get mad." (literal rule).
+- "Stub your toe on a brick? Smile and say thank you, brick." (odd, needs a logic jump) -> "Drop your ice cream? Smile! Someone steps on your shoe? Say thank you!" (two everyday cases the viewer already knows).
+- "comes knocking" (idiom) -> "shows up".
+- "Red roof? Pay the fine, then buy the Tea" (compressed, two steps hidden) -> "If your roof turns red, you pay a five hundred dollar fine, and the only way to turn it back blue is buying the Mayor's... fifty-dollar Calm-Down Tea." (the cause, the cost and the only fix, in order).
+- "strutted over" (word a 10-year-old may not know) -> "walked over with his hand out for the money".
+- "Blue paint flaked off" (no cause) -> "Turns out it was blue paint all along, not his light." (says what the viewer just saw means).
+- "bragged from his balcony about keeping the peace" (told, not shown) -> "Next morning, the Mayor stood on his balcony." then the Mayor says it himself: "We need to keep the peace! Control your moods!"
+- "empty his vault, penny by penny" (idiom) -> "give back every coin in his vault".
+- New rhetorical question after "Blue." so the viewer is led through the clue: "So I thought: how is it still blue when the Mayor is screaming? This isn't normal."
+
+## The narration (Leo, sarcastic delivery: stability 0.32, style 0.40; the Mayor speaks two lines)
 1. Every roof in town has a glowing lantern. Get angry, it turns red, and you owe the Mayor five hundred dollars. So why did the Mayor's lantern stay bright blue while he screamed in my dad's face?
-2. Everyone here walks on eggshells. Stub your toe on a brick? Smile and say thank you, brick. Drop your ice cream? Laugh it off, or the Peace Patrol comes knocking.
-3. Red roof? Pay the fine, then buy the Mayor's fifty-dollar Calm-Down Tea to turn it back. My dad's the town electrician, and even he's banned from the lanterns. Never touch the Mayor's wires, Leo. I didn't care. Until Friday.
-4. Every Friday at five, a garbage truck honks. Click! Half our street flashed red, including Dad's bakery. The Mayor strutted over with his hand out. Dad wasn't even angry. Then the Mayor screamed right in his face.
-5. Dad handed over our rent money. But I wasn't watching the Mayor. I was watching his mansion roof. Bright. Glowing. Blue.
-6. That night, I climbed onto his roof and scraped the lantern. Blue paint flaked off. Underneath, a cheap flashlight. Through his basement window: a switchboard labeled with every street, and a ledger. Friday quota: twelve red roofs, six thousand dollars. The lanterns never read our moods. He flipped the switches himself.
-7. Next morning, the Mayor bragged from his balcony about keeping the peace. I slipped into his basement and slammed the master switch. Every roof snapped back to blue. Then I climbed up, scraped off his fake paint, and wired a red bulb to his microphone.
-8. The Mayor stared at the blue roofs, grabbed his mic, and screamed:
-9. **Mayor:** WHO TOUCHED MY SWITCHES?!
-10. And his own roof blazed red. *(music cuts at "red.")*
-11. *(1.6 s of dead silence)* The whole town heard.
-12. Nobody feared a red roof anymore. The town marched up his steps and made him empty his vault, penny by penny. By sunset the switchboard was smashed, and for the first time in years, nobody had to fake a smile.
+2. So nobody here is allowed to get mad. Drop your ice cream? Smile! Someone steps on your shoe? Say thank you! Or the Peace Patrol shows up.
+3. If your roof turns red, you pay a five hundred dollar fine, and the only way to turn it back blue is buying the Mayor's... fifty-dollar Calm-Down Tea. My dad's the town electrician, and even he's banned from the lanterns. Never touch the Mayor's wires, Leo. I didn't care. Until Friday.
+4. Every Friday at five, a garbage truck honks. Click! Half our street flashed red, including Dad's bakery. The Mayor walked over with his hand out for the money. Dad wasn't even angry. Then the Mayor screamed right in his face.
+5. Dad handed over our rent money. But I wasn't watching the Mayor. I was watching his mansion roof. Bright. Glowing. Blue. So I thought: how is it still blue when the Mayor is screaming? This isn't normal.
+6. That night, I climbed onto his roof and scraped the lantern. Turns out it was blue paint all along, not his light. Underneath, a cheap flashlight. Through his basement window: a switchboard labeled with every street, and a ledger. Friday quota: twelve red roofs, six thousand dollars. The lanterns never read our moods. He flipped the switches himself.
+7. Next morning, the Mayor stood on his balcony.
+8. **Mayor:** We need to keep the peace! Control your moods!
+9. I slipped into his basement and slammed the master switch. Every roof snapped back to blue. Then I climbed up, scraped off his fake paint, and wired a red bulb to his microphone.
+10. The Mayor stared at the blue roofs, grabbed his mic, and screamed:
+11. **Mayor:** WHO TOUCHED MY SWITCHES?!
+12. And his own roof blazed red. *(music cuts at "red."; the alarm sting is trimmed to 0.7 s so nothing plays inside the silence)*
+13. *(1.5 s of dead silence)* The whole town heard.
+14. Nobody feared a red roof anymore. The town marched up his steps and made him give back every coin in his vault. By sunset the switchboard was smashed, and for the first time in years, nobody had to fake a smile.
+
+## Action beats (the "Show the ACTION" rule): what physically moves
+- **Tea handoff (about 0:28-0:32):** the sad neighbour holds out a $50 bill (`bill50`, `ka-ching`); the Peace Patrol officer takes it, then hands back a tiny cyan tea bottle (`teaBottle`, `pop`); the neighbour ends holding the bottle.
+- **Climb (twice):** Leo climbs the roof ladder rung by rung (a footfalls `walk`, airborne, seen from behind) and steps onto the roof.
+- **Scrape:** the arm alternates between the chest and the lantern with the scraper in hand; the lantern's paint peels away and cyan flakes fall, revealing the cheap flashlight (`scrape` state).
+- **Basement peek:** Leo walks along the wall outside, stops at the barred basement window and leans in; we see his shocked face from inside, then the switchboard.
+- **Lanterns:** after the master switch every roof flips red to cyan one by one (a pop each), left to right.
+- **March:** the crowd climbs the mansion steps toward the camera with a walking bounce, angry faces, pointing and fists up.
+- **Smash:** Leo swings the hammer three times at the switchboard; each hit has a hammer SFX, a spark burst, a camera shake and an impact pop; the broken pieces land on the floor.
 
 ## Chekhov's guns and clue callbacks (plant -> payoff; the same SFX file both times)
 | Clue | Plant (Act 1/2) | Payoff (Act 3) | Signature SFX |

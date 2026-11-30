@@ -1,0 +1,65 @@
+{
+ "hash": "129002687e129c",
+ "text": "We need to keep the peace! Control your moods!",
+ "voice": "animPrincipal",
+ "lead": 0,
+ "end": 2.415,
+ "dur": 2.45551,
+ "words": [
+  {
+   "w": "We",
+   "t0": 0,
+   "t1": 0.139
+  },
+  {
+   "w": "need",
+   "t0": 0.197,
+   "t1": 0.348
+  },
+  {
+   "w": "to",
+   "t0": 0.383,
+   "t1": 0.43
+  },
+  {
+   "w": "keep",
+   "t0": 0.464,
+   "t1": 0.627
+  },
+  {
+   "w": "the",
+   "t0": 0.662,
+   "t1": 0.731
+  },
+  {
+   "w": "peace!",
+   "t0": 0.778,
+   "t1": 1.149
+  },
+  {
+   "w": "Control",
+   "t0": 1.196,
+   "t1": 1.602
+  },
+  {
+   "w": "your",
+   "t0": 1.672,
+   "t1": 1.776
+  },
+  {
+   "w": "moods!",
+   "t0": 1.834,
+   "t1": 2.415
+  }
+ ],
+ "voiceId": "0h2lIAQiO5iLRy1telB4",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.3,
+  "use_speaker_boost": true,
+  "speed": 1
+ },
+ "created": "2026-11-30T10:50:30.226Z"
+}

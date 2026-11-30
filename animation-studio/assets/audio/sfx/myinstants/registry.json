@@ -240,7 +240,7 @@
     "alarm-buzz": {
       "source": "https://www.myinstants.com/media/sounds/samsung-bass-boosted-alarm.mp3",
       "level": -11,
-      "max": 1.5,
+      "max": 0.7,
       "major": true,
       "goofy": false
     },

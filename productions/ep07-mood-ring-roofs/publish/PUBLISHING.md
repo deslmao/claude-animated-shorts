@@ -1,6 +1,6 @@
 # The Mood-Ring Roofs (Episode 7): publishing package
 
-**Video:** `Short-ep07-mood-ring-roofs` (Engine 4.5, clean look), 1080 x 1920, 30 fps, about 1:55. Two masters from one render, both at -14 LUFS: **scored** (`-scored.mp4`, for YouTube Shorts) and **no music** (`-nomusic.mp4`, for TikTok / Instagram with a trending sound). Make both with `node scripts/dual-export.mjs <rendered.mp4> ep07-mood-ring-roofs`.
+**Video:** `Short-ep07-mood-ring-roofs` (Engine 4.5, clean look), 1080 x 1920, 30 fps, about 2:15. Two masters from one render, both at -14 LUFS: **scored** (`-scored.mp4`, for YouTube Shorts) and **no music** (`-nomusic.mp4`, for TikTok / Instagram with a trending sound). Make both with `node scripts/dual-export.mjs <rendered.mp4> ep07-mood-ring-roofs`.
 **Music licence:** the scored master uses "Cry" (instrumental) by Cigarettes After Sex for Act 2 (not public domain; expect a Content ID claim on YouTube) and Morning Mood (public domain) for Act 1 and the payoff. The no-music master has no copyrighted score.
 **Status:** nothing has been uploaded. This is a preview build; the final render, QA, dual export and cover come after you approve the preview.
 

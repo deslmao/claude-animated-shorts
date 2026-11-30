@@ -1,8 +1,8 @@
 {
   "composition": "Short-ep07-mood-ring-roofs",
   "chunks": 20,
-  "preview": true,
+  "preview": false,
   "audio": "",
   "publish": false,
-  "note": "Episode 7 (The Mood-Ring Roofs): 540p preview. Five Blender-baked vignettes, live roof lanterns (cyan = calm, red = angry), 88 SFX cues, the six arm poses, a 1.6 s silence drop."
+  "note": "Episode 7 (The Mood-Ring Roofs): FINAL 1080p. Polish pass: sarcastic VO (stability 0.32, style 0.40), clarity rewrite, Mayor balcony line, two-way $50 / tea handoff, ladder climb, scrape with falling flakes, basement peek, red-to-cyan lantern cascade, crowd march up the steps, hammer smash with sparks, trimmed alarm sting (clean silence before The whole town heard)."
 }
