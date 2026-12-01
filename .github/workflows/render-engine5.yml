@@ -2,7 +2,11 @@ name: Render Engine 5.0 scene (parallel Blender matrix)
 
 # Renders an Engine 5.0 Blender scene (tests/engine5-*/ ...) as 10 parallel chunks, then stitches the PNG frames (+ audio if the scene folder has audio.wav/mp3/m4a)
 # into output.mp4. The scene script is the first *.py in `scene_dir` that supports --start-frame (camera_test.py, showcase.py, ...).
+# A workflow_dispatch needs this file on the default branch; until then a push that edits render-engine5-request.json
+# ({"scene_dir": ..., "engine": ..., "total_frames": ...}) starts the same run from the feature branch.
 on:
+  push:
+    paths: ["render-engine5-request.json"]
   workflow_dispatch:
     inputs:
       scene_dir:
@@ -20,7 +24,25 @@ on:
         required: true
 
 jobs:
+  config:
+    runs-on: ubuntu-latest
+    outputs:
+      scene_dir: ${{ steps.c.outputs.scene_dir }}
+      engine: ${{ steps.c.outputs.engine }}
+      total_frames: ${{ steps.c.outputs.total_frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "scene_dir=${{ inputs.scene_dir }}" >> "$GITHUB_OUTPUT"; echo "engine=${{ inputs.engine }}" >> "$GITHUB_OUTPUT"; echo "total_frames=${{ inputs.total_frames }}" >> "$GITHUB_OUTPUT"
+          else
+            for k in scene_dir engine total_frames; do echo "$k=$(jq -r .$k render-engine5-request.json)" >> "$GITHUB_OUTPUT"; done
+          fi
+          cat "$GITHUB_OUTPUT"
+
   render-chunks:
+    needs: config
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -36,19 +58,19 @@ jobs:
       - name: Work out this chunk's frame slice
         id: slice
         run: |
-          T=${{ inputs.total_frames }}; N=10; C=${{ matrix.chunk }}
+          T=${{ needs.config.outputs.total_frames }}; N=10; C=${{ matrix.chunk }}
           SIZE=$(( (T + N - 1) / N ))
           START=$(( C * SIZE + 1 )); END=$(( (C + 1) * SIZE )); [ $END -gt $T ] && END=$T
           echo "start=$START" >> "$GITHUB_OUTPUT"; echo "end=$END" >> "$GITHUB_OUTPUT"
           echo "chunk $C renders frames $START-$END of $T"
       - name: Render the slice
         run: |
-          DIR="${{ inputs.scene_dir }}"; S=${{ steps.slice.outputs.start }}; E=${{ steps.slice.outputs.end }}
+          DIR="${{ needs.config.outputs.scene_dir }}"; S=${{ steps.slice.outputs.start }}; E=${{ steps.slice.outputs.end }}
           ENTRY=$(grep -l -e '--start-frame' "$DIR"/*.py | head -1)
           [ -n "$ENTRY" ] || { echo "no script in $DIR supports --start-frame"; exit 1; }
           mkdir -p frames
           if [ "$S" -le "$E" ]; then
-            xvfb-run -a blender -b --python "$ENTRY" -- --start-frame "$S" --end-frame "$E" --engine "${{ inputs.engine }}" --out "$PWD/frames"
+            xvfb-run -a blender -b --python "$ENTRY" -- --start-frame "$S" --end-frame "$E" --engine "${{ needs.config.outputs.engine }}" --out "$PWD/frames"
           fi
           ls frames | wc -l
       - uses: actions/upload-artifact@v4
@@ -59,7 +81,7 @@ jobs:
           retention-days: 3
 
   stitch-video:
-    needs: render-chunks
+    needs: [config, render-chunks]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -71,8 +93,8 @@ jobs:
       - name: Stitch frames (+ audio if present) into output.mp4 at 30 fps
         run: |
           sudo apt-get update -y && sudo apt-get install -y --no-install-recommends ffmpeg
-          DIR="${{ inputs.scene_dir }}"
-          echo "frames: $(ls frames | wc -l) of ${{ inputs.total_frames }}"
+          DIR="${{ needs.config.outputs.scene_dir }}"
+          echo "frames: $(ls frames | wc -l) of ${{ needs.config.outputs.total_frames }}"
           AUDIO=$(find "$DIR" -maxdepth 2 \( -name 'audio.wav' -o -name 'audio.mp3' -o -name 'audio.m4a' \) | head -1)
           if [ -n "$AUDIO" ]; then
             echo "audio: $AUDIO"
