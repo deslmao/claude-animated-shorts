@@ -1,1 +1,1 @@
-{ "scene_dir": "tests/engine5-10s-camera-test", "engine": "BLENDER_EEVEE_NEXT", "total_frames": 300, "run": 2 }
+{"scene_dir": "episodes/ep08-lag-mage", "engine": "BLENDER_WORKBENCH", "total_frames": 2556}
