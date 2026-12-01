@@ -1,5 +1,1 @@
-{
-  "scene_dir": "tests/engine5-10s-camera-test",
-  "engine": "BLENDER_EEVEE_NEXT",
-  "total_frames": 300
-}
+{ "scene_dir": "tests/engine5-10s-camera-test", "engine": "BLENDER_EEVEE_NEXT", "total_frames": 300, "run": 2 }

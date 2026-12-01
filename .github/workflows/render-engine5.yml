@@ -25,7 +25,7 @@ on:
 
 jobs:
   config:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: apt gives Blender 4.0.2 here (ubuntu-latest is 26.04 with Blender 5.0, whose Python API differs)
     outputs:
       scene_dir: ${{ steps.c.outputs.scene_dir }}
       engine: ${{ steps.c.outputs.engine }}
@@ -43,7 +43,7 @@ jobs:
 
   render-chunks:
     needs: config
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: apt gives Blender 4.0.2 here (ubuntu-latest is 26.04 with Blender 5.0, whose Python API differs)
     strategy:
       fail-fast: false
       matrix:
@@ -82,7 +82,7 @@ jobs:
 
   stitch-video:
     needs: [config, render-chunks]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: apt gives Blender 4.0.2 here (ubuntu-latest is 26.04 with Blender 5.0, whose Python API differs)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
