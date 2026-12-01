@@ -49,7 +49,7 @@ if SP.get("gtao") == "0": sc.eevee.use_gtao = False
 if SP.get("soft") == "0": sc.eevee.use_soft_shadows = False
 
 # --- animation: poses with overshoot, blinks, breathing, voice, hit ------------------------------
-pose(ch, "idle", 1); pose(ch, "idle", 30); pose(ch, "point", 42); pose(ch, "point", 86); pose(ch, "shockArmsOut", 96); pose(ch, "shockArmsOut", 150)
+pose(ch, "idle", 1); pose(ch, "idle", 30); pose(ch, "point", 42); pose(ch, "point", 92); pose(ch, "shockArmsOut", 101); pose(ch, "shockArmsOut", 150)
 e5.overshoot(ch.sh["R"]); e5.overshoot(ch.sh["L"]); e5.overshoot(ch.el["R"], 1.6); e5.overshoot(ch.el["L"], 1.6); e5.overshoot(ch.head_pivot, 1.4); e5.overshoot(ch.root, 1.2)
 for e in ch.eyes: e5.overshoot(e, 2.4)
 impact_pop(ch, 93); e5.overshoot(ch.squash, 2.2)
@@ -62,7 +62,7 @@ for fc in ch.mouth.animation_data.action.fcurves:
         if kp.co[0] >= 90: kp.interpolation, kp.easing, kp.back = "BACK", "EASE_OUT", 2.0
 # the orb: bobbing by driver, and a flare on the hit (light + glow + size, with overshoot)
 d = orb.driver_add("location", 2).driver; d.type = "SCRIPTED"; d.expression = "1.28+0.025*sin(frame*0.17)"
-for f, e_, s_ in ((1, 150, 0.2), (92, 150, 0.2), (96, 900, 0.3), (118, 300, 0.22)):
+for f, e_, s_ in ((1, 110, 0.2), (92, 110, 0.2), (95, 800, 0.3), (118, 260, 0.22)):
     lg.energy = e_; lg.keyframe_insert("energy", frame=f); orb.scale = (s_, s_, s_); orb.keyframe_insert("scale", frame=f)
     orb_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 9 if e_ < 400 and f < 90 else (30 if e_ > 800 else 14)
     orb_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
@@ -76,7 +76,7 @@ e5.slow_orbit(cam, (0.35, 0, 1.15), 1, FR, degrees=float(SP.get("orbit", 12)))
 e5.punch_in_zoom(cam, 1, FR, 1.13, back=1.0)
 e5.punch_in_zoom(cam, 92, 100, 1.1, back=1.8) if False else None
 e5.impact_shake(cam, 95, amp=0.022, dur=9, loc_amp=0.05)
-e5.handheld(cam, loc_amp=0.012, rot_amp=0.0035)
+e5.handheld(cam, loc_amp=0.012, rot_amp=0.0022)
 cam.data.dof.use_dof = False
 
 # --- render --------------------------------------------------------------------------------------
