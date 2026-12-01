@@ -444,3 +444,5 @@ Newest at the bottom. Each entry gives the date, the decision, who made it, and 
 
 - 1 Dec 2026: Leo's legs are now hip + knee joints and the upper body hangs on a waist torso pivot; `e5_leo.body()` is the required per-pose stance/twist/tilt/lean/head-lean call (CLAUDE.md, Engine 5 rule 7). Relay cut B is a purpose-built floor cross-section slab outside the arena (y -10) because an X-ray dive through the live floor kept clipping into empty grey; the EEVEE request maps BLENDER_EEVEE_NEXT to legacy EEVEE on the runners' Blender 4.0.
 - 1 Dec 2026: render-engine5.yml is pinned to ubuntu-24.04: the first Actions run showed ubuntu-latest is now 26.04 with Blender 5.0.1 (no BLENDER_EEVEE_NEXT id, materials lost blend_method), so zero frames rendered; 24.04's apt Blender is 4.0.2, the version the Engine 5 scripts are written for.
+
+- 1 Dec 2026: Added the Pengu Rukus Movement Rhythm (3 tiers) to the Engine 5 rules in CLAUDE.md. Reason: the owner wants a consistent walk / business / planted ratio. Ep8's VO-locked length is 85.2 s (the plan said 77 s): the natural VO ran long, so it was sped up 1.12x and re-slotted.

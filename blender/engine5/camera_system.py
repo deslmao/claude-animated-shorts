@@ -46,7 +46,12 @@ def cam_relay(segments, question, drift=(0.006, 0.002)):
     cams = []
     for k, sg in enumerate(segments):
         ln = sg.get("lens", (35, 35)); cam = _camera("RELAY", sg["f0"], sg["f1"], f"{question} (leg {k + 1}/{len(segments)})", ln[0])
-        e5.cam_move(cam, sg["f0"], sg["f1"], sg["p0"], sg["p1"], sg["t0"], sg["t1"], lens=ln, roll=sg.get("roll", (0.0, 0.0)), ease=sg.get("ease", "smooth")); _drift(cam, *drift, seed=sg["f0"]); cams.append(cam)
+        if "follow" in sg:                                                         # chase a moving object: a fixed offset from it, looking at it (+ look_offset)
+            sc = bpy.context.scene; prev = None
+            for f in range(sg["f0"], sg["f1"] + 1):
+                sc.frame_set(f); t = sg["follow"].matrix_world.translation; prev = _put(cam, f, t + Vector(sg.get("offset", (0.5, -0.8, 0.1))), t + Vector(sg.get("look_offset", (0, 0, 0))), ln[0] + (ln[1] - ln[0]) * (f - sg["f0"]) / max(1, sg["f1"] - sg["f0"]), 0.0, prev)
+            _drift(cam, *drift, seed=sg["f0"]); cams.append(cam); continue
+        e5.cam_move(cam, sg["f0"], sg["f1"], sg["p0"], sg["p1"], sg["t0"], sg["t1"], lens=ln, roll=sg.get("roll", (0.0, 0.0)), ease=sg.get("ease", "smooth"), tease=sg.get("tease")); _drift(cam, *drift, seed=sg["f0"]); cams.append(cam)
     return cams
 
 def cam_pov(f0, f1, eye, target, lens, question, eye_offset=(0, 0, 0), target_offset=(0, 0, 0), drift=(0.003, 0.0012)):

@@ -42,13 +42,13 @@ def curly_hair(parent, m, outline, seed=4):
     add_outline(h, outline)
     return h
 
-def make_leo(name="leo", outline=0.012, hoodie=(0.95, 0.72, 0.05)):
+def make_leo(name="leo", outline=0.012, hoodie=(0.95, 0.72, 0.05), skin=(0.58, 0.3, 0.12), hair="curly", hair_color=(0.05, 0.035, 0.03), jeans_color=(0.12, 0.24, 0.55), scale=1.0, brow_w=1.0, trim=None):
     c = Leo(); c.root = empty(name); c.squash = empty(name + "_squash", parent=c.root); c.breath = empty(name + "_breath", parent=c.squash); B = c.breath
-    skin = mat("skin", (0.58, 0.3, 0.12), 0.55, spec=0.35)                    # warm brown, matte: stays warm under cyan light
+    skin = mat("skin", skin, 0.55, spec=0.35)                    # warm brown, matte: stays warm under cyan light
     hd = mat("hoodie", hoodie, 0.95, spec=0.1)                                 # MATTE yellow
     hdd = mat("hoodie_dark", (0.8, 0.55, 0.03), 0.95, spec=0.1)
-    jeans, shoe = mat("jeans", (0.12, 0.24, 0.55), 0.8, spec=0.2), mat("shoe", (0.8, 0.8, 0.78), 0.55)
-    hairm, eyem, pup, brow, mo = mat("hair", (0.05, 0.035, 0.03), 0.55, spec=0.4), mat("eye", (1, 1, 1), 0.3), mat("pupil", (0.02, 0.015, 0.02), 0.3), mat("brow", (0.03, 0.02, 0.02), 0.6), mat("mouth", (0.18, 0.03, 0.04), 0.5)
+    jeans, shoe = mat("jeans", jeans_color, 0.8, spec=0.2), mat("shoe", (0.8, 0.8, 0.78), 0.55)
+    hairm, eyem, pup, brow, mo = mat("hair", hair_color, 0.55, spec=0.4), mat("eye", (1, 1, 1), 0.3), mat("pupil", (0.02, 0.015, 0.02), 0.3), mat("brow", (0.03, 0.02, 0.02), 0.6), mat("mouth", (0.18, 0.03, 0.04), 0.5)
     # torso (a short egg), hem, collar and the bunched hood behind the neck (hood DOWN)
     prim("sphere", "torso", hd, (0, 0, 0.7), (0.215, 0.155, 0.24), B, outline, subsurf=1)
     prim("cylinder", "hem", hdd, (0, 0, 0.5), (0.2, 0.15, 1), B, outline * 0.8, r=1.0, d=0.04)
@@ -58,14 +58,17 @@ def make_leo(name="leo", outline=0.012, hoodie=(0.95, 0.72, 0.05)):
     prim("sphere", "head", skin, (0, 0, 0.25), (0.235, 0.215, 0.265), c.head_pivot, outline, subsurf=2, seg=32, ring=20)
     prim("sphere", "nose", skin, (0, -0.205, 0.21), (0.035, 0.03, 0.035), c.head_pivot, 0.0, subsurf=1)
     for s in (-1, 1): prim("sphere", "ear", skin, (s * 0.232, 0.0, 0.245), (0.03, 0.02, 0.045), c.head_pivot, outline * 0.6)
-    curly_hair(c.head_pivot, hairm, outline * 0.8)
+    if hair == "curly": curly_hair(c.head_pivot, hairm, outline * 0.8)
+    elif hair == "slick": prim("sphere", "slick", hairm, (0, 0.03, 0.34), (0.245, 0.23, 0.2), c.head_pivot, outline * 0.8, subsurf=1)
+    elif hair == "spiky":
+        for k in range(9): a = k * 0.7; prim("cone" if False else "sphere", "spike", hairm, (math.cos(a) * 0.12, math.sin(a) * 0.1 + 0.02, 0.5 + 0.02 * (k % 3)), (0.05, 0.05, 0.12), c.head_pivot, outline * 0.6, seg=8, ring=6)
     c.lids, c.eyes, c.brows = [], [], []
     for s, nm in ((-1, "L"), (1, "R")):
         lid = empty(f"lid{nm}", (s * 0.08, -0.19, 0.285), c.head_pivot); c.lids.append(lid)
         e = prim("sphere", f"eye{nm}", eyem, (0, 0, 0), (0.048, 0.022, 0.058), lid); c.eyes.append(e)
         prim("sphere", f"pupil{nm}", pup, (s * -0.004, -0.018, 0), (0.022, 0.01, 0.03), lid)
         b = empty(f"brow{nm}", (s * 0.08, -0.2, 0.355), c.head_pivot); c.brows.append(b)
-        prim("cylinder", f"browmesh{nm}", brow, (0, 0, 0), (1, 1, 1), b, 0.0, r=0.011, d=0.085).rotation_euler = (0, math.radians(90), 0)
+        prim("cylinder", f"browmesh{nm}", brow, (0, 0, 0), (1, 1, 1), b, 0.0, r=0.011 * brow_w, d=0.085 * (1 + 0.4 * (brow_w - 1))).rotation_euler = (0, math.radians(90), 0)
     c.mouth_shape = empty("mouth_shape", (0, -0.205, 0.145), c.head_pivot); c.mouth = empty("mouth", (0, 0, 0), c.mouth_shape); c.mouth.scale = (1, 1, 0.2)
     prim("sphere", "mouthmesh", mo, (0, 0, 0), (0.05, 0.012, 0.045), c.mouth, 0.0)
     c.sh, c.el, c.hand = {}, {}, {}
@@ -90,6 +93,8 @@ def make_leo(name="leo", outline=0.012, hoodie=(0.95, 0.72, 0.05)):
     c.torso = empty(name + "_torso", (0, 0, 0.5), B); bpy.context.view_layer.update(); inv = c.torso.matrix_world.inverted()
     for o in list(bpy.data.objects):
         if o.parent == B and o != c.torso: o.parent = c.torso; o.matrix_parent_inverse = inv
+    if trim: prim("torus", "trim", mat("trim", trim, 0.4, 0.6), (0, 0, 0.74), (1, 0.75, 1), c.torso, outline * 0.6, R=0.21, r=0.018)
+    c.root.scale = (scale, scale, scale)
     return c
 
 # ---------------------------------------------------------------- poses
@@ -134,3 +139,16 @@ def body(c, frame, twist=0.0, tilt=0.0, lean=0.0, head_lean=0.0, stance=0.12, kL
     key(c.torso, "rotation_euler", twist, frame, 2); key(c.torso, "rotation_euler", tilt, frame, 1); key(c.torso, "rotation_euler", lean, frame, 0); key(c.head_pivot, "rotation_euler", head_lean, frame, 1)
     for nm, sg, kb in (("L", 1, kL), ("R", -1, kR)):
         key(c.hip[nm], "rotation_euler", sg * stance, frame, 1); key(c.hip[nm], "rotation_euler", -0.5 * kb, frame, 0); key(c.knee[nm], "rotation_euler", kb, frame, 0)
+
+
+def walk_cycle(c, f0, f1, step=9, amp=0.55, arm_swing=0.45, y=0.1):
+    """A walk cycle on the rig's hips / knees / arms between f0 and f1 (a new half-step every `step` frames); the caller moves the root. Ends with the legs neutral."""
+    f, sgn = f0, 1
+    while f <= f1:
+        for nm, sg in (("L", 1), ("R", -1)):
+            sw = sgn * sg
+            key(c.hip[nm], "rotation_euler", sw * amp, f, 0); key(c.knee[nm], "rotation_euler", max(0.0, -sw) * 0.7 + 0.12, f, 0)
+            key(c.sh[nm], "rotation_euler", -sw * arm_swing, f, 0); key(c.sh[nm], "rotation_euler", sg * -y if False else (0.1 if nm == "L" else -0.1), f, 1)
+        f += step; sgn = -sgn
+    for nm in ("L", "R"):
+        key(c.hip[nm], "rotation_euler", 0.0, f1 + step, 0); key(c.sh[nm], "rotation_euler", 0.0, f1 + step, 0)
