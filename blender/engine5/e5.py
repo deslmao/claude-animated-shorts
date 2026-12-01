@@ -33,11 +33,11 @@ def setup_scene(w=480, h=854, fps=30, frames=150, samples=24, world=(0.012, 0.01
     if NEXT: add_glare(sc)
     return sc
 
-def add_glare(sc, threshold=1.0, size=7, mix=-0.6):
+def add_glare(sc, threshold=1.0, size=7, mix=-0.6, quality="HIGH"):
     """Compositor Glare (Fog Glow): the bloom path for Blender >= 4.2, optional extra pop on 4.0."""
     sc.use_nodes = True; nt = sc.node_tree; nt.nodes.clear()
     rl, gl, out = nt.nodes.new("CompositorNodeRLayers"), nt.nodes.new("CompositorNodeGlare"), nt.nodes.new("CompositorNodeComposite")
-    gl.glare_type, gl.quality, gl.threshold, gl.size, gl.mix = "FOG_GLOW", "HIGH", threshold, size, mix
+    gl.glare_type, gl.quality, gl.threshold, gl.size, gl.mix = "FOG_GLOW", quality, threshold, size, mix
     nt.links.new(rl.outputs["Image"], gl.inputs["Image"]); nt.links.new(gl.outputs["Image"], out.inputs["Image"])
 
 def aim(obj, target, up="Y"):
@@ -104,9 +104,9 @@ def schedule_blinks(f0, f1, fps=30, seed=7, gap=(2.0, 4.0)):
     while t < f1: out.append(int(t)); t += fps * r.uniform(*gap)
     return out
 
-def auto_blink(lids, f0, f1, fps=30, seed=7):
+def auto_blink(lids, f0, f1, fps=30, seed=7, gap=(2.0, 4.0)):
     """`lids`: empties whose Z scale closes the eye (parents of the eye meshes). A blink every 2-4 s: 2 frames down, 2 frames up (linear: a blink is fast and snappy)."""
-    for t in schedule_blinks(f0, f1, fps, seed):
+    for t in schedule_blinks(f0, f1, fps, seed, gap):
         for lid in lids:
             for f, v in ((t - 1, 1.0), (t + 1, 0.08), (t + 3, 1.0)):
                 lid.scale[2] = v; lid.keyframe_insert("scale", index=2, frame=f)
@@ -176,14 +176,53 @@ def slow_orbit(cam, target, f0, f1, degrees=14.0, look=None):
 
 def handheld(cam, loc_amp=0.014, rot_amp=0.0035, scale=26.0, seed=11):
     """Noise F-curve modifier on every camera location / rotation channel: natural handheld drift, no dead shots. Run it AFTER the other camera animation."""
-    for p in ("location", "rotation_euler"):
-        for i in range(3): cam.keyframe_insert(p, index=i, frame=bpy.context.scene.frame_start)
+    if not (cam.animation_data and cam.animation_data.action):
+        for p in ("location", "rotation_euler"):
+            for i in range(3): cam.keyframe_insert(p, index=i, frame=bpy.context.scene.frame_start)
     for fc in cam.animation_data.action.fcurves:
         if fc.data_path not in ("location", "rotation_euler"): continue
         m = fc.modifiers.new("NOISE"); m.scale = scale * (1 + 0.23 * fc.array_index); m.phase = seed * 3.7 + fc.array_index * 11.0 + (5 if fc.data_path == "location" else 0)
         m.strength, m.depth = (loc_amp if fc.data_path == "location" else rot_amp), 1
 
-def new_camera(loc, target, lens=40):
-    cd = bpy.data.cameras.new("e5cam"); cd.lens = lens; cd.sensor_fit = "HORIZONTAL"; cd.sensor_width = 36
-    co = bpy.data.objects.new("e5cam", cd); co.location = loc; bpy.context.scene.collection.objects.link(co); aim(co, target); bpy.context.scene.camera = co
+def new_camera(loc, target, lens=40, name="e5cam", make_active=True):
+    cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_fit = "HORIZONTAL"; cd.sensor_width = 36
+    co = bpy.data.objects.new(name, cd); co.location = loc; bpy.context.scene.collection.objects.link(co); aim(co, target)
+    if make_active: bpy.context.scene.camera = co
     return co
+
+
+def _smooth(u): return u * u * (3 - 2 * u)
+EASE = {"smooth": _smooth, "linear": lambda u: u, "out": lambda u: 1 - (1 - u) ** 3, "in": lambda u: u ** 3, "whip": lambda u: 1 - (1 - u) ** 5}
+
+def cam_move(cam, f0, f1, p0, p1, t0, t1, lens=(35, 35), roll=(0.0, 0.0), ease="smooth", tease=None):
+    """One shot's camera: position and look-at target glide from (p0, t0) to (p1, t1) with an easing, lens and Dutch roll (radians) keyed on every frame.
+    `tease` = a different easing for the target (a whip-pan: the camera stays, the target swings fast)."""
+    from mathutils import Quaternion, Euler
+    E, TE = EASE[ease], EASE[tease or ease]; prev = None
+    for f in range(f0, f1 + 1):
+        u = (f - f0) / max(1, f1 - f0); e, te = E(u), TE(u)
+        pos = Vector(p0).lerp(Vector(p1), e); tgt = Vector(t0).lerp(Vector(t1), te)
+        q = (tgt - pos).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), roll[0] + (roll[1] - roll[0]) * e)
+        eu = q.to_euler("XYZ", prev) if prev else q.to_euler("XYZ"); prev = eu
+        cam.location, cam.rotation_euler = pos, eu; cam.data.lens = lens[0] + (lens[1] - lens[0]) * e
+        cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f); cam.data.keyframe_insert("lens", frame=f)
+
+def cam_orbit(cam, f0, f1, centre, radius, az, height, lens=(35, 35), roll=(0.0, 0.0), look=None, ease="smooth", radius_to=None):
+    """An orbit around `centre`: azimuth (degrees, 0 = looking along +Y from the -Y side) az[0] -> az[1], height h0 -> h1, radius -> radius_to."""
+    from mathutils import Quaternion
+    c = Vector(centre); prev = None
+    for f in range(f0, f1 + 1):
+        u = (f - f0) / max(1, f1 - f0); e = EASE[ease](u); a = math.radians(az[0] + (az[1] - az[0]) * e); r = radius + ((radius_to if radius_to else radius) - radius) * e
+        pos = c + Vector((math.sin(a) * r, -math.cos(a) * r, 0)); pos.z = height[0] + (height[1] - height[0]) * e
+        tgt = Vector(look) if look is not None else c
+        q = (tgt - pos).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), roll[0] + (roll[1] - roll[0]) * e)
+        eu = q.to_euler("XYZ", prev) if prev else q.to_euler("XYZ"); prev = eu
+        cam.location, cam.rotation_euler = pos, eu; cam.data.lens = lens[0] + (lens[1] - lens[0]) * e
+        cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f); cam.data.keyframe_insert("lens", frame=f)
+
+def bind_camera(cam, frame, name):
+    """Timeline marker bound to a camera: the shot cut (the renderer switches the active camera at `frame`)."""
+    m = bpy.context.scene.timeline_markers.new(name, frame=frame); m.camera = cam
+
+def world_pos(obj, frame):
+    bpy.context.scene.frame_set(frame); return obj.matrix_world.translation.copy()
