@@ -47,7 +47,7 @@ def make_leo(name="leo", outline=0.012, hoodie=(0.95, 0.72, 0.05)):
     skin = mat("skin", (0.58, 0.3, 0.12), 0.55, spec=0.35)                    # warm brown, matte: stays warm under cyan light
     hd = mat("hoodie", hoodie, 0.95, spec=0.1)                                 # MATTE yellow
     hdd = mat("hoodie_dark", (0.8, 0.55, 0.03), 0.95, spec=0.1)
-    jeans, shoe = mat("jeans", (0.12, 0.24, 0.55), 0.8, spec=0.2), mat("shoe", (0.92, 0.92, 0.9), 0.5)
+    jeans, shoe = mat("jeans", (0.12, 0.24, 0.55), 0.8, spec=0.2), mat("shoe", (0.8, 0.8, 0.78), 0.55)
     hairm, eyem, pup, brow, mo = mat("hair", (0.05, 0.035, 0.03), 0.55, spec=0.4), mat("eye", (1, 1, 1), 0.3), mat("pupil", (0.02, 0.015, 0.02), 0.3), mat("brow", (0.03, 0.02, 0.02), 0.6), mat("mouth", (0.18, 0.03, 0.04), 0.5)
     # torso (a short egg), hem, collar and the bunched hood behind the neck (hood DOWN)
     prim("sphere", "torso", hd, (0, 0, 0.7), (0.215, 0.155, 0.24), B, outline, subsurf=1)
@@ -71,8 +71,10 @@ def make_leo(name="leo", outline=0.012, hoodie=(0.95, 0.72, 0.05)):
     c.sh, c.el, c.hand = {}, {}, {}
     for s, nm in ((-1, "L"), (1, "R")):                    # nm "R" = the screen-right arm (+x)
         sp = empty(f"shoulder{nm}", (s * 0.2, 0, 0.84), B); c.sh[nm] = sp
+        prim("sphere", f"shjoint{nm}", hd, (0, 0, 0), (1, 1, 1), sp, outline * 0.7, r=0.056, seg=16, ring=10)      # spherical shoulder joint: the sleeve blends into the torso
         prim("cylinder", f"arm{nm}", hd, (0, 0, -0.1), (1, 1, 1), sp, outline * 0.7, r=0.038, d=0.2)
         ep = empty(f"elbow{nm}", (0, 0, -0.2), sp); c.el[nm] = ep
+        prim("sphere", f"eljoint{nm}", hd, (0, 0, 0), (1, 1, 1), ep, outline * 0.6, r=0.04, seg=12, ring=8)
         prim("cylinder", f"fore{nm}", hd, (0, 0, -0.1), (1, 1, 1), ep, outline * 0.7, r=0.033, d=0.2)
         c.hand[nm] = empty(f"hand{nm}", (0, 0, -0.235), ep)
         prim("sphere", f"palm{nm}", skin, (0, 0, 0), (0.044, 0.04, 0.046), c.hand[nm], outline * 0.6)
