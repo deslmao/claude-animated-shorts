@@ -1,0 +1,89 @@
+name: Render Engine 5.0 scene (parallel Blender matrix)
+
+# Renders an Engine 5.0 Blender scene (tests/engine5-*/ ...) as 10 parallel chunks, then stitches the PNG frames (+ audio if the scene folder has audio.wav/mp3/m4a)
+# into output.mp4. The scene script is the first *.py in `scene_dir` that supports --start-frame (camera_test.py, showcase.py, ...).
+on:
+  workflow_dispatch:
+    inputs:
+      scene_dir:
+        description: Scene folder (holds the Blender script, optional audio.*)
+        default: tests/engine5-10s-camera-test
+        required: true
+      engine:
+        description: Render engine
+        type: choice
+        options: [BLENDER_WORKBENCH, BLENDER_EEVEE_NEXT]
+        default: BLENDER_WORKBENCH
+      total_frames:
+        description: Total frames of the scene
+        default: "300"
+        required: true
+
+jobs:
+  render-chunks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender + headless GL (once per runner)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends blender xvfb libgl1-mesa-dri libegl1
+          blender --version | head -1
+      - name: Work out this chunk's frame slice
+        id: slice
+        run: |
+          T=${{ inputs.total_frames }}; N=10; C=${{ matrix.chunk }}
+          SIZE=$(( (T + N - 1) / N ))
+          START=$(( C * SIZE + 1 )); END=$(( (C + 1) * SIZE )); [ $END -gt $T ] && END=$T
+          echo "start=$START" >> "$GITHUB_OUTPUT"; echo "end=$END" >> "$GITHUB_OUTPUT"
+          echo "chunk $C renders frames $START-$END of $T"
+      - name: Render the slice
+        run: |
+          DIR="${{ inputs.scene_dir }}"; S=${{ steps.slice.outputs.start }}; E=${{ steps.slice.outputs.end }}
+          ENTRY=$(grep -l -e '--start-frame' "$DIR"/*.py | head -1)
+          [ -n "$ENTRY" ] || { echo "no script in $DIR supports --start-frame"; exit 1; }
+          mkdir -p frames
+          if [ "$S" -le "$E" ]; then
+            xvfb-run -a blender -b --python "$ENTRY" -- --start-frame "$S" --end-frame "$E" --engine "${{ inputs.engine }}" --out "$PWD/frames"
+          fi
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-chunk-${{ matrix.chunk }}
+          path: frames/*.png
+          if-no-files-found: ignore
+          retention-days: 3
+
+  stitch-video:
+    needs: render-chunks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-chunk-*
+          path: frames
+          merge-multiple: true
+      - name: Stitch frames (+ audio if present) into output.mp4 at 30 fps
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y --no-install-recommends ffmpeg
+          DIR="${{ inputs.scene_dir }}"
+          echo "frames: $(ls frames | wc -l) of ${{ inputs.total_frames }}"
+          AUDIO=$(find "$DIR" -maxdepth 2 \( -name 'audio.wav' -o -name 'audio.mp3' -o -name 'audio.m4a' \) | head -1)
+          if [ -n "$AUDIO" ]; then
+            echo "audio: $AUDIO"
+            ffmpeg -y -framerate 30 -i frames/f_%04d.png -i "$AUDIO" -map 0:v -map 1:a -shortest -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac output.mp4
+          else
+            echo "no audio track in $DIR"
+            ffmpeg -y -framerate 30 -i frames/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 output.mp4
+          fi
+          ls -la output.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: output-mp4
+          path: output.mp4
+          retention-days: 14

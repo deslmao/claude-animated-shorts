@@ -58,7 +58,7 @@ ck, geo, wf, xr = tn.nodes.new("ShaderNodeTexChecker"), tn.nodes.new("ShaderNode
 xr.name = "xray"; wf.inputs["Size"].default_value = 0.025; wf.use_pixel_size = False
 ck.inputs["Scale"].default_value = 0.5; ck.inputs["Color1"].default_value = (0.07, 0.06, 0.11, 1); ck.inputs["Color2"].default_value = (0.1, 0.085, 0.16, 1)
 tco = tn.nodes.new("ShaderNodeTexCoord"); tn.links.new(tco.outputs["Object"], ck.inputs["Vector"]); tn.links.new(ck.outputs["Color"], bs.inputs["Base Color"])
-bs.inputs["Roughness"].default_value = 0.14; bs.inputs["Specular IOR Level"].default_value = 0.9
+bs.inputs["Roughness"].default_value = 0.3; bs.inputs["Specular IOR Level"].default_value = 0.7
 mth = tn.nodes.new("ShaderNodeMath"); mth.operation = "MULTIPLY"; tn.links.new(xr.outputs[0], mth.inputs[0]); mth.inputs[1].default_value = 0.9           # alpha loss = xray * 0.9 (edges stay solid)
 inv = tn.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0; tn.links.new(mth.outputs[0], inv.inputs[1])
 a2 = tn.nodes.new("ShaderNodeMath"); a2.operation = "MAXIMUM"; tn.links.new(inv.outputs[0], a2.inputs[0]); tn.links.new(wf.outputs[0], a2.inputs[1]); tn.links.new(a2.outputs[0], bs.inputs["Alpha"])
@@ -286,6 +286,8 @@ for f, v in ((1, 0), (483, 0), (487, 1400), (520, 600), (560, 450), (600, 400)):
 for f, v in ((1, 3.0), (536, 3.0), (548, 0.12), (600, 0.12)): keyo.data.energy = v; keyo.data.keyframe_insert("energy", frame=f)
 for f, v in ((1, 45), (536, 45), (548, 1), (600, 1)): fillo.data.energy = v; fillo.data.keyframe_insert("energy", frame=f)
 for f, v in ((1, 900), (478, 900), (490, 250), (600, 250)): rimo.data.energy = v; rimo.data.keyframe_insert("energy", frame=f)
+facefill = light("AREA", "facefill", (0.5, -2.6, 1.5), (1.0, 0.86, 0.72), 0, size=1.8, size_y=1.8); e5.aim(facefill, (LX, 0, 1.15))
+for f, v in ((1, 0), (478, 0), (492, 90), (600, 90)): facefill.data.energy = v; facefill.data.keyframe_insert("energy", frame=f)
 # the toss: the watch leaves the hand at 556 and is caught at 590
 bpy.context.scene.frame_set(556); P0 = anchor.matrix_world.translation.copy(); bpy.context.scene.frame_set(590); P1 = anchor.matrix_world.translation.copy()
 for f, v in ((1, 1.0), (555, 1.0), (556, 0.0), (589, 0.0), (590, 1.0)): cn.influence = v; cn.keyframe_insert("influence", frame=f)
@@ -305,15 +307,15 @@ def shot(n, f0, f1, build, dof=None, shake=None, hh=(0.012, 0.0035)):
     e5.handheld(cam, loc_amp=hh[0], rot_amp=hh[1], seed=n * 7)
     shots.append(cam)
 LEOC = Vector((LX, 0, 0.85))
-shot(1, 1, 60, lambda c: e5.cam_move(c, 1, 60, (0.9, -4.4, 0.22), (0.5, -2.7, 0.28), (0.0, 0, 0.85), (-0.1, 0, 0.9), lens=(26, 30), roll=(-0.05, 0.03)), shake=(30, dict(amp=0.03, dur=9, loc_amp=0.07)))
+shot(1, 1, 60, lambda c: e5.cam_move(c, 1, 60, (0.9, -3.0, 0.25), (0.45, -1.9, 0.3), (0.0, 0, 0.8), (-0.1, 0, 0.85), lens=(28, 32), roll=(-0.05, 0.03)), shake=(30, dict(amp=0.03, dur=9, loc_amp=0.07)))
 shot(2, 61, 120, lambda c: e5.cam_orbit(c, 61, 120, HEAD, 1.15, (-42, 30), (1.15, 1.3), lens=(60, 55)))
-shot(3, 121, 180, lambda c: e5.cam_move(c, 121, 180, (2.7, -1.5, 0.5), (2.3, -2.2, 0.48), (-0.05, -0.4, 0.45), (-0.1, -0.5, 0.4), lens=(30, 32), roll=(0.22, 0.12)))
+shot(3, 121, 180, lambda c: e5.cam_move(c, 121, 180, (1.9, -1.0, 0.6), (1.6, -1.5, 0.6), (-0.05, -0.4, 0.55), (-0.1, -0.5, 0.5), lens=(30, 32), roll=(0.22, 0.12)))
 shot(4, 181, 240, lambda c: e5.cam_move(c, 181, 240, (1.3, -2.6, 1.6), (0.9, -0.5, -0.27), (0.3, -0.3, 0.0), (0.9, 3.0, -0.45), lens=(26, 22), ease="smooth"))
 shot(5, 241, 300, lambda c: e5.cam_move(c, 241, 300, Wm + Vector((0.2, -0.55, 0.12)), Wm + Vector((0.012, -0.08, 0.006)), Wm, Wm + Vector((-0.004, 0, 0.003)), lens=(50, 90), ease="in"), hh=(0.002, 0.0006))
 shot(6, 301, 360, lambda c: e5.cam_move(c, 301, 360, Wm + Vector((0.0, -0.14, 0.012)), Wm + Vector((0.003, -0.125, 0.012)), Wm + Vector((0, 0, 0.012)), Wm + Vector((0, 0, 0.014)), lens=(60, 64)), hh=(0.0012, 0.0005))
-shot(7, 361, 420, lambda c: e5.cam_move(c, 361, 420, (2.4, -2.3, 0.95), (1.9, -1.9, 0.98), (5.0, -2.3, 0.95), (LX - 0.2, -0.5, 0.95), lens=(28, 30), ease="smooth", tease="whip") if not SP.get("dbg7") else e5.cam_move(c, 361, 420, (1.5, -1.0, 0.9), (1.5, -1.0, 0.9), (LX, -0.3, 0.8), (LX, -0.3, 0.8), lens=(30, 30)))
+shot(7, 361, 420, lambda c: e5.cam_move(c, 361, 420, (1.7, -1.5, 0.95), (1.4, -1.3, 0.98), (5.0, -2.3, 0.95), (LX - 0.1, -0.4, 0.9), lens=(30, 32), ease="smooth", tease="whip") if not SP.get("dbg7") else e5.cam_move(c, 361, 420, (1.5, -1.0, 0.9), (1.5, -1.0, 0.9), (LX, -0.3, 0.8), (LX, -0.3, 0.8), lens=(30, 30)))
 shot(8, 421, 480, lambda c: e5.cam_move(c, 421, 480, (0.0, -1.2, 5.4), (0.0, -3.6, 2.1), (0, 0, 0), (0, 0.4, 0.1), lens=(24, 28), roll=(-0.06, 0.0)))
-shot(9, 481, 540, lambda c: e5.cam_orbit(c, 481, 540, Vector((0, 0.8, 0.9)), 4.4, (-55, 38), (0.3, 0.6), lens=(20, 22), roll=(0.07, -0.07), radius_to=3.4), shake=(484, dict(amp=0.055, dur=10, loc_amp=0.1)))
+shot(9, 481, 540, lambda c: e5.cam_orbit(c, 481, 540, Vector((0, 0.8, 0.9)), 3.4, (-55, 38), (0.35, 0.7), lens=(26, 28), roll=(0.07, -0.07), radius_to=2.8), shake=(484, dict(amp=0.055, dur=10, loc_amp=0.1)))
 shot(10, 541, 600, lambda c: e5.cam_move(c, 541, 600, (0.45, -4.4, 0.85), (0.05, -2.3, 1.0), (LX, 0, 0.9), (LX, 0, 1.0), lens=(40, 52)))
 for nm in SP.get("kill", "").split(","):                                                       # debugging aid: kill=pit,rim,detl,key,fill ... hides those lights
     if nm and nm in bpy.data.objects: bpy.data.objects[nm].hide_render = True
@@ -324,5 +326,6 @@ if arg("--still"):
     for f in (int(x) for x in arg("--still").split(",")):
         sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f"still_{f:03d}.png"); bpy.ops.render.render(write_still=True)
 else:
-    a, b = (int(x) for x in arg("--frames", f"1-{FR}").split("-")); sc.frame_start, sc.frame_end = a, b
-    sc.render.filepath = os.path.join(OUT, "f_"); bpy.ops.render.render(animation=True)
+    a, b = (int(x) for x in arg("--frames", f"1-{FR}").split("-")); a, b = int(arg("--start-frame", a)), min(FR, int(arg("--end-frame", b))); sc.frame_start, sc.frame_end = a, b
+    if arg("--engine") and arg("--engine") != "BLENDER_WORKBENCH": sc.render.engine = arg("--engine") if (arg("--engine") != "BLENDER_EEVEE_NEXT" or e5.NEXT) else "BLENDER_EEVEE"      # workbench is not supported for this scene: it falls back to EEVEE
+    if a <= b: sc.render.filepath = os.path.join(OUT, "f_"); bpy.ops.render.render(animation=True)

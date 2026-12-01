@@ -226,3 +226,25 @@ def bind_camera(cam, frame, name):
 
 def world_pos(obj, frame):
     bpy.context.scene.frame_set(frame); return obj.matrix_world.translation.copy()
+
+def workbench_look(sc, bg=(0.1, 0.09, 0.16)):
+    """Fast playblast look (Workbench): flat studio shading with material colours, screen-space object outlines, no EEVEE. Run `workbench_colors()` after the scene is built."""
+    sc.render.engine = "BLENDER_WORKBENCH"; sc.use_nodes = False
+    sh = sc.display.shading; sh.light, sh.color_type, sh.show_object_outline, sh.object_outline_color, sh.show_shadows, sh.show_cavity = "STUDIO", "MATERIAL", True, (0, 0, 0), False, False
+    for o in bpy.data.objects:                                                    # Workbench ignores backface culling: the inverted hulls would render as solid black, so the screen-space outline replaces them
+        for m in o.modifiers:
+            if m.name == "e5outline": m.show_render = m.show_viewport = False
+    sc.display.render_aa = "8"; sc.world.color = bg; sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "None"
+
+def workbench_colors():
+    """Workbench ignores shader nodes, so copy each material's base / emission colour into its viewport colour (alpha from the Principled alpha or the mix factor)."""
+    for m in bpy.data.materials:
+        if not m.use_nodes: continue
+        nt = m.node_tree; pb = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None); em = next((n for n in nt.nodes if n.type == "EMISSION"), None)
+        if pb:
+            c = list(pb.inputs["Base Color"].default_value); es = pb.inputs["Emission Strength"].default_value if "Emission Strength" in pb.inputs else 0
+            if es > 0.2: c = list(pb.inputs["Emission Color"].default_value)
+            m.diffuse_color = (c[0], c[1], c[2], pb.inputs["Alpha"].default_value)
+        elif em:
+            c = list(em.inputs["Color"].default_value); mx = next((n for n in nt.nodes if n.type == "MIX_SHADER"), None)
+            m.diffuse_color = (c[0], c[1], c[2], mx.inputs[0].default_value if mx else 1.0)
