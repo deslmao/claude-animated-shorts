@@ -78,9 +78,18 @@ def make_leo(name="leo", outline=0.012, hoodie=(0.95, 0.72, 0.05)):
         prim("cylinder", f"fore{nm}", hd, (0, 0, -0.1), (1, 1, 1), ep, outline * 0.7, r=0.033, d=0.2)
         c.hand[nm] = empty(f"hand{nm}", (0, 0, -0.235), ep)
         prim("sphere", f"palm{nm}", skin, (0, 0, 0), (0.044, 0.04, 0.046), c.hand[nm], outline * 0.6)
-    for s in (-1, 1):
-        prim("cylinder", "leg", jeans, (s * 0.07, 0, 0.26), (1, 1, 1), c.squash, outline * 0.8, r=0.042, d=0.5)
-        prim("sphere", "shoe", shoe, (s * 0.07, -0.04, 0.04), (0.055, 0.1, 0.045), c.squash, outline * 0.8)
+    c.hip, c.knee = {}, {}
+    for s, nm in ((-1, "L"), (1, "R")):
+        hp = empty(f"hip{nm}", (s * 0.07, 0, 0.5), c.squash); c.hip[nm] = hp
+        prim("cylinder", f"thigh{nm}", jeans, (0, 0, -0.125), (1, 1, 1), hp, outline * 0.8, r=0.046, d=0.25)
+        kn = empty(f"knee{nm}", (0, 0, -0.25), hp); c.knee[nm] = kn
+        prim("sphere", f"kneejoint{nm}", jeans, (0, 0, 0), (1, 1, 1), kn, 0.0, r=0.043, seg=12, ring=8)
+        prim("cylinder", f"shin{nm}", jeans, (0, 0, -0.125), (1, 1, 1), kn, outline * 0.8, r=0.041, d=0.25)
+        prim("sphere", f"shoe{nm}", shoe, (0, -0.04, -0.235), (0.055, 0.1, 0.045), kn, outline * 0.8)
+    # a torso pivot at the hips: everything above the waist twists, tilts and leans on it (the silhouette is never a toy soldier)
+    c.torso = empty(name + "_torso", (0, 0, 0.5), B); bpy.context.view_layer.update(); inv = c.torso.matrix_world.inverted()
+    for o in list(bpy.data.objects):
+        if o.parent == B and o != c.torso: o.parent = c.torso; o.matrix_parent_inverse = inv
     return c
 
 # ---------------------------------------------------------------- poses
@@ -109,10 +118,19 @@ def eyes_wide(c, frame, v):
     for e in c.eyes:
         key(e, "scale", 0.048 * (1 + 0.1 * (v - 1)), frame, 0); key(e, "scale", 0.058 * v, frame, 2)
 
-def head(c, frame, rx=0.0, rz=0.0, ry=0.0):
-    key(c.head_pivot, "rotation_euler", rx, frame, 0); key(c.head_pivot, "rotation_euler", ry, frame, 1); key(c.head_pivot, "rotation_euler", rz, frame, 2)
+def head(c, frame, rx=0.0, rz=0.0, ry=None):
+    key(c.head_pivot, "rotation_euler", rx, frame, 0); key(c.head_pivot, "rotation_euler", rz, frame, 2)
+    if ry is not None: key(c.head_pivot, "rotation_euler", ry, frame, 1)
 
 def impact_pop(c, frame, sx=1.1, sz=0.9, settle=6):
     c.squash.scale = (1, 1, 1); c.squash.keyframe_insert("scale", frame=frame - 1)
     c.squash.scale = (sx, 1, sz); c.squash.keyframe_insert("scale", frame=frame + 1)
     c.squash.scale = (1, 1, 1); c.squash.keyframe_insert("scale", frame=frame + settle)
+
+
+def body(c, frame, twist=0.0, tilt=0.0, lean=0.0, head_lean=0.0, stance=0.12, kL=0.08, kR=0.2):
+    """DYNAMIC BODY ACTING (Engine 5 rule): every pose keys a relaxed stance (feet apart, knees angled, weight on one leg), a torso twist, a shoulder tilt (torso roll), a forward/back lean and
+    a head lean, so Leo's silhouette changes from shot to shot. twist: + turns the chest toward screen-right; tilt: + rolls the shoulders toward screen-left; lean: + leans toward the camera."""
+    key(c.torso, "rotation_euler", twist, frame, 2); key(c.torso, "rotation_euler", tilt, frame, 1); key(c.torso, "rotation_euler", lean, frame, 0); key(c.head_pivot, "rotation_euler", head_lean, frame, 1)
+    for nm, sg, kb in (("L", 1, kL), ("R", -1, kR)):
+        key(c.hip[nm], "rotation_euler", sg * stance, frame, 1); key(c.hip[nm], "rotation_euler", -0.5 * kb, frame, 0); key(c.knee[nm], "rotation_euler", kb, frame, 0)

@@ -1,5 +1,5 @@
 {
   "scene_dir": "tests/engine5-10s-camera-test",
-  "engine": "BLENDER_WORKBENCH",
+  "engine": "BLENDER_EEVEE_NEXT",
   "total_frames": 300
 }
