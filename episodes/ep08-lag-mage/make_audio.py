@@ -13,20 +13,20 @@ rng = np.random.default_rng(8)
 # ---------------------------------------------------------------- VO segments: (clip id, breathing pause BEFORE it in s)
 SHOTS = {
  1: dict(lead=0.4, tail=0.6, segs=[("s01a", 0), ("s01b", 0.55)]),
- 2: dict(lead=0.15, tail=0.7, segs=[("s02a", 0), ("s02b", 0.45), ("s02c", 0.3), ("s02d", 0.55), ("s02e", 0.35), ("s02f", 0.45), ("s02g", 0.5), ("s02h", 0.4)]),
- 3: dict(lead=0.2, tail=0.7, segs=[("s03a", 0), ("s03b", 0.45), ("s03c", 0.4), ("s03d", 0.5), ("s03e", 0.55)]),
- 4: dict(lead=0.2, tail=0.8, segs=[("s04a", 0), ("s04b", 0.5), ("s04c", 0.55)]),
- 5: dict(lead=0.4, tail=1.0, segs=[("s05a", 0), ("s05b", 0.45), ("s05c", 0.5), ("s05d", 0.4)]),
+ 2: dict(lead=0.15, tail=0.7, segs=[("s02a", 0), ("s02b", 0.2), ("s02c", 0.15), ("s02d", 0.25), ("s02e", 0.2), ("s02f", 0.2), ("s02g", 0.25), ("s02h", 0.5)]),
+ 3: dict(lead=0.2, tail=0.7, segs=[("s03a", 0), ("s03b", 0.2), ("s03c", 0.2), ("s03d", 0.45), ("s03e", 0.4)]),
+ 4: dict(lead=0.2, tail=0.8, segs=[("s04a", 0), ("s04b", 0.2), ("s04c", 0.35)]),
+ 5: dict(lead=0.4, tail=1.0, segs=[("s05a", 0), ("s05b", 0.2), ("s05c", 0.2), ("s05d", 0.25)]),
  6: dict(lead=1.0, tail=1.3, segs=[("s06a", 0)]),
- 7: dict(lead=0.35, tail=0.6, segs=[("s07a", 0), ("s07b", 0.5)]),
- 8: dict(lead=0.2, tail=0.7, segs=[("s08a", 0), ("s08b", 0.45), ("s08c", 0.5)]),
+ 7: dict(lead=0.35, tail=0.6, segs=[("s07a", 0), ("s07b", 0.25)]),
+ 8: dict(lead=0.2, tail=0.7, segs=[("s08a", 0), ("s08b", 0.2), ("s08c", 0.45)]),
  9: dict(lead=0.3, tail=0.9, segs=[("s09a", 0)]),
- 10: dict(lead=1.0, tail=0.9, segs=[("s10a", 0), ("s10b", 0.5)]),
+ 10: dict(lead=1.0, tail=0.9, segs=[("s10a", 0), ("s10b", 0.35)]),
  11: dict(lead=0.15, slot=3.4, segs=[("s11a", 0)]),
  12: dict(slot=3.3, segs=[]),
  13: dict(lead=0.5, tail=2.3, segs=[("s13a", 0), ("s13b", 0.5)]),
  14: dict(slot=5.0, segs=[]),
- 15: dict(lead=0.5, tail=1.9, segs=[("s15a", 0), ("s15b", 0.5), ("c15", 0.45)]),
+ 15: dict(lead=0.5, tail=1.9, segs=[("s15a", 0), ("s15b", 0.25), ("c15", 0.4)]),
 }
 def clipinfo(n):
     p = os.path.join(HERE, "assets", "vo", n)
@@ -92,6 +92,7 @@ def tick(t, g=0.6): synth(t, sine(2400, 0.04) * env(int(0.04 * SR), 0.0005, 0.01
 def plink(t, g=0.35): synth(t, sine(1800, 0.25, 1500) * env(int(0.25 * SR), 0.001, 0.07), g)
 def chime(t, f, g=0.22): synth(t, (sine(f, 0.4) + 0.4 * sine(2 * f, 0.4)) * env(int(0.4 * SR), 0.002, 0.12), g)
 def bloop(t, f, g=0.22): synth(t, sine(f, 0.12, f * 0.5) * env(int(0.12 * SR), 0.002, 0.05), g)
+def zap(t, g=0.35): synth(t, sine(2400, 0.2, 450) * env(int(0.2 * SR), 0.001, 0.07), g, True); synth(t, noise(0.14) * env(int(0.14 * SR), 0.0005, 0.035), g * 0.45, True); synth(t + 0.02, sine(5200, 0.06, 1800) * env(int(0.06 * SR), 0.0005, 0.02), g * 0.3, True)   # pure synthesised electric zap, zero vocals
 def crackle(t, d=0.25, g=0.2): synth(t, noise(d) * env(int(d * SR), 0.001, d * 0.25) * (rng.random(int(d * SR)) > 0.6), g, True)
 def rms_norm(x, target=0.1, thr=0.01):
     a = x[np.abs(x) > thr]; return x * (target / max(1e-6, np.sqrt(np.mean(a ** 2)))) if len(a) else x
@@ -132,12 +133,12 @@ sfx("explosion-boost", vt("s03d", "burned") - 0.02, 0.9, 1.8, True); sfx("sizzle
 synth(vt("s04a", "locker", end=True) + 0.04, sine(1500, 0.03) * env(int(0.03 * SR), 0.0005, 0.01), 0.35); whoosh(vt("s04b", "five") - 0.1, 0.5, 0.22)
 TP = vt("s04b", "sophomore", end=True)
 sfx("metal-pipe", TP + 0.06, 0.85, 2.0, True); sfx("cartoon-bonk", TP + 0.42, 0.6, accent=True); sfx("sitcom-laugh", TP + 0.5, 0.22, 1.0)
-sfx("bruh", vt("s04c", "powerless", end=True) + 0.1, 0.55, accent=True)
+sfx("bruh", vt("s04c", "powerless", end=True) + 0.1, 0.55, 0.5, True)               # ONE bruh: the clip is capped at 0.5 s (its tail holds a second blip that used to spill into shot 5)
 # S5 tunnel + past-duel flashback: footsteps, title hit, clashing beams, A+ ding, rock smash + vine boom on the pillar
 for k in range(10): synth(s(5) + 0.4 + k * 0.5, lp(noise(0.07), 700) * env(int(0.07 * SR), 0.002, 0.03), 0.16)
 sfx("low-bass-hit", vt("s05a", "duel"), 0.7, accent=True)
 bc = vt("s05b", "fight")
-for k in range(9): sfx("electric-zap", bc + k * 0.22, 0.14, 0.5); crackle(bc + k * 0.22, 0.2, 0.18)
+for k in range(9): zap(bc + k * 0.22, 0.14); crackle(bc + k * 0.22, 0.2, 0.18)
 put(sfx_bus, bc, lp(noise(2.0), 1500) * np.minimum(1, np.arange(int(2.0 * SR)) / (0.3 * SR)) * 0.08)
 sfx("goofy-ding", vt("s05c", "grades", end=True) + 0.05, 0.5, 1.2, True)
 PW = vt("s05d", "power", end=True); sfx("rock-smash", PW + 0.05, 0.9, 1.8, True); sfx("vine-boom", PW + 0.15, 0.65, 1.0, True)
@@ -152,13 +153,13 @@ sfx("cricket", vt("s08c", "watch", end=True) + 0.05, 0.4, 1.7, True); sfx("vine-
 # S10 flashback 11:55 AM: dreamy harp + rewind -> 20 thunder zaps -> underground power-grid hum
 sfx("dreamy-harp", s(10), 0.35, 1.6); sfx("record-rewind", s(10) + 0.05, 0.3, 0.95)
 z0 = vt("s10b", "spells")
-for i in range(20): bloop(z0 + i * 0.22, 500 + 35 * i, 0.2); crackle(z0 + i * 0.22, 0.18, 0.16); (sfx("electric-zap", z0 + i * 0.22, 0.14, 0.3) if i % 4 == 0 else None)
+for i in range(20): bloop(z0 + i * 0.22, 500 + 35 * i, 0.2); crackle(z0 + i * 0.22, 0.18, 0.16); (zap(z0 + i * 0.22, 0.14) if i % 4 == 0 else None)
 h0 = vt("s10b", "floor"); hd = s(11) - h0 + 0.05; tt = np.arange(int(hd * SR)) / SR
 put(sfx_bus, h0, (sine(55, hd) + 0.5 * sine(110, hd) + 0.2 * sine(330, hd)) * (0.7 + 0.3 * np.sin(2 * np.pi * 6 * tt)) * np.minimum(1, tt / 0.3) * 0.16)
 # S11-S12: macro watch ticks 11:59:58, 11:59:59 -> 1.5 s of TOTAL DEAD SILENCE -> 12:00 mechanical TICK + crisp electric spark (no voice)
 tick(s(11) + 2.1, 0.7); tick(s(12) - 0.06, 0.7)
 T12 = s(12) + 1.5
-tick(T12, 0.95); sfx("electric-zap", T12 + 0.01, 0.7, 1.0, True); crackle(T12 + 0.02, 0.35, 0.5); sfx("sparkle", T12 + 0.05, 0.3, 0.7, True)
+tick(T12, 0.95); zap(T12 + 0.01, 0.7); crackle(T12 + 0.02, 0.35, 0.5); sfx("sparkle", T12 + 0.05, 0.3, 0.7, True)
 # S13 smug smirk -> vine boom; 20 ascending chimes as the rings ignite; then a 0.5 s panicked gulp beat
 sfx("vine-boom", s(13) + 0.3, 0.7, 1.0, True)
 c0 = vt("s13b", "right")
