@@ -383,6 +383,72 @@
       "max": 0.8,
       "major": false,
       "goofy": false
+    },
+    "metal-pipe": {
+      "source": "https://www.myinstants.com/media/sounds/extremely-loud-metal-pipe-falling-sound.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "cricket": {
+      "source": "https://www.myinstants.com/media/sounds/cricket-chirping.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "taco-bell-bong": {
+      "source": "https://www.myinstants.com/media/sounds/taco-bell-bong-meme-mp3.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "fart-pop": {
+      "source": "https://www.myinstants.com/media/sounds/pops-fart.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "rock-smash": {
+      "source": "https://www.myinstants.com/media/sounds/rock-wall-smash.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "dreamy-harp": {
+      "source": "https://www.myinstants.com/media/sounds/dreamy-harp-1.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "explosion-boost": {
+      "source": "https://www.myinstants.com/media/sounds/explosion-sound-effect-meme-boosted.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "nuke-boom": {
+      "source": "https://www.myinstants.com/media/sounds/boom-explosion-bomb-nuke.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "fireball-spell": {
+      "source": "https://www.myinstants.com/media/sounds/spell-fireball.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "crowd-ooh": {
+      "source": "https://www.myinstants.com/media/sounds/sitcom-crowd-ooh_sRDaL7d.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
+    },
+    "sizzle": {
+      "source": "https://www.myinstants.com/media/sounds/quick-warble-sizzle.mp3",
+      "level": -11,
+      "max": 3.0,
+      "major": false
     }
   }
 }
