@@ -16,6 +16,7 @@ const LINES = [
   ["s03a", "leo", "In class, we had a test where we had to light our candles up."], ["s03b", "leo", "I used my power."], ["s03c", "leo", "It didn't work."],
   ["s03d", "leo", "Five minutes later, after class ended, the candle lit up and burned my teacher's eyebrows off."], ["s03e", "leo", "Everyone thought it was a glitch."],
   ["s04a", "leo", "In recess, I tried to unlock my locker."], ["s04b", "leo", "Five minutes later, it knocked out a sophomore."], ["s04c", "leo", "Since nobody ever sees it happen, they just call me The Powerless."],
+  ["h1a", "leo", "And Vance made sure nobody forgot it."], ["h1b", "vance", "Watch where you're going, Powerless. Try not to trip over your own wand!"], ["h1c", "leo", "I didn't say a word. I just checked my watch."],
   ["s05a", "leo", "Then came the Grand Duel."], ["s05b", "leo", "Every year, the school's top two students fight one-on-one for the title of Head of Mage."], ["s05c", "leo", "I was picked for my grades."], ["s05d", "leo", "Vance was picked for pure combat power."],
   ["s06a", "fan", "Why'd we even pay for tickets? Vance is about to cook him so hard he'll regret showing up!"],
   ["s07a", "leo", "Noon hits."], ["s07b", "leo", "Vance starts charging a fireball big enough to melt the bleachers."],

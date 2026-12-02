@@ -9,7 +9,7 @@ from e5_leo import make_leo, arm, brows, mouth_shape, eyes_wide, head, body, wal
 from environments import common as C
 FPS = 30
 T = json.load(open(os.path.join(HERE, "shot_timings.json")))
-S0 = {s["shot"]: s["start_frame"] for s in T["shots"]}; S1 = {s["shot"]: s["end_frame"] for s in T["shots"]}; FR = T["total_frames"]
+S0 = {s["id"]: s["start_frame"] for s in T["shots"]}; S1 = {s["id"]: s["end_frame"] for s in T["shots"]}; FR = T["total_frames"]          # keyed by the internal shot id (16 = the hallway bullying beat, shown as shot 5)
 SEG = {v["clip"]: (v["start_frame"], v["end_frame"]) for s in T["shots"] for v in s["vo"]}
 def seg_f(sid, end=False): return SEG[sid][1 if end else 0]
 def word_f(sid, key, nth=0, end=False):
@@ -30,7 +30,7 @@ ENV_OFF = dict(courtyard=0, classroom=300, hallway=600, tunnel=900, arena=1200)
 def env_intervals():
     """Frame ranges in which each environment is the one on screen (the others' lights / haze / sky are keyed off)."""
     a5, b5, c5, d5 = S0[5], seg_f("s05b") - 1, seg_f("s05c") - 1, seg_f("s05d") - 1
-    return dict(courtyard=[(S0[1], S1[2])], classroom=[(S0[3], S1[3])], hallway=[(S0[4], S1[4])],
+    return dict(courtyard=[(S0[1], S1[2])], classroom=[(S0[3], S1[3])], hallway=[(S0[4], S1[4]), (S0[16], S1[16])],
                 tunnel=[(a5, b5), (seg_f("s05c"), d5)], arena=[(seg_f("s05b"), c5), (seg_f("s05d"), S1[15])])
 def P(env, x, y, z=0.0): return (ENV_OFF[env] + x, y, z)
 

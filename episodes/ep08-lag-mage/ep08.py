@@ -11,9 +11,9 @@ SP = dict(x.split("=") for x in argv if "=" in x)
 OUT = arg("--out", os.path.join(HERE, "out")); os.makedirs(OUT, exist_ok=True); ENGINE = arg("--engine", "BLENDER_EEVEE_NEXT"); WB = ENGINE == "BLENDER_WORKBENCH"
 
 # ---- hero keyframes (one per shot), tied to the narration so the beat on the still is the beat the line sells ------------------------------------------------------------------
-HERO = {1: S1[1] - 6, 2: word_f("s02h", "until") + 8, 3: word_f("s03d", "burned") + 4, 4: word_f("s04b", "sophomore", end=True) + 14, 5: sec(S0[5], 0.8), 6: sec(seg_f("s06a"), 1.8), 7: word_f("s07b", "charging") + 40,
-        8: seg_f("s08c") + 6, 9: seg_f("s09a") + 22, 10: word_f("s10b", "spent") + 70, 11: sec(S0[11], 2.45), 12: sec(S0[12], 1.5) + 4, 13: sec(S0[13], 3.0), 14: sec(S0[14], 2.0), 15: sec(S0[15], 6.6)}
-if "--hero" in argv: shots_wanted = [int(x) for x in arg("--shots", ",".join(map(str, range(1, 16)))).split(",")]; frames_wanted = [HERO[n] for n in shots_wanted]
+HERO = {1: S1[1] - 6, 2: word_f("s02h", "until") + 8, 3: word_f("s03d", "burned") + 8, 4: word_f("s04b", "sophomore", end=True) + 14, 5: sec(S0[5], 0.8), 6: sec(seg_f("s06a"), 1.8), 7: word_f("s07b", "charging") + 40,
+        8: seg_f("s08c") + 6, 9: seg_f("s09a") + 22, 10: word_f("s10b", "spent") + 70, 11: sec(S0[11], 2.45), 12: sec(S0[12], 1.5) + 4, 13: sec(S0[13], 4.3), 14: sec(S0[14], 2.0), 15: sec(S0[15], 6.6), 16: seg_f("h1c") + 16}
+if "--hero" in argv: shots_wanted = [int(x) for x in arg("--shots", ",".join(map(str, range(1, 17)))).split(",")]; frames_wanted = [HERO[n] for n in shots_wanted]
 elif "--still" in argv: frames_wanted = [int(x) for x in arg("--still").split(",")]
 else: frames_wanted = list(range(int(arg("--start-frame", 1)), min(FR, int(arg("--end-frame", FR))) + 1))
 IV = env_intervals(); lo_f, hi_f = min(frames_wanted), max(frames_wanted)
@@ -28,7 +28,7 @@ C.eevee_env(sc, vol=True, samples=int(SP.get("samples", 32)))
 if not e5.NEXT: e5.add_glare(sc, threshold=1.8, size=7, mix=-0.6, quality="MEDIUM")
 sc.view_settings.exposure = float(SP.get("exposure", -0.1))
 def inenv(n): return ENVOF[n]
-ENVOF = {1: "courtyard", 2: "courtyard", 3: "classroom", 4: "hallway", 5: "tunnel"}; ENVOF.update({n: "arena" for n in range(6, 16)})
+ENVOF = {1: "courtyard", 2: "courtyard", 3: "classroom", 4: "hallway", 16: "hallway", 5: "tunnel"}; ENVOF.update({n: "arena" for n in range(6, 16)})
 def usedenv(n): return ENVOF[n] in NEEDED or n in (5,) and "arena" in NEEDED
 
 # ---- cast ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -145,9 +145,6 @@ if "courtyard" in ENV:
     pose(Lc, cb0, IDLE_L, IDLE_R, dict(twist=-0.05, head_lean=0.06), (0.0, 0.0), "cocky", "grin"); pose(Lc, wave_f - 4, (0.3, -0.2, -0.3)); pose(Lc, wave_f + 6, (2.1, 0.0, -0.45)); pose(Lc, wave_f + 22, (1.65, 0.0, -0.45)); pose(Lc, wave_f + 38, (2.1, 0.0, -0.45)); pose(Lc, wave_f + 56, IDLE_L)
     pose(Lc, flick - 12, None, (-0.12, -0.1, -0.35), dict(twist=0.1)); pose(Lc, flick - 4, None, (-0.25, -0.45, -1.3), dict(twist=0.2)); wand_rx(flick - 4, 3.05); pose(Lc, flick + 2, None, (-0.2, -1.2, -0.1), dict(twist=-0.15, lean=0.1), (0.05, 0.1), "intense", "set"); wand_rx(flick + 2, 2.0); pose(Lc, flick + 30, None, (-0.15, -0.3, -0.4), dict(twist=0.0), (0.0, 0.0), "cocky", "smirk"); wand_rx(flick + 30, 1.22)
     watch(n, False, False)
-    timer = text3d("timer", "5:00", cy(0.35, 1.1, 1.85), 0.34, (0.3, 0.9, 1.0), 6.0, rot=(math.radians(90), 0, 0)); tp_ = lamp("POINT", "timerl", cy(0.35, 0.9, 1.85), (0.3, 0.9, 1.0), 40, cutoff=3.5, shadow_soft_size=0.1)
-    for f_, v in ((1, 0.001), (flick + 3, 0.001), (flick + 6, 1.35), (flick + 11, 1.0), (f1, 1.0), (f1 + 1, 0.001)): timer.scale = (v, v, v); timer.keyframe_insert("scale", frame=f_)
-    key_energy(tp_, [(flick + 4, f1)], 40)
     burst("puff", cy(0.45, 1.1, 1.2), 10, 0.8, flick + 2, 14, 0.03, (0.3, 0.9, 1.0), 6.0, 5, up=0.2, gravity=0.2)
     fill(n, cy(0.9, -1.3, 1.7), cy(0.1, 2.0, 1.1), (1.0, 0.82, 0.64), 90)
     cs.cam_relay([dict(f0=cb0, f1=f1, p0=P("courtyard", -0.5, -2.0, 1.35), p1=P("courtyard", 0.15, -1.1, 1.4), t0=P("courtyard", 0.1, 4.0, 1.2), t1=P("courtyard", 0.1, 1.2, 1.2), lens=(40, 40))], "Where is his power? (he waves, flicks, and only a 5:00 timer appears)"); mark(n, "RELAY-RACE")
@@ -156,13 +153,17 @@ if "courtyard" in ENV:
 if "classroom" in ENV:
     n = 3; f0, f1 = S0[n], S1[n]; cr = lambda x, y, z=0: P("classroom", x, y, z); boom = word_f("s03d", "burned"); lit = word_f("s03d", "lit")
     place_shot(n, [(TEACH, cr(0.1, -0.05), 0.0), (Lc, cr(1.05, -0.2), -0.3)])
-    pose(TEACH, f0, (0.2, -0.4, -0.7), (-0.2, -0.4, -0.7), dict(twist=0.0, lean=0.1, stance=0.1), (0.1, 0.0), "focused", "set"); pose(TEACH, lit - 6, None, None, dict(lean=0.35)); pose(TEACH, boom - 10, (0.15, -0.6, -0.55), (-0.15, -0.6, -0.55), dict(lean=0.68, head_lean=0.0), (0.45, 0.0), "focused", "set"); pose(TEACH, boom + 10, (0.9, -0.3, -0.5), (-0.9, -0.3, -0.5), dict(lean=-0.3, tilt=0.0), (-0.25, 0.0), "shocked", "o", 1.3); pose(TEACH, boom + 1, None, None, dict(lean=0.7), (0.45, 0.0), "shocked", "o", 1.25)
+    pose(TEACH, f0, (0.2, -0.4, -0.7), (-0.2, -0.4, -0.7), dict(twist=0.0, lean=0.1, stance=0.1), (0.1, 0.0), "focused", "set"); pose(TEACH, lit - 6, None, None, dict(lean=0.35)); pose(TEACH, boom - 10, (0.15, -0.6, -0.55), (-0.15, -0.6, -0.55), dict(lean=0.68, head_lean=0.0), (0.45, 0.0), "focused", "set"); pose(TEACH, boom + 10, (0.3, -0.35, -0.55), (-0.3, -0.35, -0.55), dict(lean=-0.3, tilt=0.0), (-0.25, 0.0), "shocked", "o", 1.3); pose(TEACH, boom + 1, None, None, dict(lean=0.7), (0.45, 0.0), "shocked", "o", 1.25)
     for b_ in TEACH.brows:
         m_ = b_.children[0]; m_.scale = (1, 1, 1); m_.keyframe_insert("scale", frame=boom + 1); m_.scale = (0.001,) * 3; m_.keyframe_insert("scale", frame=boom + 2)
     pose(Lc, f0, IDLE_L, (-0.12, -0.1, -0.35), dict(twist=0.25, head_lean=0.08), (0.05, 0.3), "focused", "set"); pose(Lc, sec(f0, 1.0), None, (-0.2, -1.2, -0.5), None, None, "focused"); wand_rx(sec(f0, 1.0), 3.05); pose(Lc, boom + 4, None, (-0.1, -0.2, -0.4), dict(twist=0.1), (-0.1, 0.0), "shocked", "o", 1.25); wand_rx(boom + 4, 1.22)
     watch(n, False, False)
     flame_m = [o for o in ENV["classroom"]["objs"] if o.name == "flFGL"]; cand = [o for o in ENV["classroom"]["objs"] if o.name == "candFGL"]
-    blast = prim("sphere", "boom3", emit("boom3", (1.0, 0.42, 0.08), 3.0), cr(0.1, -0.85, 0.95), (0.001,) * 3, None, 0.0, r=0.2, seg=12, ring=8); pop(blast, [(1, 0.001), (boom - 1, 0.001), (boom, 1.0), (boom + 6, 0.5), (boom + 10, 0.001)])
+    blast = prim("sphere", "boom3", emit("boom3", (1.0, 0.4, 0.06), 2.0), cr(0.1, -0.85, 0.95), (0.001,) * 3, None, 0.0, r=0.12, seg=12, ring=8); pop(blast, [(1, 0.001), (boom - 1, 0.001), (boom, 1.0), (boom + 6, 0.5), (boom + 10, 0.001)])
+    sootm = bpy.data.materials.new("sootface"); sootm.use_nodes = True; sb = sootm.node_tree.nodes["Principled BSDF"]; sb.inputs["Base Color"].default_value = (0.01, 0.01, 0.01, 1); sb.inputs["Alpha"].default_value = 0.62; sb.inputs["Roughness"].default_value = 0.9; sootm.blend_method = "BLEND"; sootm.shadow_method = "NONE"
+    for k, (px, py, pz, rr) in enumerate(((-0.13, -0.17, 0.16, 0.075), (0.13, -0.17, 0.16, 0.075), (0.0, -0.2, 0.42, 0.08), (-0.05, -0.2, 0.08, 0.06), (0.1, -0.19, 0.06, 0.05), (0.0, -0.215, 0.19, 0.035))):
+        sp_ = prim("sphere", f"sootpatch{k}", sootm, (px, py, pz), (1, 0.35, 1), TEACH.head_pivot, 0.0, r=rr, seg=14, ring=8)
+        for f_, v_ in ((1, 0.001), (boom, 0.001), (boom + 1, 1.0), (f1, 1.0), (f1 + 1, 0.001)): sp_.scale = (v_, 0.35 * v_, v_); sp_.keyframe_insert("scale", frame=f_)
     burst("soot3", cr(0.1, -0.85, 1.0), 26, 1.6, boom, 40, 0.06, (0.05, 0.05, 0.05), 0.15, 3, up=0.6, gravity=0.6)
     lamp("POINT", "boomlight", cr(0.1, -0.9, 1.1), (1.0, 0.6, 0.2), 140, cutoff=6); key_energy(bpy.data.objects["boomlight"], [(boom, boom + 8)], 140)
     fill(n, cr(0.8, -1.6, 1.8), cr(0.4, -0.1, 1.1), (1.0, 0.8, 0.6), 110)
@@ -186,19 +187,43 @@ if "hallway" in ENV:
     fill(n, hw(-0.5, -0.4, 1.9), hw(0.6, 1.6, 1.1), (0.9, 0.95, 1.0), 150)
     cs.cam_locked(f0, f1, hw(-0.45, -0.25, 1.3), hw(0.75, 2.4, 1.1), 32, "Who just got hit? (the locker finally fires, five minutes late, while everyone laughs at Leo walking away)"); mark(n, "LOCKED")
 
+    # ---- new shot 5 (id 16): the hallway bullying beat. Vance shoves past Leo's shoulder, Leo's books hit the floor, two kids laugh, Leo calmly checks his watch
+    n = 16; f0, f1 = S0[n], S1[n]; sh = seg_f("h1a", True) + 6; hb = seg_f("h1b"); hc = seg_f("h1c")
+    place_shot(n, [(Lc, hw(-0.2, 2.5), 0.0), (EX[0], hw(-0.65, 6.0), 0.2), (EX[1], hw(0.75, 6.6), -0.2)])
+    walk(VANCE, f0, sh, hw(0.2, 5.4), hw(0.25, 2.55), step=11, amp=0.5, arm_swing=0.2); walk(VANCE, sh, sh + 24, hw(0.25, 2.55), hw(0.78, 3.0), step=11, amp=0.4, arm_swing=0.1); key_root(VANCE, sh + 24, hw(0.78, 3.0), 0.25)
+    pose(VANCE, f0, (0.2, -0.1, -0.3), (-0.2, -0.1, -0.3), dict(twist=0.0, stance=0.2, kL=0.1, kR=0.25), (0.0, 0.0), "intense", "smirk"); pose(VANCE, sh + 20, (0.2, -0.1, -0.3), (-0.3, -0.9, -1.05), dict(twist=-0.2, head_lean=0.1), (0.0, -0.35), "intense", "grin")
+    vfl = ball("vflame", (0, 0, -0.03), 0.09, VANCE.hand["R"], strength=0.5); pop(vfl, [(1, 0.001), (sh + 12, 0.001), (sh + 20, 1.0), (f1, 1.0), (f1 + 1, 0.001)])
+    lamp("POINT", "vflamel", (0, 0, -0.05), (1.0, 0.55, 0.15), 40, parent=VANCE.hand["R"], cutoff=3.0, shadow_soft_size=0.05); key_energy(bpy.data.objects["vflamel"], [(sh + 20, f1)], 40)
+    pose(Lc, f0, (0.12, -0.95, -1.3), (-0.12, -0.95, -1.3), dict(twist=0.0, head_lean=0.06), (0.1, 0.0), "cocky", "smirk"); pose(Lc, sh - 1, None, None, None); pose(Lc, sh + 4, (0.2, -0.15, -0.3), (-0.3, -0.1, -0.3), dict(twist=-0.5, tilt=0.14, lean=-0.12, stance=0.2), (0.0, -0.1), "neutral", "set"); impact_pop(Lc, sh + 2, 1.1, 0.9)
+    pose(Lc, hc - 14, (0.1, -0.2, -0.3), (-0.12, -0.1, -0.35), dict(twist=0.0, tilt=0.03, head_lean=0.08), (0.2, 0.0), "cocky", "set"); pose(Lc, hc + 4, (0.05, -0.95, -1.25), None, dict(twist=0.0, head_lean=0.18), (0.45, 0.0), "cocky", "smirk")
+    watch(n, False, False); W_.scale = (0.001,) * 3; W_.keyframe_insert("scale", frame=hc - 15); W_.scale = (1, 1, 1); W_.keyframe_insert("scale", frame=hc - 14); PR["lidp"].rotation_euler = (math.radians(-140), 0, 0); PR["lidp"].keyframe_insert("rotation_euler", frame=hc - 14)
+    for c_, ph in ((EX[0], 0), (EX[1], 6)):
+        for k in range(10): pose(c_, hb - 6 + ph + k * 8, (2.0, 0.0, -0.3) if k % 2 == 0 else (1.4, 0.0, -0.5), (-0.2, -1.3, -0.1) if k % 2 == 0 else (-0.3, -0.5, -0.3), dict(lean=-0.2 if k % 2 else 0.0, head_lean=0.15), (-0.2 + 0.1 * (k % 2), 0.0), "cocky", "grin")
+    sc.frame_set(f0 + 10); hp = (Lc.hand["L"].matrix_world.translation + Lc.hand["R"].matrix_world.translation) / 2; fl_pos = [(-0.35, 1.6), (0.15, 1.95), (-0.1, 1.3)]
+    for k, (cc, (dx, dy)) in enumerate((((0.8, 0.15, 0.1), (-0.35, 1.6)), ((0.15, 0.4, 0.8), (0.2, 1.9)), ((0.9, 0.7, 0.15), (-0.05, 1.3)))):
+        bk = prim("cube", f"book{k}", e5.mat(f"bookm{k}", cc, 0.7), tuple(hp + Vector((0, 0.0, 0.035 * k))), (0.22, 0.3, 0.035), None, 0.0)
+        for f_, loc, rot in ((1, tuple(hp + Vector((0, 0.0, 0.035 * k))), (0, 0, 0)), (sh - 1, tuple(hp + Vector((0, 0.0, 0.035 * k))), (0, 0, 0)), (sh + 5, hw(dx * 0.6, 2.2 + dy * 0.1, 0.6), (0.9 + k, 0.4, 0.5 * k)), (sh + 12, hw(dx, dy + 0.9, 0.025), (0.0, 0.0, 0.6 * k - 0.4))):
+            bk.location = loc; bk.rotation_euler = rot; bk.keyframe_insert("location", frame=f_); bk.keyframe_insert("rotation_euler", frame=f_)
+    lamp("POINT", "vfl", hw(0.9, 1.2, 1.6), (1.0, 0.6, 0.25), 0.1); key_energy(bpy.data.objects["vfl"], [(sh + 20, f1)], 70)
+    fill(n, hw(-0.5, -0.2, 1.9), hw(0.0, 2.4, 1.2), (0.9, 0.95, 1.0), 130)
+    hold_shot(16)
+    cs.cam_punch_in(f0, f1, hw(0.2, 0.1, 1.4), hw(0.25, 0.4, 1.38), hw(0.1, 2.55, 1.15), hw(0.1, 2.55, 1.2), 38, 42, "Why does Leo not react? (Vance shoves past, his books hit the floor, everyone laughs, and he just checks his watch)", punch_at=hc - 14, punch_len=10); mark(n, "PUNCH-IN")
+
 # ======================================================================================================================================== SHOT 5  tunnel PULL-BACK + past-duel cutaways (arena)
 if "tunnel" in ENV or "arena" in ENV:
     n = 5; f0, f1 = S0[n], S1[n]; b5 = seg_f("s05b"); c5 = seg_f("s05c"); d5 = seg_f("s05d"); tn = lambda x, y, z=0: P("tunnel", x, y, z)
     for c in CAST: key_root(c, f0, PARK)
     segs = []
     if "tunnel" in ENV:
+        for o_ in ENV["tunnel"]["objs"]:
+            if o_.name.startswith(("gbar", "gspike", "grail", "grivet")): o_.location.z += 2.45                  # the portcullis is raised out of the way: the sunlit stadium is unobstructed
         walk(Lc, f0, c5 + 40, tn(0.0, 2.6), tn(0.0, 8.6), step=12, amp=0.45, arm_swing=0.35, rz=math.pi); pose(Lc, f0, (0.12, -0.1, -0.2), (-0.15, -0.55, -1.0), dict(twist=0.05, head_lean=0.05), (0.0, 0.0), "cocky", "smirk"); watch(n, False, False)
         paper = prim("cube", "exam", e5.mat("exampaper", (0.95, 0.95, 0.92), 0.8), (0, -0.06, -0.12), (0.21, 0.004, 0.29), Lc.hand["R"], 0.0); paper.rotation_euler = (0.1, 0, 0)
         for nm, y_, rz_ in (("front", -0.0045, 0), ("back", 0.0045, math.pi)): text3d("aplus" + nm, "A+", (0, y_, 0.0), 0.1, (0.9, 0.1, 0.1), 2.0, parent=paper, rot=(math.radians(90) * (1 if nm == "front" else -1), 0, 0 if nm == "front" else math.pi), extrude=0.02)
         pop(paper, [(1, 0.001), (f0, 0.001), (c5 - 10, 0.001), (c5 - 9, 1.0), (d5, 1.0)], 1.0); paper.scale = (0.21, 0.004, 0.29)
         for f_, v in ((1, 0.001), (c5 - 10, 0.001), (c5 - 9, 1.0), (d5 - 1, 1.0), (d5, 0.001)): paper.scale = (0.21 * v, 0.004 * v, 0.29 * v); paper.keyframe_insert("scale", frame=f_)
         fill(n, tn(0.5, 1.2, 1.8), tn(0.0, 3.2, 1.2), (1.0, 0.65, 0.35), 90, ranges=[(f0, b5 - 1), (c5, d5 - 1)])
-        cs.cam_pullback(f0, b5 - 1, tn(0.45, 0.9, 1.4), tn(0.1, -2.2, 1.55), tn(0.0, 3.2, 1.25), tn(0.0, 7.0, 1.4), "Where is he walking? (out of the dark tunnel, toward the roar of the stadium)", lens=(48, 32), dutch=(0.0, 0.0)); mark(n, "PULL-BACK")
+        cs.cam_pullback(f0, b5 - 1, tn(1.1, 1.1, 1.4), tn(0.3, -2.4, 1.6), tn(0.0, 3.3, 1.2), tn(0.0, 7.0, 1.4), "Where is he walking? (out of the dark tunnel, toward the roar of the stadium)", lens=(50, 34), dutch=(0.0, 0.0)); mark(n, "PULL-BACK")
     if "arena" in ENV:
         # past-duel flashback: two older students clash with beams in the middle of the arena (cutaway)
         e1, e2 = EX[0], EX[1]
@@ -260,10 +285,10 @@ if "arena" in ENV:
 
     # ---- shot 8: wide contrast, blazing Vance left, calm Leo right with hands in pockets checking his watch
     n = 8; f0, f1 = S0[n], S1[n]
-    place_shot(n, [(VANCE, AX(cx, cyy), -0.2), (Lc, AX(1.55, 0.5), 0.15)])
-    pose(VANCE, f0, (2.3, 0.0, -0.2), (-2.3, 0.0, -0.2), dict(lean=-0.25, stance=0.38, head_lean=-0.15), (-0.2, 0.0), "intense", "grin"); pose(Lc, f0, (-0.15, -0.55, -1.15), (0.15, -0.55, -1.15), dict(twist=0.1, tilt=0.03, head_lean=0.12, stance=0.15), (0.35, 0.0), "cocky", "smirk"); pose(Lc, seg_f("s08c"), None, None, dict(head_lean=0.22), (0.55, 0.0), "focused", "set")
+    place_shot(n, [(VANCE, AX(cx, cyy), -0.2), (Lc, AX(0.95, -0.25), 0.1)])
+    pose(VANCE, f0, (2.3, 0.0, -0.2), (-2.3, 0.0, -0.2), dict(lean=-0.25, stance=0.38, head_lean=-0.15), (-0.2, 0.0), "intense", "grin"); pose(Lc, f0, (0.0, -0.32, -0.95), (0.0, -0.32, -0.95), dict(twist=0.1, tilt=0.03, head_lean=0.12, stance=0.15), (0.35, 0.0), "cocky", "smirk"); pose(Lc, seg_f("s08c"), None, None, dict(head_lean=0.22), (0.6, 0.0), "focused", "set")
     watch(n, False, False); fill(n, AX(1.2, -1.8, 1.9), AX(2.0, 0.5, 1.1), (0.9, 0.9, 1.0), 120)
-    cs.cam_locked(f0, f1, AX(0.55, -2.3, 1.4), AX(0.75, 1.5, 1.25), 36, "Is Leo worried? (no: hands in pockets, a calm glance at his watch, while Vance burns)"); mark(n, "LOCKED")
+    cs.cam_locked(f0, f1, AX(0.45, -2.35, 1.4), AX(0.6, 1.6, 1.3), 40, "Is Leo worried? (no: hands in pockets, a calm glance at his watch, while Vance burns)"); mark(n, "LOCKED")
 
     # ---- shot 9: tight on Vance's cocky grin, flames in his eyes
     n = 9; f0, f1 = S0[n], S1[n]
@@ -272,7 +297,7 @@ if "arena" in ENV:
     for s_ in ("L", "R"): o = bpy.data.objects[f"pupil{s_}"] if False else None
     for lid in VANCE.lids:
         for sx, nm_ in ((1, "flare"),): prim("sphere", f"eyeflame{lid.name}", emit(f"ef{lid.name}", (1.0, 0.55, 0.12), 6.0), (0.012, -0.03, 0.01), (1, 1, 1), lid, 0.0, r=0.012, seg=8, ring=6)
-    fbC = ball("fbC", AX(cx, cyy - 0.1, 2.9), 0.45, strength=0.5); pop(fbC, [(1, 0.001), (f0 - 1, 0.001), (f0, 1.2), (f1, 1.5), (f1 + 1, 0.001)]); lamp("POINT", "fbClight", AX(cx + 0.6, cyy - 0.9, 1.9), (1.0, 0.55, 0.15), 160, cutoff=8, shadow_soft_size=0.3); key_energy(bpy.data.objects["fbClight"], [(f0, f1)], 160)
+    fbC = ball("fbC", AX(cx, cyy + 0.9, 3.5), 0.4, strength=0.22); pop(fbC, [(1, 0.001), (f0 - 1, 0.001), (f0, 1.2), (f1, 1.5), (f1 + 1, 0.001)]); lamp("POINT", "fbClight", AX(cx + 0.3, cyy + 1.3, 2.5), (1.0, 0.55, 0.15), 260, cutoff=8, shadow_soft_size=0.3); key_energy(bpy.data.objects["fbClight"], [(f0, f1)], 260)
     fill(n, AX(0.7, 0.3, 1.8), AX(cx, cyy, 1.5), (1.0, 0.7, 0.45), 40)
     cs.cam_punch_in(f0, f1, AX(0.6, 0.2, 1.62), AX(0.35, 0.95, 1.58), AX(cx, cyy, 1.45), AX(cx, cyy, 1.47), 50, 70, "How cocky is Vance? (he laughs: he has no idea what is under his boots)", punch_at=seg_f("s09a") - 6, punch_len=8); mark(n, "PUNCH-IN")
 
@@ -358,7 +383,7 @@ if "arena" in ENV:
     lamp("POINT", "ringlight", AX(cx, cyy, 0.4), (0.2, 0.85, 1.0), 900, cutoff=9); key_energy(bpy.data.objects["ringlight"], [(rg0, S0[14] + 70)], 900)
     fill(n, AX(LP[0] - 1.0, LP[1] - 1.2, 1.7), AX(LP[0], LP[1], 1.1), (1.0, 0.8, 0.6), 80, ranges=[(f0, f1)])
     fd = Vector(AX(cx, cyy)) - Vector(AX(*LP)); fd.z = 0; fd.normalize()
-    cs.cam_pullback(f0, f1, tuple(Vector(AX(*LP, 1.35)) + fd * 1.25), AX(LP[0] + 1.5, LP[1] - 2.0, 1.9), tuple(Vector(AX(*LP, 1.25))), AX(cx + 0.6, cyy - 0.5, 0.9), "Why is Vance panicking? (twenty cyan rings blaze under his boots)", lens=(70, 30), dutch=(0.0, 0.17)); mark(n, "PULL-BACK")
+    cs.cam_pullback(f0, f1, tuple(Vector(AX(*LP, 1.35)) + fd * 1.25), AX(LP[0] + 3.2, LP[1] - 3.0, 2.6), tuple(Vector(AX(*LP, 1.25))), AX(cx + 0.3, cyy - 0.3, 0.7), "Why is Vance panicking? (twenty cyan rings blaze under his boots)", lens=(70, 30), dutch=(0.0, 0.17)); mark(n, "PULL-BACK")
 
     # ---- shot 14: 3/4 front punch-in on Leo pointing his wand -> the vortex launches Vance into the snack stand, the stands erupt
     n = 14; f0, f1 = S0[n], S1[n]; pt = sec(f0, 1.4); boomf = sec(f0, 2.35)
@@ -382,8 +407,8 @@ if "arena" in ENV:
     crowdobj = [o for o in ENV["arena"]["objs"] if o.name.startswith("crowd")]
     for o in crowdobj:
         for k in range(8): o.location = (0, 0, 0.0 if k % 2 == 0 else 0.35); o.keyframe_insert("location", frame=boomf + 20 + k * 6)
-    fill(n, AX(0.9, 3.4, 1.9), AX(*LP14, 1.2), (1.0, 0.82, 0.62), 110, ranges=[(f0, boomf - 1)])
-    cs.cam_punch_in(f0, boomf - 1, AX(0.8, 4.2, 1.55), AX(1.4, 4.6, 1.5), AX(*LP14, 1.2), AX(*LP14, 1.28), 38, 55, "Is he really going to do it? (the wand points straight at Vance)", punch_at=pt - 6, punch_len=8)
+    fill(n, AX(1.6, 3.4, 1.9), AX(*LP14, 1.2), (1.0, 0.82, 0.62), 110, ranges=[(f0, boomf - 1)])
+    cs.cam_punch_in(f0, boomf - 1, AX(2.23, 3.1, 1.55), AX(2.27, 3.6, 1.5), AX(2.2, 5.3, 1.15), AX(2.2, 5.3, 1.2), 36, 48, "Is he really going to do it? (the wand points straight at Vance)", punch_at=pt - 6, punch_len=8)
     cs.cam_relay([dict(f0=boomf, f1=f1, p0=AX(1.2, -2.6, 1.4), p1=AX(-0.6, -2.0, 2.0), t0=AX(cx, cyy, 1.8), t1=AX(-3.0, 4.2, 2.6), lens=(24, 24), tease="whip")], "Where did Vance go? (the vortex launches him into the snack stand, the crowd erupts)"); mark(n, "PUNCH-IN + relay")
 
     # ---- shot 15: watch snap, toss and catch, walk toward the camera smiling, nachos rain, the stands cheer
@@ -391,20 +416,23 @@ if "arena" in ENV:
     walk(Lc, f0, f1 - 16, AX(0.6, 4.2), AX(0.1, 0.9), step=14, amp=0.38, arm_swing=0.1)
     for c in CAST:
         if c is not Lc: key_root(c, f0, PARK)
-    pose(Lc, f0, (0.05, -0.9, -1.2), (-0.12, -0.1, -0.2), dict(twist=-0.1, head_lean=0.1), (0.3, 0.0), "smug", "smirk"); pose(Lc, sn, (0.1, -1.0, -1.35)); pose(Lc, sn + 10, (0.15, -0.5, -0.9)); pose(Lc, sn + 24, (0.1, -1.2, -0.5)); pose(Lc, sn + 34, (0.1, -0.9, -1.2), None, None, (-0.1, 0.0), "smug", "grin"); pose(Lc, f1 - 20, (0.12, -0.2, -0.5), None, None, (0.0, 0.0), "smug", "grin")
+    pose(Lc, f0, (0.05, -0.9, -1.2), (-0.12, -0.1, -0.2), dict(twist=-0.1, head_lean=0.1), (0.3, 0.0), "smug", "smirk"); pose(Lc, sn, (0.1, -1.0, -1.35)); pose(Lc, sn + 10, (0.15, -0.5, -0.9)); pose(Lc, sn + 24, (0.1, -1.2, -0.5)); pose(Lc, sn + 34, (0.1, -0.9, -1.2), None, None, (-0.1, 0.0), "cocky", "grin"); pose(Lc, f1 - 20, (0.12, -0.2, -0.5), None, None, (0.0, 0.0), "cocky", "grin")
     watch(n, True, True, face=(0.0, -0.075, 0.03)); PR["lidp"].rotation_euler = (math.radians(-140), 0, 0); PR["lidp"].keyframe_insert("rotation_euler", frame=sn - 1); PR["lidp"].rotation_euler = (0, 0, 0); PR["lidp"].keyframe_insert("rotation_euler", frame=sn + 3); impact_pop(Lc, sn + 3)
     rng_ = random.Random(15); nm_ = emit("nachomat", (1.0, 0.7, 0.15), 1.2)
-    for i in range(46):
-        x_, y_ = rng_.uniform(-1.6, 1.8), rng_.uniform(-0.4, 3.4); bf = f0 + 18 + rng_.randint(0, max(1, f1 - f0 - 60)); o = prim("cone" if False else "sphere", f"nacho{i}", nm_, AX(x_, y_, 5.0), (0.001,) * 3, None, 0.0, r=0.07, seg=6, ring=4)
+    cupm = emit("cupm", (1.0, 0.85, 0.3), 1.0)
+    for i in range(120):
+        x_, y_ = rng_.uniform(-1.4, 1.5), rng_.uniform(-0.2, 3.0); bf = f0 + 18 + rng_.randint(0, max(1, f1 - f0 - 60)); o = prim("cylinder", f"cup{i}", cupm, AX(x_, y_, 5.0), (0.001,) * 3, None, 0.0, r=0.07, d=0.12, seg=10) if i % 3 == 0 else prim("sphere", f"nacho{i}", nm_, AX(x_, y_, 5.0), (0.001,) * 3, None, 0.0, r=0.11, seg=6, ring=4)
         o.rotation_euler = (rng_.random() * 3, rng_.random() * 3, 0)
-        for f_, z_, v_ in ((1, 5.0, 0.001), (bf - 1, 5.0, 0.001), (bf, 5.0, 1.0), (bf + 26, 0.1, 1.0), (bf + 27, 0.1, 0.001)): o.location = AX(x_, y_, z_); o.scale = (v_, v_, v_ * 0.5); o.keyframe_insert("location", frame=f_); o.keyframe_insert("scale", frame=f_)
+        for f_, z_, v_ in ((1, 5.0, 0.001), (bf - 1, 5.0, 0.001), (bf, 5.0, 1.0), (bf + 40, 0.1, 1.0), (bf + 41, 0.1, 0.001)): o.location = AX(x_, y_, z_); o.scale = (v_, v_, v_ * 0.5); o.keyframe_insert("location", frame=f_); o.keyframe_insert("scale", frame=f_)
     for o in crowdobj:
         for k in range(10): o.location = (0, 0, 0.0 if k % 2 == 0 else 0.3); o.keyframe_insert("location", frame=f0 + k * 8)
     fill(n, AX(0.9, -1.8, 1.9), AX(0.3, 1.2, 1.2), (1.0, 0.82, 0.65), 120)
-    cs.cam_locked(f0, f1, AX(-0.1, -0.7, 1.2), AX(0.25, 1.6, 1.15), 32, "Was five minutes of lag really a weakness? (he snaps the watch shut and walks off smiling under raining nachos)"); mark(n, "LOCKED")
+    cs.cam_locked(f0, f1, AX(-0.1, -0.35, 1.2), AX(0.25, 1.6, 1.15), 42, "Was five minutes of lag really a weakness? (he snaps the watch shut and walks off smiling under raining nachos)"); mark(n, "LOCKED")
 
 # ======================================================================================================================================== finish
-for _n in range(1, 16): hold_shot(_n)
+for _n in S0:
+    WAND.scale = ((1,) * 3 if _n in (2, 3, 10, 14) else (0.001,) * 3); WAND.keyframe_insert("scale", frame=S0[_n])
+for _n in S0: hold_shot(_n)
 finalize(); sc.frame_set(1)
 print(cs.shot_report())
 for c in CAST:

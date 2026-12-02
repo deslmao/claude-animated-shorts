@@ -26,6 +26,7 @@ SHOTS = {
  12: dict(slot=3.3, segs=[]),
  13: dict(lead=0.5, tail=2.3, segs=[("s13a", 0), ("s13b", 0.5)]),
  14: dict(slot=5.0, segs=[]),
+ 16: dict(lead=0.35, tail=0.9, segs=[("h1a", 0), ("h1b", 1.0), ("h1c", 0.7)]),
  15: dict(lead=0.5, tail=1.9, segs=[("s15a", 0), ("s15b", 0.25), ("c15", 0.4)]),
 }
 def clipinfo(n):
@@ -45,15 +46,17 @@ for sh in SHOTS.values():
     for sid, _ in sh["segs"]:
         for part in (("c15a", "c15b") if sid == "c15" else (sid,)): INFO[part] = clipinfo(part)
 REL, SLOTS = {}, []                                                                                         # REL[seg] = start offset inside the shot
-for n in range(1, 16):
+ORDER = [1, 2, 3, 4, 16, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]                                          # timeline order (internal id 16 = the new hallway bullying beat, shown as shot 5)
+for n in ORDER:
     sh = SHOTS[n]; t = sh.get("lead", 0.0)
     for sid, pause in sh["segs"]:
         t += pause; REL[sid] = t; t += max(INFO[p][1] for p in (("c15a", "c15b") if sid == "c15" else (sid,)))
     SLOTS.append(sh["slot"] if "slot" in sh else t + sh["tail"])
 FR = [1]
-for t in SLOTS: FR.append(FR[-1] + int(round(t * FPS)))                                                     # FR[n-1] = first frame of shot n (1-indexed)
+for t in SLOTS: FR.append(FR[-1] + int(round(t * FPS)))                                                     # FR[k] = first frame of the k-th shot on the timeline (1-indexed)
 ST = [(f - 1) / FPS for f in FR]; TOTAL = ST[-1]; N = int((TOTAL + 1.0) * SR)
-s = lambda n: ST[n - 1]
+POS = {n: i for i, n in enumerate(ORDER)}
+s = lambda n: ST[POS[n]]
 clean = lambda w: "".join(ch for ch in w.lower() if ch.isalnum() or ch == "'")
 SEGSHOT = {sid: n for n, sh in SHOTS.items() for sid, _ in sh["segs"]}
 def vt(sid, key=None, nth=0, end=False):
@@ -111,7 +114,7 @@ put(vo_bus, tc, ca, 0.9); put(vo_bus, tc + 0.03, cb, 0.8); put(vo_bus, tc + 0.06
 CHANT_END = tc + max(len(ca), len(cb), len(cc)) / SR
 
 # ---------------------------------------------------------------- SFX: every cut, prop and reaction
-for n in range(2, 16):
+for n in ORDER[1:]:
     if n != 12: whoosh(s(n) - 0.02, 0.3, 0.14)                              # a soft whoosh on every cut (shot 12 begins in dead silence)
 synth(0.0, sine(70, 0.35, 38) * env(int(0.35 * SR), 0.002, 0.15), 0.5, True)  # 0:00 opening thud
 # S1 courtyard showcase: students casting spells around, then the pull-in to Leo checking his watch
@@ -134,6 +137,12 @@ synth(vt("s04a", "locker", end=True) + 0.04, sine(1500, 0.03) * env(int(0.03 * S
 TP = vt("s04b", "sophomore", end=True)
 sfx("metal-pipe", TP + 0.06, 0.85, 2.0, True); sfx("cartoon-bonk", TP + 0.42, 0.6, accent=True); sfx("sitcom-laugh", TP + 0.5, 0.22, 1.0)
 sfx("bruh", vt("s04c", "powerless", end=True) + 0.1, 0.55, 0.5, True)               # ONE bruh: the clip is capped at 0.5 s (its tail holds a second blip that used to spill into shot 5)
+# S16 (shown as shot 5) hallway bullying: heavy shoulder shove + books slapping the floor -> Vance mocks -> kids laugh -> Leo calmly checks his watch
+SH = vend("h1a") + 0.22
+sfx("heavy-thud", SH, 0.9, 1.0, True); whoosh(SH - 0.1, 0.35, 0.3); sfx("cartoon-bonk", SH + 0.05, 0.35, 0.4)
+for k, (dt, g) in enumerate(((0.28, 0.55), (0.42, 0.4), (0.55, 0.45), (0.7, 0.3))): synth(SH + dt, noise(0.12) * env(int(0.12 * SR), 0.0008, 0.025) + lp(noise(0.12), 900) * env(int(0.12 * SR), 0.001, 0.05), g, True)
+sfx("sitcom-laugh", vend("h1b") - 0.4, 0.3, 1.9)
+tick(vt("h1c", "checked", end=True) + 0.08, 0.35); tick(vt("h1c", "checked", end=True) + 0.28, 0.3)
 # S5 tunnel + past-duel flashback: footsteps, title hit, clashing beams, A+ ding, rock smash + vine boom on the pillar
 for k in range(10): synth(s(5) + 0.4 + k * 0.5, lp(noise(0.07), 700) * env(int(0.07 * SR), 0.002, 0.03), 0.16)
 sfx("low-bass-hit", vt("s05a", "duel"), 0.7, accent=True)
@@ -186,7 +195,8 @@ def track(name, off, dur, db, fi=0.5, fo=0.5):
     x = ff(os.path.join(MUS, name + ".mp3"), "aresample=%d" % SR); x = x[int(off * SR): int((off + dur) * SR)]
     if len(x) < int(dur * SR): x = np.concatenate([x, np.zeros(int(dur * SR) - len(x))])
     x = x / max(1e-6, np.sqrt(np.mean(x ** 2))) * 10 ** (db / 20); a, b = int(fi * SR), int(fo * SR); x[:a] *= np.linspace(0, 1, a); x[-b:] *= np.linspace(1, 0, b); return x
-put(mus_bus, 0.0, track("morning-mood", 0.0, s(6), -22, 1.0, 0.15))                                 # shot 1-5: soft Morning Mood
+put(mus_bus, 0.0, track("morning-mood", 0.0, SH + 0.1, -22, 1.0, 0.45))                              # shots 1-5: soft Morning Mood, fading out on the shove so the disrespect lands
+put(mus_bus, s(5), track("morning-mood", SH + 0.1, s(6) - s(5), -22, 1.0, 0.15))                         # the Grand Duel brings the energy back
 put(mus_bus, s(6), track("cry-instrumental", 0.0, s(10) - s(6) + 1.0, -20, 0.4, 1.0))                  # shot 6-9: slow reverb sad guitar (Cry)
 put(mus_bus, s(10), track("morning-mood", 60.0, s(11) + 3.1 - s(10) - 0.2 + 0.0, -22, 1.0, 0.25))      # shot 10-11: sneaky / calm Morning Mood (crossfades over Cry's tail)
 put(mus_bus, s(14) + 2.35, track("morning-mood", 120.0, TOTAL - s(14) - 2.35 + 0.5, -22, 0.8, 1.5))   # shot 14-15: the triumphant return
@@ -212,15 +222,15 @@ print("VO vs SFX+music while speaking: %.1f dB" % (20 * np.log10(rv / ro)))
 for nm, b in (("sfx", sfx_all * lim), ("amb", amb_bus * duck(10)), ("music", mus_bus * duck(14))): print("  ", nm, "%.1f dB under VO" % (20 * np.log10(rv / max(1e-9, np.sqrt(np.mean(b[spk] ** 2))))))
 
 # ---------------------------------------------------------------- shot_timings.json
-NAMES = {1: "Courtyard PULL-BACK: showcase, Leo checks his watch", 2: "Courtyard RELAY-RACE: Vance's fireball vs Leo's 5:00 timer", 3: "Classroom LOCKED: candle, clock jump, eyebrows", 4: "Hallway LOCKED: locker, sophomore, The Powerless", 5: "Tunnel PULL-BACK + past-duel flashback: A+ paper, pillar smash", 6: "Arena stands PUNCH-IN: Vance on the crest, heckler (music: Cry)", 7: "Arena POV: clock 12:00, Vance charges", 8: "Arena LOCKED: blazing Vance vs calm Leo", 9: "Arena PUNCH-IN: Vance's grin", 10: "Empty arena RELAY-RACE flashback 11:55 AM, 20 thunder spells (music: Morning Mood)", 11: "Arena POV: boots on the crest, watch 11:59:58-59", 12: "Arena POV: 1.5 s dead silence, 12:00 TICK + spark", 13: "Arena PULL-BACK: smirk, 20 rings, Vance panics", 14: "Arena PUNCH-IN: wand point, vortex, snack stand crash, stands cheer", 15: "Arena LOCKED: watch snap, nachos, chant"}
+NAMES = {16: "Hallway PUNCH-IN: Vance shoves Leo, books on the floor, Leo checks his watch", 1: "Courtyard PULL-BACK: showcase, Leo checks his watch", 2: "Courtyard RELAY-RACE: Vance's fireball vs Leo's 5:00 timer", 3: "Classroom LOCKED: candle, clock jump, eyebrows", 4: "Hallway LOCKED: locker, sophomore, The Powerless", 5: "Tunnel PULL-BACK + past-duel flashback: A+ paper, pillar smash", 6: "Arena stands PUNCH-IN: Vance on the crest, heckler (music: Cry)", 7: "Arena POV: clock 12:00, Vance charges", 8: "Arena LOCKED: blazing Vance vs calm Leo", 9: "Arena PUNCH-IN: Vance's grin", 10: "Empty arena RELAY-RACE flashback 11:55 AM, 20 thunder spells (music: Morning Mood)", 11: "Arena POV: boots on the crest, watch 11:59:58-59", 12: "Arena POV: 1.5 s dead silence, 12:00 TICK + spark", 13: "Arena PULL-BACK: smirk, 20 rings, Vance panics", 14: "Arena PUNCH-IN: wand point, vortex, snack stand crash, stands cheer", 15: "Arena LOCKED: watch snap, nachos, chant"}
 SEGTXT = {l[0]: l[2] for l in [x for x in __import__("re").findall(r'\["(\w+)", "(\w+)", "([^"]+)"\]', open(os.path.join(HERE, "make_vo.mjs")).read())]}
 shots = []
-for n in range(1, 16):
-    f0, f1 = FR[n - 1], FR[n] - 1; vos = []
+for k, n in enumerate(ORDER, 1):
+    f0, f1 = FR[k - 1], FR[k] - 1; vos = []
     for sid, _ in SHOTS[n]["segs"]:
         a = vt(sid); b = vend(sid) if sid != "c15" else CHANT_END
         vos.append(dict(clip=sid if sid != "c15" else "c15a+c15b (crowd chant)", who=("Crowd" if sid == "c15" else {"s06a": "Spectator", "s09a": "Vance"}.get(sid, "Leo")), start_s=round(a, 3), end_s=round(b, 3), start_frame=int(round(a * FPS)) + 1, end_frame=int(round(b * FPS)) + 1, text=SEGTXT.get(sid, "Head of Mage! Head of Mage!")))
-    shots.append(dict(shot=n, name=NAMES[n], start_frame=f0, end_frame=f1, frames=f1 - f0 + 1, start_s=round((f0 - 1) / FPS, 3), end_s=round(f1 / FPS, 3), duration_s=round((f1 - f0 + 1) / FPS, 3), vo=vos))
+    shots.append(dict(shot=k, id=n, name=NAMES[n], start_frame=f0, end_frame=f1, frames=f1 - f0 + 1, start_s=round((f0 - 1) / FPS, 3), end_s=round(f1 / FPS, 3), duration_s=round((f1 - f0 + 1) / FPS, 3), vo=vos))
 silence = dict(start_frame=int(round(s(12) * FPS)) + 1, end_frame=int(round(T12 * FPS)) + 1, start_s=round(s(12), 3), end_s=round(T12, 3), tick_frame=int(round(T12 * FPS)) + 1, note="VO, SFX, ambience and music are all zeroed; the 12:00 TICK + spark lands at end_s")
 music = [dict(track="morning-mood", from_s=0.0, to_s=round(s(6), 3), level_db=-22), dict(track="cry-instrumental", from_s=round(s(6), 3), to_s=round(s(10) + 1.0, 3), level_db=-20), dict(track="morning-mood", from_s=round(s(10), 3), to_s=round(s(11) + 3.1, 3), level_db=-22), dict(track="morning-mood", from_s=round(s(14) + 2.35, 3), to_s=round(TOTAL, 3), level_db=-22)]
 json.dump(dict(fps=FPS, total_frames=FR[-1] - 1, total_s=round(TOTAL, 3), sample_rate=SR, vo_speed_setting=0.93, dead_silence=silence, music=music, shots=shots), open(os.path.join(HERE, "shot_timings.json"), "w"), indent=1, ensure_ascii=False)
