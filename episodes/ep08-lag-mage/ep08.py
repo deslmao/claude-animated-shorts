@@ -24,7 +24,8 @@ e5_leo.MOUTHS["beam"] = (1.75, 0.0, 0.0, 0.9)                                   
 # ---- scene -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 bpy.ops.wm.read_factory_settings(use_empty=True)
 SAMPLES = int(SP.get("samples", 32 if ("--hero" in argv or "--still" in argv) else 20))        # animation chunks use fewer samples so a 6 h Actions job never times out
-sc = e5.setup_scene(480, 854, FPS, FR, samples=SAMPLES)
+RES = [int(v) for v in arg("--res", "480x854").split("x")]                                               # e.g. --res 1080x1920 (the 9:16 framing is identical at every size)
+sc = e5.setup_scene(RES[0], RES[1], FPS, FR, samples=SAMPLES)
 ENV = build_envs(sc, NEEDED); build_world(sc, ENV, IV); key_env_visibility(ENV, IV)
 C.eevee_env(sc, vol=True, samples=SAMPLES)
 if not e5.NEXT: e5.add_glare(sc, threshold=1.8, size=7, mix=-0.6, quality="MEDIUM")

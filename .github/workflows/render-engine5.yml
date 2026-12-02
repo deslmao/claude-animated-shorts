@@ -1,27 +1,21 @@
 name: Render Engine 5.0 scene (parallel Blender matrix)
 
-# Renders an Engine 5.0 Blender scene (tests/engine5-*/ ...) as 20 parallel chunks, then stitches the PNG frames (+ audio if the scene folder has audio.wav/mp3/m4a)
-# into output.mp4. The scene script is the first *.py in `scene_dir` that supports --start-frame (camera_test.py, showcase.py, ...).
-# A workflow_dispatch needs this file on the default branch; until then a push that edits render-engine5-request.json
-# ({"scene_dir": ..., "engine": ..., "total_frames": ...}) starts the same run from the feature branch.
+# Renders an Engine 5.0 Blender scene (episodes/ep08-lag-mage, tests/engine5-*/ ...) as N parallel chunks, encodes each chunk to a short MP4 segment inside its own job (so artifacts stay small even at 1080x1920),
+# then concatenates the segments (+ audio if the scene folder has audio.wav/mp3/m4a) into output.mp4. The scene script is the first *.py in `scene_dir` that supports --start-frame.
+# A push that edits render-engine5-request.json starts a run from the feature branch:
+#   {"scene_dir": ..., "engine": ..., "total_frames": ..., "width": 1080, "height": 1920, "samples": 16, "chunks": 60}   (width / height / samples / chunks are optional: 480x854, 20, 20)
 on:
   push:
     paths: ["render-engine5-request.json"]
   workflow_dispatch:
     inputs:
-      scene_dir:
-        description: Scene folder (holds the Blender script, optional audio.*)
-        default: tests/engine5-10s-camera-test
-        required: true
-      engine:
-        description: Render engine
-        type: choice
-        options: [BLENDER_WORKBENCH, BLENDER_EEVEE_NEXT]
-        default: BLENDER_WORKBENCH
-      total_frames:
-        description: Total frames of the scene
-        default: "300"
-        required: true
+      scene_dir: { description: Scene folder, default: tests/engine5-10s-camera-test, required: true }
+      engine: { description: Render engine, type: choice, options: [BLENDER_WORKBENCH, BLENDER_EEVEE_NEXT], default: BLENDER_WORKBENCH }
+      total_frames: { description: Total frames of the scene, default: "300", required: true }
+      width: { description: Width, default: "480" }
+      height: { description: Height, default: "854" }
+      samples: { description: EEVEE samples, default: "20" }
+      chunks: { description: Parallel chunks, default: "10" }
 
 jobs:
   config:
@@ -30,35 +24,43 @@ jobs:
       scene_dir: ${{ steps.c.outputs.scene_dir }}
       engine: ${{ steps.c.outputs.engine }}
       total_frames: ${{ steps.c.outputs.total_frames }}
+      width: ${{ steps.c.outputs.width }}
+      height: ${{ steps.c.outputs.height }}
+      samples: ${{ steps.c.outputs.samples }}
+      chunks: ${{ steps.c.outputs.chunks }}
+      chunk_list: ${{ steps.c.outputs.chunk_list }}
     steps:
       - uses: actions/checkout@v4
       - id: c
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "scene_dir=${{ inputs.scene_dir }}" >> "$GITHUB_OUTPUT"; echo "engine=${{ inputs.engine }}" >> "$GITHUB_OUTPUT"; echo "total_frames=${{ inputs.total_frames }}" >> "$GITHUB_OUTPUT"
+            SD="${{ inputs.scene_dir }}"; EN="${{ inputs.engine }}"; TF="${{ inputs.total_frames }}"; W="${{ inputs.width }}"; H="${{ inputs.height }}"; SA="${{ inputs.samples }}"; CH="${{ inputs.chunks }}"
           else
-            for k in scene_dir engine total_frames; do echo "$k=$(jq -r .$k render-engine5-request.json)" >> "$GITHUB_OUTPUT"; done
+            SD=$(jq -r .scene_dir render-engine5-request.json); EN=$(jq -r .engine render-engine5-request.json); TF=$(jq -r .total_frames render-engine5-request.json)
+            W=$(jq -r '.width // 480' render-engine5-request.json); H=$(jq -r '.height // 854' render-engine5-request.json); SA=$(jq -r '.samples // 20' render-engine5-request.json); CH=$(jq -r '.chunks // 20' render-engine5-request.json)
           fi
+          { echo "scene_dir=$SD"; echo "engine=$EN"; echo "total_frames=$TF"; echo "width=$W"; echo "height=$H"; echo "samples=$SA"; echo "chunks=$CH"; echo "chunk_list=$(jq -nc "[range(0;$CH)]")"; } >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
   render-chunks:
     needs: config
-    runs-on: ubuntu-24.04   # pinned: apt gives Blender 4.0.2 here (ubuntu-latest is 26.04 with Blender 5.0, whose Python API differs)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        chunk: ${{ fromJSON(needs.config.outputs.chunk_list) }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install Blender + headless GL (once per runner)
+      - name: Install Blender + headless GL + ffmpeg (once per runner)
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y --no-install-recommends blender xvfb libgl1-mesa-dri libegl1
+          sudo apt-get install -y --no-install-recommends blender xvfb libgl1-mesa-dri libegl1 ffmpeg
           blender --version | head -1
       - name: Work out this chunk's frame slice
         id: slice
         run: |
-          T=${{ needs.config.outputs.total_frames }}; N=20; C=${{ matrix.chunk }}
+          T=${{ needs.config.outputs.total_frames }}; N=${{ needs.config.outputs.chunks }}; C=${{ matrix.chunk }}
           SIZE=$(( (T + N - 1) / N ))
           START=$(( C * SIZE + 1 )); END=$(( (C + 1) * SIZE )); [ $END -gt $T ] && END=$T
           echo "start=$START" >> "$GITHUB_OUTPUT"; echo "end=$END" >> "$GITHUB_OUTPUT"
@@ -70,38 +72,45 @@ jobs:
           [ -n "$ENTRY" ] || { echo "no script in $DIR supports --start-frame"; exit 1; }
           mkdir -p frames
           if [ "$S" -le "$E" ]; then
-            xvfb-run -a blender -b --python "$ENTRY" -- --start-frame "$S" --end-frame "$E" --engine "${{ needs.config.outputs.engine }}" --out "$PWD/frames"
+            xvfb-run -a blender -b --python "$ENTRY" -- --start-frame "$S" --end-frame "$E" --engine "${{ needs.config.outputs.engine }}" --res "${{ needs.config.outputs.width }}x${{ needs.config.outputs.height }}" samples=${{ needs.config.outputs.samples }} --out "$PWD/frames"
           fi
           ls frames | wc -l
+      - name: Encode this chunk to a segment
+        run: |
+          S=${{ steps.slice.outputs.start }}; mkdir -p seg
+          if ls frames/f_*.png >/dev/null 2>&1; then
+            ffmpeg -y -framerate 30 -start_number "$S" -i frames/f_%04d.png -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p -g 30 seg/seg_$(printf %03d ${{ matrix.chunk }}).mp4
+          fi
+          ls -la seg
       - uses: actions/upload-artifact@v4
         with:
-          name: frames-chunk-${{ matrix.chunk }}
-          path: frames/*.png
-          if-no-files-found: ignore
+          name: seg-chunk-${{ matrix.chunk }}
+          path: seg/*.mp4
+          if-no-files-found: error
           retention-days: 3
 
   stitch-video:
     needs: [config, render-chunks]
-    runs-on: ubuntu-24.04   # pinned: apt gives Blender 4.0.2 here (ubuntu-latest is 26.04 with Blender 5.0, whose Python API differs)
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          pattern: frames-chunk-*
-          path: frames
+          pattern: seg-chunk-*
+          path: seg
           merge-multiple: true
-      - name: Stitch frames (+ audio if present) into output.mp4 at 30 fps
+      - name: Concatenate segments (+ audio if present) into output.mp4 at 30 fps
         run: |
           sudo apt-get update -y && sudo apt-get install -y --no-install-recommends ffmpeg
           DIR="${{ needs.config.outputs.scene_dir }}"
-          echo "frames: $(ls frames | wc -l) of ${{ needs.config.outputs.total_frames }}"
+          ls seg | sort > list.txt; echo "segments: $(wc -l < list.txt)"
+          for f in $(cat list.txt); do echo "file 'seg/$f'"; done > concat.txt
           AUDIO=$(find "$DIR" -maxdepth 2 \( -name 'audio.wav' -o -name 'audio.mp3' -o -name 'audio.m4a' \) | head -1)
           if [ -n "$AUDIO" ]; then
             echo "audio: $AUDIO"
-            ffmpeg -y -framerate 30 -i frames/f_%04d.png -i "$AUDIO" -map 0:v -map 1:a -shortest -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac output.mp4
+            ffmpeg -y -f concat -safe 0 -i concat.txt -i "$AUDIO" -map 0:v -map 1:a -shortest -c:v copy -c:a aac -b:a 192k output.mp4
           else
-            echo "no audio track in $DIR"
-            ffmpeg -y -framerate 30 -i frames/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 output.mp4
+            ffmpeg -y -f concat -safe 0 -i concat.txt -c copy output.mp4
           fi
           ls -la output.mp4
       - uses: actions/upload-artifact@v4
