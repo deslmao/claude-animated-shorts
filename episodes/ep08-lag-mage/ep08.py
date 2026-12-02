@@ -20,11 +20,13 @@ IV = env_intervals(); lo_f, hi_f = min(frames_wanted), max(frames_wanted)
 NEEDED = [e for e in ENV_OFF if any(a <= hi_f and b >= lo_f for a, b in IV[e])]
 if "--all" in argv: NEEDED = list(ENV_OFF)
 
+e5_leo.MOUTHS["beam"] = (1.75, 0.0, 0.0, 0.9)                                       # an exaggerated confident grin (shot 16)
 # ---- scene -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 bpy.ops.wm.read_factory_settings(use_empty=True)
-sc = e5.setup_scene(480, 854, FPS, FR, samples=int(SP.get("samples", 32)))
+SAMPLES = int(SP.get("samples", 32 if ("--hero" in argv or "--still" in argv) else 20))        # animation chunks use fewer samples so a 6 h Actions job never times out
+sc = e5.setup_scene(480, 854, FPS, FR, samples=SAMPLES)
 ENV = build_envs(sc, NEEDED); build_world(sc, ENV, IV); key_env_visibility(ENV, IV)
-C.eevee_env(sc, vol=True, samples=int(SP.get("samples", 32)))
+C.eevee_env(sc, vol=True, samples=SAMPLES)
 if not e5.NEXT: e5.add_glare(sc, threshold=1.8, size=7, mix=-0.6, quality="MEDIUM")
 sc.view_settings.exposure = float(SP.get("exposure", -0.1))
 def inenv(n): return ENVOF[n]
@@ -164,7 +166,7 @@ if "classroom" in ENV:
     for k, (px, py, pz, rr) in enumerate(((-0.13, -0.17, 0.16, 0.075), (0.13, -0.17, 0.16, 0.075), (0.0, -0.2, 0.42, 0.08), (-0.05, -0.2, 0.08, 0.06), (0.1, -0.19, 0.06, 0.05), (0.0, -0.215, 0.19, 0.035))):
         sp_ = prim("sphere", f"sootpatch{k}", sootm, (px, py, pz), (1, 0.35, 1), TEACH.head_pivot, 0.0, r=rr, seg=14, ring=8)
         for f_, v_ in ((1, 0.001), (boom, 0.001), (boom + 1, 1.0), (f1, 1.0), (f1 + 1, 0.001)): sp_.scale = (v_, 0.35 * v_, v_); sp_.keyframe_insert("scale", frame=f_)
-    burst("soot3", cr(0.1, -0.85, 1.0), 26, 1.6, boom, 40, 0.06, (0.05, 0.05, 0.05), 0.15, 3, up=0.6, gravity=0.6)
+    burst("soot3", cr(0.1, -0.85, 1.0), 12, 0.7, boom, 36, 0.025, (0.05, 0.05, 0.05), 0.15, 3, up=0.5, gravity=0.8)
     lamp("POINT", "boomlight", cr(0.1, -0.9, 1.1), (1.0, 0.6, 0.2), 140, cutoff=6); key_energy(bpy.data.objects["boomlight"], [(boom, boom + 8)], 140)
     fill(n, cr(0.8, -1.6, 1.8), cr(0.4, -0.1, 1.1), (1.0, 0.8, 0.6), 110)
     cs.cam_locked(f0, f1, cr(0.55, -2.25, 1.3), cr(0.5, -0.3, 1.05), 36, "Did the candle even light? (the teacher leans in, and five minutes of lag arrive as a blast)"); mark(n, "LOCKED")
@@ -285,10 +287,10 @@ if "arena" in ENV:
 
     # ---- shot 8: wide contrast, blazing Vance left, calm Leo right with hands in pockets checking his watch
     n = 8; f0, f1 = S0[n], S1[n]
-    place_shot(n, [(VANCE, AX(cx, cyy), -0.2), (Lc, AX(0.95, -0.25), 0.1)])
+    place_shot(n, [(VANCE, AX(cx, cyy), -0.2), (Lc, AX(0.6, -0.25), 0.1)])
     pose(VANCE, f0, (2.3, 0.0, -0.2), (-2.3, 0.0, -0.2), dict(lean=-0.25, stance=0.38, head_lean=-0.15), (-0.2, 0.0), "intense", "grin"); pose(Lc, f0, (0.0, -0.32, -0.95), (0.0, -0.32, -0.95), dict(twist=0.1, tilt=0.03, head_lean=0.12, stance=0.15), (0.35, 0.0), "cocky", "smirk"); pose(Lc, seg_f("s08c"), None, None, dict(head_lean=0.22), (0.6, 0.0), "focused", "set")
     watch(n, False, False); fill(n, AX(1.2, -1.8, 1.9), AX(2.0, 0.5, 1.1), (0.9, 0.9, 1.0), 120)
-    cs.cam_locked(f0, f1, AX(0.45, -2.35, 1.4), AX(0.6, 1.6, 1.3), 40, "Is Leo worried? (no: hands in pockets, a calm glance at his watch, while Vance burns)"); mark(n, "LOCKED")
+    cs.cam_locked(f0, f1, AX(0.3, -2.35, 1.4), AX(0.3, 1.6, 1.3), 40, "Is Leo worried? (no: hands in pockets, a calm glance at his watch, while Vance burns)"); mark(n, "LOCKED")
 
     # ---- shot 9: tight on Vance's cocky grin, flames in his eyes
     n = 9; f0, f1 = S0[n], S1[n]
@@ -416,7 +418,7 @@ if "arena" in ENV:
     walk(Lc, f0, f1 - 16, AX(0.6, 4.2), AX(0.1, 0.9), step=14, amp=0.38, arm_swing=0.1)
     for c in CAST:
         if c is not Lc: key_root(c, f0, PARK)
-    pose(Lc, f0, (0.05, -0.9, -1.2), (-0.12, -0.1, -0.2), dict(twist=-0.1, head_lean=0.1), (0.3, 0.0), "smug", "smirk"); pose(Lc, sn, (0.1, -1.0, -1.35)); pose(Lc, sn + 10, (0.15, -0.5, -0.9)); pose(Lc, sn + 24, (0.1, -1.2, -0.5)); pose(Lc, sn + 34, (0.1, -0.9, -1.2), None, None, (-0.1, 0.0), "cocky", "grin"); pose(Lc, f1 - 20, (0.12, -0.2, -0.5), None, None, (0.0, 0.0), "cocky", "grin")
+    pose(Lc, f0, (0.05, -0.9, -1.2), (-0.12, -0.1, -0.2), dict(twist=-0.1, head_lean=0.1), (0.3, 0.0), "smug", "smirk"); pose(Lc, sn, (0.1, -1.0, -1.35)); pose(Lc, sn + 10, (0.15, -0.5, -0.9)); pose(Lc, sn + 24, (0.1, -1.2, -0.5)); pose(Lc, sn + 34, (0.1, -0.9, -1.2), None, None, (-0.1, 0.0), "cocky", "beam", 1.05); pose(Lc, f1 - 20, (0.12, -0.2, -0.5), None, None, (0.0, 0.0), "cocky", "beam", 1.05); mouth_shape(Lc, sn + 20, "beam")
     watch(n, True, True, face=(0.0, -0.075, 0.03)); PR["lidp"].rotation_euler = (math.radians(-140), 0, 0); PR["lidp"].keyframe_insert("rotation_euler", frame=sn - 1); PR["lidp"].rotation_euler = (0, 0, 0); PR["lidp"].keyframe_insert("rotation_euler", frame=sn + 3); impact_pop(Lc, sn + 3)
     rng_ = random.Random(15); nm_ = emit("nachomat", (1.0, 0.7, 0.15), 1.2)
     cupm = emit("cupm", (1.0, 0.85, 0.3), 1.0)
@@ -445,5 +447,6 @@ if "--hero" in argv or "--still" in argv:
     fl = [(f"hero_{n:02d}", HERO[n]) for n in shots_wanted] if "--hero" in argv else [(f"still_{f:04d}", f) for f in frames_wanted]
     for nm, f in fl:
         sc.frame_set(f); sc.render.filepath = os.path.join(OUT, nm + ".png"); bpy.ops.render.render(write_still=True); print("RENDERED", nm, f)
+elif "--dry" in argv: print("DRY OK", lo_f, hi_f, NEEDED)
 else:
     sc.frame_start, sc.frame_end = lo_f, hi_f; sc.render.filepath = os.path.join(OUT, "f_"); bpy.ops.render.render(animation=True)

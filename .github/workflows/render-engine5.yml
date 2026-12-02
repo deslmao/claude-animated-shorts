@@ -1,6 +1,6 @@
 name: Render Engine 5.0 scene (parallel Blender matrix)
 
-# Renders an Engine 5.0 Blender scene (tests/engine5-*/ ...) as 10 parallel chunks, then stitches the PNG frames (+ audio if the scene folder has audio.wav/mp3/m4a)
+# Renders an Engine 5.0 Blender scene (tests/engine5-*/ ...) as 20 parallel chunks, then stitches the PNG frames (+ audio if the scene folder has audio.wav/mp3/m4a)
 # into output.mp4. The scene script is the first *.py in `scene_dir` that supports --start-frame (camera_test.py, showcase.py, ...).
 # A workflow_dispatch needs this file on the default branch; until then a push that edits render-engine5-request.json
 # ({"scene_dir": ..., "engine": ..., "total_frames": ...}) starts the same run from the feature branch.
@@ -47,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender + headless GL (once per runner)
@@ -58,7 +58,7 @@ jobs:
       - name: Work out this chunk's frame slice
         id: slice
         run: |
-          T=${{ needs.config.outputs.total_frames }}; N=10; C=${{ matrix.chunk }}
+          T=${{ needs.config.outputs.total_frames }}; N=20; C=${{ matrix.chunk }}
           SIZE=$(( (T + N - 1) / N ))
           START=$(( C * SIZE + 1 )); END=$(( (C + 1) * SIZE )); [ $END -gt $T ] && END=$T
           echo "start=$START" >> "$GITHUB_OUTPUT"; echo "end=$END" >> "$GITHUB_OUTPUT"
