@@ -93,7 +93,7 @@ def make_leo(name="leo", outline=0.012, hoodie=(0.95, 0.72, 0.05), skin=(0.58, 0
     c.torso = empty(name + "_torso", (0, 0, 0.5), B); bpy.context.view_layer.update(); inv = c.torso.matrix_world.inverted()
     for o in list(bpy.data.objects):
         if o.parent == B and o != c.torso: o.parent = c.torso; o.matrix_parent_inverse = inv
-    if trim: prim("torus", "trim", mat("trim", trim, 0.4, 0.6), (0, 0, 0.74), (1, 0.75, 1), c.torso, outline * 0.6, R=0.21, r=0.018)
+    if trim: prim("torus", "trim", mat("trim", trim, 0.4, 0.6), (0, 0, 0.1), (0.9, 0.72, 1), c.torso, outline * 0.6, R=0.21, r=0.018)      # a gold belt at the waist (torso pivot is at z 0.5; it used to sit at head height and read as a floating band)
     c.root.scale = (scale, scale, scale)
     return c
 

@@ -5,6 +5,8 @@ import math, random
 from . import common as C
 P = math.pi
 
+CREST = (0.0, 3.0)                                                     # the gold crest embedded in the arena floor (Vance always stands here)
+SPECTATOR_X = 1.4                                                      # the heckling spectator's spot on the front tier; the crowd is cleared around it
 def build(sc):
     r = random.Random(9)
     C.sky((1.0, 0.72, 0.5), (0.3, 0.5, 0.92), 0.5, 0.4, 0.8)
@@ -37,12 +39,24 @@ def build(sc):
                 nx, ny = x + r.uniform(-0.35, 0.35), y + r.uniform(0.1, 0.4); dx, dy = nx - x, ny - y; L = math.hypot(dx, dy); px, py = -dy / L * 0.006, dx / L * 0.006
                 a, b, c, d = bm.verts.new((x - px, y - py, 0.004)), bm.verts.new((x + px, y + py, 0.004)), bm.verts.new((nx + px, ny + py, 0.004)), bm.verts.new((nx - px, ny - py, 0.004)); bm.faces.new((a, b, c, d)); x, y = nx, ny
     C.merged("cracks", crk, cracks)
+    # the gold crest: a metal disc with a raised rim, a stone trim ring and a six-pointed star, set into the floor
+    gold = C.pmat("crestgold", (0.7, 0.45, 0.08), (1.0, 0.75, 0.25), "noise", 9.0, 0.25, 0.33, 0.12, metal=0.9, spec=0.6); golddk = C.pmat("crestdk", (0.35, 0.2, 0.03), (0.6, 0.4, 0.08), "noise", 9.0, 0.25, 0.4, 0.12, metal=0.85)
+    cx, cy = CREST
+    C.cyl("crest_trim", trimm, (cx, cy, 0.004), 1.95, 0.02, 48); C.cyl("crest_disc", gold, (cx, cy, 0.016), 1.7, 0.03, 48); C.cyl("crest_inner", golddk, (cx, cy, 0.034), 1.32, 0.012, 48)
+    C.cyl("crest_core", gold, (cx, cy, 0.044), 0.42, 0.016, 32)
+    for k in range(6):
+        a = k * math.pi / 3; C.box(f"crest_ray{k}", gold, (cx + math.cos(a) * 0.82, cy + math.sin(a) * 0.82, 0.046), (0.9, 0.12, 0.016), (0, 0, a), 0.004)
+    for k in range(8): C.box(f"crest_rune{k}", golddk, (cx + math.cos(k * math.pi / 4 + 0.39) * 1.52, cy + math.sin(k * math.pi / 4 + 0.39) * 1.52, 0.03), (0.22, 0.07, 0.014), (0, 0, k * math.pi / 4 + 0.39 + math.pi / 2))
+    # the railing along the front tier (the spectator leans over it)
+    RY, RZ = WY + 1.6 - 0.62, 1.7 + 1.6
+    for k in range(-24, 25): C.cyl(f"rail_post{k}", iron, (k * 1.2, RY, RZ + 0.4), 0.03, 0.8, 8)
+    C.cyl("rail_top", iron, (0, RY, RZ + 0.82), 0.04, 60.0, 10, (0, math.pi / 2, 0)); C.cyl("rail_mid", iron, (0, RY, RZ + 0.42), 0.025, 60.0, 8, (0, math.pi / 2, 0))
     # stepped stone tiers + seat rows + crowd
     for t in range(9):
         h = 1.7 + (t + 1) * 1.6; y = WY + 1.6 + t * 1.6
         C.box(f"tier{t}", tier, (0, y, h / 2), (60, 1.6, h), bevel=0.03); C.box(f"seat{t}", stone_t, (0, y - 0.7, h + 0.06), (60, 0.35, 0.12), bevel=0.02)
     cm = C.cellcol("crowdm", 7.0, (0.05, 0.04, 0.06), 0.6)
-    C.crowd("crowd", cm, -28, 28, WY + 1.3, 9, 1.7 + 1.6, 1.6, 1.6, 0.62, seed=6, size=1.25)
+    C.crowd("crowd", cm, -28, 28, WY + 1.3, 9, 1.7 + 1.6, 1.6, 1.6, 0.62, seed=6, size=1.25, skip=lambda x, y: abs(x - SPECTATOR_X) < 0.85 and y < WY + 2.0)
     for s in (-1, 1):                                                                    # side stands
         for t in range(7):
             x = s * (14 + t * 2.0); h = 1.4 + (t + 1) * 0.8

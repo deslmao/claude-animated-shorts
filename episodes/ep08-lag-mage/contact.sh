@@ -1,8 +1,6 @@
 #!/bin/bash
-# 15-frame EEVEE contact sheet: one key frame per shot.  usage: contact.sh [samples=4]
-set -e; cd "$(dirname "$0")"; rm -rf out/cs; mkdir -p out/cs
-FR="60,330,505,750,1000,1260,1340,1520,1650,1750,1990,2100,2230,2380,2500"
-blender -b --python ep08.py -- --engine BLENDER_EEVEE_NEXT --still $FR --out out/cs "$@" 2>&1 | grep -E "Traceback|Error:|File \"|^Time:" | head -5
-cd out/cs; i=0
-for row in "60 330 505 750 1000" "1260 1340 1520 1650 1750" "1990 2100 2230 2380 2500"; do i=$((i+1)); ffmpeg -loglevel error -y $(for f in $row; do printf -- "-i still_%04d.png " $f; done) -filter_complex hstack=5 r$i.png; done
-ffmpeg -loglevel error -y -i r1.png -i r2.png -i r3.png -filter_complex vstack=3 sheet.png; echo "wrote out/cs/sheet.png"
+# 15-frame EEVEE contact sheet (1 hero keyframe per shot) -> ep08-staging-sheet.jpg.   usage: contact.sh [samples=32] [shots...]  (each environment group renders in its own process)
+cd "$(dirname "$0")"; S=${1:-samples=32}; shift; mkdir -p out
+GROUPS_=${@:-"1,2" "3" "4" "5" "6,7,8,9,10" "11,12,13,14,15"}
+for g in $GROUPS_; do blender -b --python ep08.py -- --hero --shots $g $S --out out 2>&1 | grep -E "Traceback|Error:|File \"|RENDERED"; done
+python3 sheet.py out
