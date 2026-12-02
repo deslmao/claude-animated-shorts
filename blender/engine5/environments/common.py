@@ -165,7 +165,7 @@ def eevee_env(sc, vol=True, samples=48):
     ee = sc.eevee; ee.taa_render_samples = samples; ee.use_gtao, ee.gtao_distance, ee.gtao_factor = True, 0.8, 1.4; ee.use_soft_shadows = True
     ee.shadow_cube_size, ee.shadow_cascade_size, ee.use_shadow_high_bitdepth = "1024", "2048", True
     ee.use_ssr, ee.ssr_quality, ee.ssr_max_roughness, ee.use_ssr_halfres = True, 0.6, 0.6, True
-    ee.use_bloom, ee.bloom_threshold, ee.bloom_knee, ee.bloom_radius, ee.bloom_intensity = True, 1.4, 0.5, 6.0, 0.22
+    ee.use_bloom, ee.bloom_threshold, ee.bloom_knee, ee.bloom_radius, ee.bloom_intensity = True, 2.0, 0.5, 6.0, 0.12
     if vol:
         ee.volumetric_start, ee.volumetric_end, ee.volumetric_tile_size, ee.volumetric_samples = 0.1, 60.0, "2", 48
         ee.use_volumetric_lights, ee.use_volumetric_shadows, ee.volumetric_shadow_samples = True, True, 32

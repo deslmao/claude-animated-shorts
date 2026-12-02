@@ -13,7 +13,7 @@ sc = e5.setup_scene(480, 854, 30, 2, samples=int(SP.get("samples", 48)))
 env = importlib.import_module("environments." + NAME)
 info = env.build(sc); sc.view_settings.exposure = float(SP.get("exposure", info.get("exposure", 0.0)))                                                  # lights, geometry, sky -> {leo:(x,y,z,rot), cam:(pos, target, lens), fill:(...)}
 C.eevee_env(sc, vol=info.get("volume", True), samples=int(SP.get("samples", 48)))
-if not e5.NEXT: e5.add_glare(sc, threshold=1.2, size=7, mix=-0.45, quality="MEDIUM")
+if not e5.NEXT: e5.add_glare(sc, threshold=1.8, size=7, mix=-0.6, quality="MEDIUM")
 x, y, z, rot = info["leo"]
 leo = e5_leo.make_leo(); leo.root.location = (x, y, z); leo.root.rotation_euler = (0, 0, rot)
 f = 1; e5_leo.body(leo, f, twist=-0.12, tilt=0.05, head_lean=0.08, stance=0.14, kL=0.08, kR=0.22)

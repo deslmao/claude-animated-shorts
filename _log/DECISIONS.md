@@ -448,3 +448,4 @@ Newest at the bottom. Each entry gives the date, the decision, who made it, and 
 - 1 Dec 2026: Added the Pengu Rukus Movement Rhythm (3 tiers) to the Engine 5 rules in CLAUDE.md. Reason: the owner wants a consistent walk / business / planted ratio. Ep8's VO-locked length is 85.2 s (the plan said 77 s): the natural VO ran long, so it was sped up 1.12x and re-slotted.
 
 - 1 Dec 2026: Episode 8 paused for the Environment Realism & Variety Test. Reason: the owner wants every location grounded, detailed and distinct before more animation. Built `blender/engine5/environments/` (common.py toolkit + 5 set modules) and `tests/engine5-env-test/` (EEVEE stills with the locked 3D Leo). The Ep8 Workbench playblast run (46752396244) is unaffected.
+- 2 Dec 2026: Courtyard, Hallway, Tunnel locked by the owner. Polished Arena, Classroom and global bloom (EEVEE bloom threshold 2.0, intensity 0.12; compositor glare threshold 1.8).
