@@ -1,23 +1,31 @@
-// Episode 8 VO: one ElevenLabs line per file (voice presets from animation-studio/src/studio/voice/voices.ts). Run: NODE_USE_ENV_PROXY=1 node make_vo.mjs  (the sandbox proxy adds the API key)
+// Episode 8 VO (FINAL locked script): one ElevenLabs clip per SENTENCE (so make_audio.py controls the 0.35-0.6 s breathing pauses exactly) + word-level timings (.json).
+// Voices: Leo (deadpan, calm, speed 0.93), Spectator (cocky), Vance (aggressive), Cheering Crowd (two voices layered in make_audio.py).
+// Run: NODE_USE_ENV_PROXY=1 node make_vo.mjs   (the sandbox proxy adds the API key). Existing clips are kept; remove a clip's .mp3/.json to regenerate it.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const V = { leo: ["7g0kmMsyK30rO4fU1Sli", { stability: 0.5, similarity_boost: 0.75, style: 0.25, use_speaker_boost: true, speed: 1.0 }],
-            vance: ["Co5cmg6klkMAYsZtvK0M", { stability: 0.28, similarity_boost: 0.75, style: 0.75, use_speaker_boost: true, speed: 1.08 }],
-            fan: ["KoCUBXWzwkTrP38EnX3a", { stability: 0.3, similarity_boost: 0.75, style: 0.7, use_speaker_boost: true, speed: 1.1 }] };
+const V = { leo: ["7g0kmMsyK30rO4fU1Sli", { stability: 0.55, similarity_boost: 0.75, style: 0.2, use_speaker_boost: true, speed: 0.93 }],
+            vance: ["Co5cmg6klkMAYsZtvK0M", { stability: 0.28, similarity_boost: 0.75, style: 0.8, use_speaker_boost: true, speed: 1.0 }],
+            fan: ["KoCUBXWzwkTrP38EnX3a", { stability: 0.3, similarity_boost: 0.75, style: 0.7, use_speaker_boost: true, speed: 1.02 }],
+            crowdA: ["tCwQvFUpKWESBPZXlAGq", { stability: 0.25, similarity_boost: 0.7, style: 0.9, use_speaker_boost: true, speed: 0.95 }],
+            crowdB: ["KoCUBXWzwkTrP38EnX3a", { stability: 0.25, similarity_boost: 0.7, style: 0.9, use_speaker_boost: true, speed: 0.95 }] };
 const LINES = [
-  ["s01", "leo", "In this town, every spell casts the second you flick your wand. Except mine."],
-  ["s02", "leo", "Vance? Instant fireball. Me? Hey, I'm Leo. My magic is technically the strongest in the world. The catch? It shows up five minutes late."],
-  ["s03", "leo", "In class, I tried to light a candle. Five minutes later, my teacher lost his eyebrows."],
-  ["s04", "leo", "I tried to unlock my locker. Five minutes later, it knocked out a sophomore. Since nobody ever sees it happen, they just call me The Powerless."],
-  ["s05", "leo", "Then came the Grand Duel. Every year, the school's top two students fight one on one for the title of Head Mage. I got picked for my grades. Vance got picked for pure combat power."],
-  ["s06", "fan", "Why'd we even pay for tickets? Vance is about to cook him so hard he'll regret showing up!"],
-  ["s07", "leo", "Noon hits. Vance starts charging a fireball big enough to melt the bleachers."],
-  ["s08", "leo", "And me? I don't even raise my wand. I just check my watch."],
-  ["s09", "vance", "You're five minutes too late, Lag Boy!"],
-  ["s10", "leo", "What Vance didn't know? I showed up at eleven fifty-five. And spent five straight minutes firing twenty useless spells straight into the floor."],
-  ["s11", "leo", "Right where Vance always stands."],
-  ["s13", "leo", "Actually... I'm right on time."],
-  ["s15", "leo", "Turns out, five minutes of lag is only a weakness if you don't own a watch."],
+  ["s01a", "leo", "In this town, everyone goes to Magic Academy, where every spell casts the second you flick your wand."],
+  ["s01b", "leo", "Except mine."],
+  ["s02a", "leo", "Everyone gets a special, unique power."], ["s02b", "leo", "Vance?"], ["s02c", "leo", "Instant fireball."], ["s02d", "leo", "Me?"], ["s02e", "leo", "Hey, I'm Leo."],
+  ["s02f", "leo", "My magic is technically the strongest in the world."], ["s02g", "leo", "The catch?"], ["s02h", "leo", "Nothing comes out... until five minutes later."],
+  ["s03a", "leo", "In class, we had a test where we had to light our candles up."], ["s03b", "leo", "I used my power."], ["s03c", "leo", "It didn't work."],
+  ["s03d", "leo", "Five minutes later, after class ended, the candle lit up and burned my teacher's eyebrows off."], ["s03e", "leo", "Everyone thought it was a glitch."],
+  ["s04a", "leo", "In recess, I tried to unlock my locker."], ["s04b", "leo", "Five minutes later, it knocked out a sophomore."], ["s04c", "leo", "Since nobody ever sees it happen, they just call me The Powerless."],
+  ["s05a", "leo", "Then came the Grand Duel."], ["s05b", "leo", "Every year, the school's top two students fight one-on-one for the title of Head of Mage."], ["s05c", "leo", "I was picked for my grades."], ["s05d", "leo", "Vance was picked for pure combat power."],
+  ["s06a", "fan", "Why'd we even pay for tickets? Vance is about to cook him so hard he'll regret showing up!"],
+  ["s07a", "leo", "Noon hits."], ["s07b", "leo", "Vance starts charging a fireball big enough to melt the bleachers."],
+  ["s08a", "leo", "And me?"], ["s08b", "leo", "I don't even raise my wand."], ["s08c", "leo", "I just check my watch."],
+  ["s09a", "vance", "You're dead, powerless boy!"],
+  ["s10a", "leo", "What Vance didn't know?"], ["s10b", "leo", "I showed up five minutes before, and spent five straight minutes firing twenty thunder spells straight into the floor."],
+  ["s11a", "leo", "Right where Vance always stands."],
+  ["s13a", "leo", "Actually..."], ["s13b", "leo", "I'm right on time."],
+  ["s15a", "leo", "Finally, nobody was calling me powerless."], ["s15b", "leo", "They chanted..."],
+  ["c15a", "crowdA", "Head of Mage! Head of Mage!"], ["c15b", "crowdB", "Head of Mage! Head of Mage!"],
 ];
 for (const [id, who, text] of LINES) {
   const out = path.join(HERE, "assets", "vo", `${id}.mp3`); if (fs.existsSync(out) && fs.existsSync(out.replace(".mp3", ".json"))) continue;

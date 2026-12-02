@@ -1,256 +1,554 @@
 {
  "fps": 30,
- "total_frames": 2620,
- "total_s": 87.333,
+ "total_frames": 3948,
+ "total_s": 131.6,
  "sample_rate": 44100,
- "vo_speed": 1.15,
+ "vo_speed_setting": 0.93,
  "dead_silence": {
-  "start_frame": 2098,
-  "end_frame": 2143,
-  "start_s": 69.9,
-  "end_s": 71.4,
-  "note": "every bus zeroed; the 12:00 TICK lands at end_s"
+  "start_frame": 3267,
+  "end_frame": 3312,
+  "start_s": 108.867,
+  "end_s": 110.367,
+  "tick_frame": 3312,
+  "note": "VO, SFX, ambience and music are all zeroed; the 12:00 TICK + spark lands at end_s"
  },
+ "music": [
+  {
+   "track": "morning-mood",
+   "from_s": 0.0,
+   "to_s": 71.267,
+   "level_db": -22
+  },
+  {
+   "track": "cry-instrumental",
+   "from_s": 71.267,
+   "to_s": 95.3,
+   "level_db": -20
+  },
+  {
+   "track": "morning-mood",
+   "from_s": 94.3,
+   "to_s": 108.567,
+   "level_db": -22
+  },
+  {
+   "track": "morning-mood",
+   "from_s": 120.05,
+   "to_s": 131.6,
+   "level_db": -22
+  }
+ ],
  "shots": [
   {
    "shot": 1,
-   "name": "LOCKED fireball / watch",
+   "name": "Courtyard PULL-BACK: showcase, Leo checks his watch",
    "start_frame": 1,
-   "end_frame": 156,
-   "frames": 156,
+   "end_frame": 308,
+   "frames": 308,
    "start_s": 0.0,
-   "end_s": 5.2,
-   "duration_s": 5.2,
-   "vo": "s01",
-   "requested_window_s": [
-    0,
-    4
-   ],
-   "vo_start_s": 0.35
+   "end_s": 10.267,
+   "duration_s": 10.267,
+   "vo": [
+    {
+     "clip": "s01a",
+     "who": "Leo",
+     "start_s": 0.4,
+     "end_s": 8.106,
+     "start_frame": 13,
+     "end_frame": 244,
+     "text": "In this town, everyone goes to Magic Academy, where every spell casts the second you flick your wand."
+    },
+    {
+     "clip": "s01b",
+     "who": "Leo",
+     "start_s": 8.656,
+     "end_s": 9.675,
+     "start_frame": 261,
+     "end_frame": 291,
+     "text": "Except mine."
+    }
+   ]
   },
   {
    "shot": 2,
-   "name": "RELAY dummy vs puff + 5:00",
-   "start_frame": 157,
-   "end_frame": 407,
-   "frames": 251,
-   "start_s": 5.2,
-   "end_s": 13.567,
-   "duration_s": 8.367,
-   "vo": "s02",
-   "requested_window_s": [
-    4,
-    9
-   ],
-   "vo_start_s": 5.35
+   "name": "Courtyard RELAY-RACE: Vance's fireball vs Leo's 5:00 timer",
+   "start_frame": 309,
+   "end_frame": 844,
+   "frames": 536,
+   "start_s": 10.267,
+   "end_s": 28.133,
+   "duration_s": 17.867,
+   "vo": [
+    {
+     "clip": "s02a",
+     "who": "Leo",
+     "start_s": 10.417,
+     "end_s": 12.82,
+     "start_frame": 314,
+     "end_frame": 386,
+     "text": "Everyone gets a special, unique power."
+    },
+    {
+     "clip": "s02b",
+     "who": "Leo",
+     "start_s": 13.27,
+     "end_s": 13.923,
+     "start_frame": 399,
+     "end_frame": 419,
+     "text": "Vance?"
+    },
+    {
+     "clip": "s02c",
+     "who": "Leo",
+     "start_s": 14.223,
+     "end_s": 15.607,
+     "start_frame": 428,
+     "end_frame": 469,
+     "text": "Instant fireball."
+    },
+    {
+     "clip": "s02d",
+     "who": "Leo",
+     "start_s": 16.157,
+     "end_s": 16.811,
+     "start_frame": 486,
+     "end_frame": 505,
+     "text": "Me?"
+    },
+    {
+     "clip": "s02e",
+     "who": "Leo",
+     "start_s": 17.161,
+     "end_s": 18.232,
+     "start_frame": 516,
+     "end_frame": 548,
+     "text": "Hey, I'm Leo."
+    },
+    {
+     "clip": "s02f",
+     "who": "Leo",
+     "start_s": 18.682,
+     "end_s": 22.757,
+     "start_frame": 561,
+     "end_frame": 684,
+     "text": "My magic is technically the strongest in the world."
+    },
+    {
+     "clip": "s02g",
+     "who": "Leo",
+     "start_s": 23.257,
+     "end_s": 24.223,
+     "start_frame": 699,
+     "end_frame": 728,
+     "text": "The catch?"
+    },
+    {
+     "clip": "s02h",
+     "who": "Leo",
+     "start_s": 24.623,
+     "end_s": 27.444,
+     "start_frame": 740,
+     "end_frame": 824,
+     "text": "Nothing comes out... until five minutes later."
+    }
+   ]
   },
   {
    "shot": 3,
-   "name": "LOCKED classroom candle",
-   "start_frame": 408,
-   "end_frame": 573,
-   "frames": 166,
-   "start_s": 13.567,
-   "end_s": 19.1,
-   "duration_s": 5.533,
-   "vo": "s03",
-   "requested_window_s": [
-    9,
-    14
-   ],
-   "vo_start_s": 13.767
+   "name": "Classroom LOCKED: candle, clock jump, eyebrows",
+   "start_frame": 845,
+   "end_frame": 1351,
+   "frames": 507,
+   "start_s": 28.133,
+   "end_s": 45.033,
+   "duration_s": 16.9,
+   "vo": [
+    {
+     "clip": "s03a",
+     "who": "Leo",
+     "start_s": 28.333,
+     "end_s": 31.337,
+     "start_frame": 851,
+     "end_frame": 941,
+     "text": "In class, we had a test where we had to light our candles up."
+    },
+    {
+     "clip": "s03b",
+     "who": "Leo",
+     "start_s": 31.787,
+     "end_s": 33.067,
+     "start_frame": 955,
+     "end_frame": 993,
+     "text": "I used my power."
+    },
+    {
+     "clip": "s03c",
+     "who": "Leo",
+     "start_s": 33.467,
+     "end_s": 34.538,
+     "start_frame": 1005,
+     "end_frame": 1037,
+     "text": "It didn't work."
+    },
+    {
+     "clip": "s03d",
+     "who": "Leo",
+     "start_s": 35.038,
+     "end_s": 41.621,
+     "start_frame": 1052,
+     "end_frame": 1250,
+     "text": "Five minutes later, after class ended, the candle lit up and burned my teacher's eyebrows off."
+    },
+    {
+     "clip": "s03e",
+     "who": "Leo",
+     "start_s": 42.171,
+     "end_s": 44.339,
+     "start_frame": 1266,
+     "end_frame": 1331,
+     "text": "Everyone thought it was a glitch."
+    }
+   ]
   },
   {
    "shot": 4,
-   "name": "LOCKED hallway locker",
-   "start_frame": 574,
-   "end_frame": 851,
-   "frames": 278,
-   "start_s": 19.1,
-   "end_s": 28.367,
-   "duration_s": 9.267,
-   "vo": "s04",
-   "requested_window_s": [
-    14,
-    20
-   ],
-   "vo_start_s": 19.3
+   "name": "Hallway LOCKED: locker, sophomore, The Powerless",
+   "start_frame": 1352,
+   "end_frame": 1707,
+   "frames": 356,
+   "start_s": 45.033,
+   "end_s": 56.9,
+   "duration_s": 11.867,
+   "vo": [
+    {
+     "clip": "s04a",
+     "who": "Leo",
+     "start_s": 45.233,
+     "end_s": 47.872,
+     "start_frame": 1358,
+     "end_frame": 1437,
+     "text": "In recess, I tried to unlock my locker."
+    },
+    {
+     "clip": "s04b",
+     "who": "Leo",
+     "start_s": 48.372,
+     "end_s": 51.297,
+     "start_frame": 1452,
+     "end_frame": 1540,
+     "text": "Five minutes later, it knocked out a sophomore."
+    },
+    {
+     "clip": "s04c",
+     "who": "Leo",
+     "start_s": 51.847,
+     "end_s": 56.105,
+     "start_frame": 1556,
+     "end_frame": 1684,
+     "text": "Since nobody ever sees it happen, they just call me The Powerless."
+    }
+   ]
   },
   {
    "shot": 5,
-   "name": "PULL-BACK tunnel to arena",
-   "start_frame": 852,
-   "end_frame": 1184,
-   "frames": 333,
-   "start_s": 28.367,
-   "end_s": 39.467,
-   "duration_s": 11.1,
-   "vo": "s05",
-   "requested_window_s": [
-    20,
-    28
-   ],
-   "vo_start_s": 28.717
+   "name": "Tunnel PULL-BACK + past-duel flashback: A+ paper, pillar smash",
+   "start_frame": 1708,
+   "end_frame": 2138,
+   "frames": 431,
+   "start_s": 56.9,
+   "end_s": 71.267,
+   "duration_s": 14.367,
+   "vo": [
+    {
+     "clip": "s05a",
+     "who": "Leo",
+     "start_s": 57.3,
+     "end_s": 58.815,
+     "start_frame": 1720,
+     "end_frame": 1765,
+     "text": "Then came the Grand Duel."
+    },
+    {
+     "clip": "s05b",
+     "who": "Leo",
+     "start_s": 59.265,
+     "end_s": 65.352,
+     "start_frame": 1779,
+     "end_frame": 1962,
+     "text": "Every year, the school's top two students fight one-on-one for the title of Head of Mage."
+    },
+    {
+     "clip": "s05c",
+     "who": "Leo",
+     "start_s": 65.852,
+     "end_s": 67.132,
+     "start_frame": 1977,
+     "end_frame": 2015,
+     "text": "I was picked for my grades."
+    },
+    {
+     "clip": "s05d",
+     "who": "Leo",
+     "start_s": 67.532,
+     "end_s": 70.274,
+     "start_frame": 2027,
+     "end_frame": 2109,
+     "text": "Vance was picked for pure combat power."
+    }
+   ]
   },
   {
    "shot": 6,
-   "name": "PUNCH-IN Vance toss + heckler",
-   "start_frame": 1185,
-   "end_frame": 1373,
-   "frames": 189,
-   "start_s": 39.467,
-   "end_s": 45.767,
-   "duration_s": 6.3,
-   "vo": "s06",
-   "requested_window_s": [
-    28,
-    34
-   ],
-   "vo_start_s": 40.467
+   "name": "Arena stands PUNCH-IN: Vance on the crest, heckler (music: Cry)",
+   "start_frame": 2139,
+   "end_frame": 2367,
+   "frames": 229,
+   "start_s": 71.267,
+   "end_s": 78.9,
+   "duration_s": 7.633,
+   "vo": [
+    {
+     "clip": "s06a",
+     "who": "Spectator",
+     "start_s": 72.267,
+     "end_s": 77.596,
+     "start_frame": 2169,
+     "end_frame": 2329,
+     "text": "Why'd we even pay for tickets? Vance is about to cook him so hard he'll regret showing up!"
+    }
+   ]
   },
   {
    "shot": 7,
-   "name": "POV stadium clock 12:00",
-   "start_frame": 1374,
-   "end_frame": 1528,
-   "frames": 155,
-   "start_s": 45.767,
-   "end_s": 50.933,
-   "duration_s": 5.167,
-   "vo": "s07",
-   "requested_window_s": [
-    34,
-    48
-   ],
-   "vo_start_s": 45.867
+   "name": "Arena POV: clock 12:00, Vance charges",
+   "start_frame": 2368,
+   "end_frame": 2574,
+   "frames": 207,
+   "start_s": 78.9,
+   "end_s": 85.8,
+   "duration_s": 6.9,
+   "vo": [
+    {
+     "clip": "s07a",
+     "who": "Leo",
+     "start_s": 79.25,
+     "end_s": 80.164,
+     "start_frame": 2379,
+     "end_frame": 2406,
+     "text": "Noon hits."
+    },
+    {
+     "clip": "s07b",
+     "who": "Leo",
+     "start_s": 80.664,
+     "end_s": 85.21,
+     "start_frame": 2421,
+     "end_frame": 2557,
+     "text": "Vance starts charging a fireball big enough to melt the bleachers."
+    }
+   ]
   },
   {
    "shot": 8,
-   "name": "LOCKED Leo checks watch",
-   "start_frame": 1529,
-   "end_frame": 1625,
-   "frames": 97,
-   "start_s": 50.933,
-   "end_s": 54.167,
-   "duration_s": 3.233,
-   "vo": "s08",
-   "requested_window_s": [
-    34,
-    48
-   ],
-   "vo_start_s": 51.083
+   "name": "Arena LOCKED: blazing Vance vs calm Leo",
+   "start_frame": 2575,
+   "end_frame": 2735,
+   "frames": 161,
+   "start_s": 85.8,
+   "end_s": 91.167,
+   "duration_s": 5.367,
+   "vo": [
+    {
+     "clip": "s08a",
+     "who": "Leo",
+     "start_s": 86.0,
+     "end_s": 86.784,
+     "start_frame": 2581,
+     "end_frame": 2605,
+     "text": "And me?"
+    },
+    {
+     "clip": "s08b",
+     "who": "Leo",
+     "start_s": 87.234,
+     "end_s": 88.67,
+     "start_frame": 2618,
+     "end_frame": 2661,
+     "text": "I don't even raise my wand."
+    },
+    {
+     "clip": "s08c",
+     "who": "Leo",
+     "start_s": 89.17,
+     "end_s": 90.45,
+     "start_frame": 2676,
+     "end_frame": 2715,
+     "text": "I just check my watch."
+    }
+   ]
   },
   {
    "shot": 9,
-   "name": "PUNCH-IN Vance laughs",
-   "start_frame": 1626,
-   "end_frame": 1707,
-   "frames": 82,
-   "start_s": 54.167,
-   "end_s": 56.9,
-   "duration_s": 2.733,
-   "vo": "s09",
-   "requested_window_s": [
-    34,
-    48
-   ],
-   "vo_start_s": 54.417
+   "name": "Arena PUNCH-IN: Vance's grin",
+   "start_frame": 2736,
+   "end_frame": 2829,
+   "frames": 94,
+   "start_s": 91.167,
+   "end_s": 94.3,
+   "duration_s": 3.133,
+   "vo": [
+    {
+     "clip": "s09a",
+     "who": "Vance",
+     "start_s": 91.467,
+     "end_s": 93.4,
+     "start_frame": 2745,
+     "end_frame": 2803,
+     "text": "You're dead, powerless boy!"
+    }
+   ]
   },
   {
    "shot": 10,
-   "name": "RELAY flashback 11:55 AM + 20 spells",
-   "start_frame": 1708,
-   "end_frame": 1998,
-   "frames": 291,
-   "start_s": 56.9,
-   "end_s": 66.6,
-   "duration_s": 9.7,
-   "vo": "s10",
-   "requested_window_s": [
-    48,
-    55
-   ],
-   "vo_start_s": 57.9
+   "name": "Empty arena RELAY-RACE flashback 11:55 AM, 20 thunder spells (music: Morning Mood)",
+   "start_frame": 2830,
+   "end_frame": 3164,
+   "frames": 335,
+   "start_s": 94.3,
+   "end_s": 105.467,
+   "duration_s": 11.167,
+   "vo": [
+    {
+     "clip": "s10a",
+     "who": "Leo",
+     "start_s": 95.3,
+     "end_s": 96.789,
+     "start_frame": 2860,
+     "end_frame": 2905,
+     "text": "What Vance didn't know?"
+    },
+    {
+     "clip": "s10b",
+     "who": "Leo",
+     "start_s": 97.289,
+     "end_s": 104.577,
+     "start_frame": 2920,
+     "end_frame": 3138,
+     "text": "I showed up five minutes before, and spent five straight minutes firing twenty thunder spells straight into the floor."
+    }
+   ]
   },
   {
    "shot": 11,
-   "name": "POV watch 11:59:58-59",
-   "start_frame": 1999,
-   "end_frame": 2097,
-   "frames": 99,
-   "start_s": 66.6,
-   "end_s": 69.9,
-   "duration_s": 3.3,
-   "vo": "s11",
-   "requested_window_s": [
-    55,
-    63
-   ],
-   "vo_start_s": 66.7
+   "name": "Arena POV: boots on the crest, watch 11:59:58-59",
+   "start_frame": 3165,
+   "end_frame": 3266,
+   "frames": 102,
+   "start_s": 105.467,
+   "end_s": 108.867,
+   "duration_s": 3.4,
+   "vo": [
+    {
+     "clip": "s11a",
+     "who": "Leo",
+     "start_s": 105.617,
+     "end_s": 107.367,
+     "start_frame": 3169,
+     "end_frame": 3222,
+     "text": "Right where Vance always stands."
+    }
+   ]
   },
   {
    "shot": 12,
-   "name": "POV 1.5 s silence then 12:00",
-   "start_frame": 2098,
-   "end_frame": 2196,
+   "name": "Arena POV: 1.5 s dead silence, 12:00 TICK + spark",
+   "start_frame": 3267,
+   "end_frame": 3365,
    "frames": 99,
-   "start_s": 69.9,
-   "end_s": 73.2,
+   "start_s": 108.867,
+   "end_s": 112.167,
    "duration_s": 3.3,
-   "vo": null,
-   "requested_window_s": [
-    55,
-    63
-   ],
-   "vo_start_s": null
+   "vo": []
   },
   {
    "shot": 13,
-   "name": "PULL-BACK smirk + 20 rings",
-   "start_frame": 2197,
-   "end_frame": 2316,
-   "frames": 120,
-   "start_s": 73.2,
-   "end_s": 77.2,
-   "duration_s": 4.0,
-   "vo": "s13",
-   "requested_window_s": [
-    63,
-    73
-   ],
-   "vo_start_s": 73.7
+   "name": "Arena PULL-BACK: smirk, 20 rings, Vance panics",
+   "start_frame": 3366,
+   "end_frame": 3531,
+   "frames": 166,
+   "start_s": 112.167,
+   "end_s": 117.7,
+   "duration_s": 5.533,
+   "vo": [
+    {
+     "clip": "s13a",
+     "who": "Leo",
+     "start_s": 112.667,
+     "end_s": 113.398,
+     "start_frame": 3381,
+     "end_frame": 3403,
+     "text": "Actually..."
+    },
+    {
+     "clip": "s13b",
+     "who": "Leo",
+     "start_s": 113.898,
+     "end_s": 115.387,
+     "start_frame": 3418,
+     "end_frame": 3463,
+     "text": "I'm right on time."
+    }
+   ]
   },
   {
    "shot": 14,
-   "name": "PUNCH-IN wand point + vortex launch",
-   "start_frame": 2317,
-   "end_frame": 2451,
-   "frames": 135,
-   "start_s": 77.2,
-   "end_s": 81.7,
-   "duration_s": 4.5,
-   "vo": null,
-   "requested_window_s": [
-    63,
-    73
-   ],
-   "vo_start_s": null
+   "name": "Arena PUNCH-IN: wand point, vortex, snack stand crash, stands cheer",
+   "start_frame": 3532,
+   "end_frame": 3681,
+   "frames": 150,
+   "start_s": 117.7,
+   "end_s": 122.7,
+   "duration_s": 5.0,
+   "vo": []
   },
   {
    "shot": 15,
-   "name": "LOCKED watch snap + nachos",
-   "start_frame": 2452,
-   "end_frame": 2620,
-   "frames": 169,
-   "start_s": 81.7,
-   "end_s": 87.333,
-   "duration_s": 5.633,
-   "vo": "s15",
-   "requested_window_s": [
-    73,
-    77
-   ],
-   "vo_start_s": 82.2
+   "name": "Arena LOCKED: watch snap, nachos, chant",
+   "start_frame": 3682,
+   "end_frame": 3948,
+   "frames": 267,
+   "start_s": 122.7,
+   "end_s": 131.6,
+   "duration_s": 8.9,
+   "vo": [
+    {
+     "clip": "s15a",
+     "who": "Leo",
+     "start_s": 123.2,
+     "end_s": 125.838,
+     "start_frame": 3697,
+     "end_frame": 3776,
+     "text": "Finally, nobody was calling me powerless."
+    },
+    {
+     "clip": "s15b",
+     "who": "Leo",
+     "start_s": 126.338,
+     "end_s": 127.409,
+     "start_frame": 3791,
+     "end_frame": 3823,
+     "text": "They chanted..."
+    },
+    {
+     "clip": "c15a+c15b (crowd chant)",
+     "who": "Crowd",
+     "start_s": 127.859,
+     "end_s": 129.761,
+     "start_frame": 3837,
+     "end_frame": 3894,
+     "text": "Head of Mage! Head of Mage!"
+    }
+   ]
   }
  ]
 }
