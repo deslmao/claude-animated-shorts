@@ -151,3 +151,10 @@ No follow-ups are scheduled.
 - **`_log/PROMPTS.md`:** every owner prompt, word for word. Rebuilt from the transcript on 23 Nov; append each new
   prompt.
 - **`_log/DECISIONS.md`:** append each decision with its date and reason.
+
+## Episode 8 "The 5-Minute Lag Mage" (Engine 5.0) - state on 3 Dec 2026
+- **Locked:** the five environments (`blender/engine5/environments/`), 3D Leo, `episodes/ep08-lag-mage/audio.wav` + `shot_timings.json` (16 shots, 139.5 s, 4185 frames at 30 fps), the 16-panel staging sheet `ep08-staging-sheet.jpg`.
+- **Scene:** `ep08.py` + `ep08_lib.py` (builds only the environments a frame range needs; `--start-frame/--end-frame/--engine/--res/samples=`). Shot plan: `shot-list.md`, `script.md`.
+- **Render:** a 480x854 EEVEE preview runs on GitHub Actions (`render-engine5-request.json`, run 46827039787, ~3-4 h, artifact `output-mp4`). Full quality (1080x1920): run `episodes/ep08-lag-mage/render_local.ps1` on a GPU PC (Blender 4.0.2 + ffmpeg), or raise width/height/chunks in the request file (about 60 chunks).
+- **Known weak spots (hero frames only; motion never reviewed):** Leo is below 40% in wide shots, shot 3 soot patches are rough, shot 16 grin unseen. Review the preview before the final render.
+- **Rules learned:** never cancel or replace the owner's running Actions render without asking.
