@@ -1,6 +1,6 @@
 // Episode 8 VO (FINAL locked script): one ElevenLabs clip per SENTENCE (so make_audio.py controls the 0.35-0.6 s breathing pauses exactly) + word-level timings (.json).
 // Voices: Leo (deadpan, calm, speed 0.93), Spectator (cocky), Vance (aggressive), Cheering Crowd (two voices layered in make_audio.py).
-// Run: NODE_USE_ENV_PROXY=1 node make_vo.mjs   (the sandbox proxy adds the API key). Existing clips are kept; remove a clip's .mp3/.json to regenerate it.
+// Run: node make_vo.mjs with ELEVENLABS_API_KEY set in your environment (in the cloud sandbox: NODE_USE_ENV_PROXY=1 node make_vo.mjs, the proxy adds the key). Existing clips are kept; remove a clip's .mp3/.json to regenerate it.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const V = { leo: ["7g0kmMsyK30rO4fU1Sli", { stability: 0.55, similarity_boost: 0.75, style: 0.2, use_speaker_boost: true, speed: 0.93 }],
@@ -31,7 +31,7 @@ const LINES = [
 for (const [id, who, text] of LINES) {
   const out = path.join(HERE, "assets", "vo", `${id}.mp3`); if (fs.existsSync(out) && fs.existsSync(out.replace(".mp3", ".json"))) continue;
   const [vid, settings] = V[who];
-  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${vid}/with-timestamps?output_format=mp3_44100_128`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, model_id: "eleven_multilingual_v2", voice_settings: settings }) });
+  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${vid}/with-timestamps?output_format=mp3_44100_128`, { method: "POST", headers: { "Content-Type": "application/json", ...(process.env.ELEVENLABS_API_KEY ? { "xi-api-key": process.env.ELEVENLABS_API_KEY } : {}) }, body: JSON.stringify({ text, model_id: "eleven_multilingual_v2", voice_settings: settings }) });
   if (!r.ok) { console.error(id, r.status, (await r.text()).slice(0, 200)); process.exit(1); }
   const j = await r.json(); fs.writeFileSync(out, Buffer.from(j.audio_base64, "base64")); fs.writeFileSync(out.replace(".mp3", ".json"), JSON.stringify(j.alignment)); console.log("wrote", id, who);
 }
