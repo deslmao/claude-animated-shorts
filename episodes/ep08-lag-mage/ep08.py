@@ -450,4 +450,5 @@ if "--hero" in argv or "--still" in argv:
         sc.frame_set(f); sc.render.filepath = os.path.join(OUT, nm + ".png"); bpy.ops.render.render(write_still=True); print("RENDERED", nm, f)
 elif "--dry" in argv: print("DRY OK", lo_f, hi_f, NEEDED)
 else:
-    sc.frame_start, sc.frame_end = lo_f, hi_f; sc.render.filepath = os.path.join(OUT, "f_"); bpy.ops.render.render(animation=True)
+    sc.frame_start, sc.frame_end = lo_f, hi_f; sc.render.filepath = os.path.join(OUT, "f_"); sc.render.use_overwrite = "--resume" not in argv        # --resume: frames already on disk are skipped (crash recovery)
+    bpy.ops.render.render(animation=True)
